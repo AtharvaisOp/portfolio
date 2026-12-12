@@ -27,6 +27,7 @@ const meta = [
         {meta.map(([k, v]) => <div><dt class="label">{k}</dt><dd>{v}</dd></div>)}
         {d.links.repo && <div><dt class="label">repo</dt><dd><a href={d.links.repo}>GitHub ↗</a></dd></div>}
         {d.links.live && <div><dt class="label">live</dt><dd><a href={d.links.live}>{new URL(d.links.live).host} ↗</a></dd></div>}
+        {d.links.writeup && <div><dt class="label">more</dt><dd><a href={d.links.writeup}>{new URL(d.links.writeup).host} ↗</a></dd></div>}
       </dl>
     </header>
     {d.cover && <Image class="cover" src={d.cover.src} alt={d.cover.alt} widths={[640, 1024, 1328]} sizes="(min-width: 1400px) 1328px, 100vw" />}

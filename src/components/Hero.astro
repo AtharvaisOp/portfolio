@@ -21,7 +21,7 @@ const [first, ...rest] = me.name.split(' ');
     </h1>
     <Picture
       class="photo" src={cutout} alt={me.photo.alt} formats={['avif', 'webp']}
-      widths={[280, 420, 560, 840]} sizes="(min-width: 1024px) 420px, 60vw"
+      widths={[280, 380, 560, 760]} sizes="(min-width: 1280px) 380px, (min-width: 768px) 30vw, 60vw" fallbackFormat="webp"
       loading="eager" fetchpriority="high"
     />
     <div class="desk">
@@ -48,14 +48,14 @@ const [first, ...rest] = me.name.split(' ');
 
 <style>
   .hero{padding-bottom:var(--s-7);overflow:hidden;border-bottom:1px solid var(--c-line)}
-  .stage{position:relative;height:clamp(460px,62vw,720px)}
+  .stage{position:relative;height:clamp(440px,50vw,620px)}
   .word{position:absolute;inset:0;font:800 var(--t-hero)/.84 var(--f-display);text-transform:uppercase;letter-spacing:-.01em;color:var(--c-accent);pointer-events:none}
   .w1{position:absolute;top:4%;left:0;z-index:1;animation:rise var(--d-hero) var(--e-out) both}
   .w2{position:absolute;bottom:2%;right:0;z-index:3;animation:rise var(--d-hero) var(--e-out) 160ms both}
-  :global(.photo){position:absolute;z-index:2;bottom:0;left:50%;translate:-50% 0;width:clamp(240px,34vw,420px);height:auto;animation:rise var(--d-hero) var(--e-out) 80ms both}
+  :global(.photo){position:absolute;z-index:2;bottom:0;left:50%;translate:-50% 0;width:clamp(220px,30vw,380px);height:auto;animation:rise var(--d-hero) var(--e-out) 80ms both}
   .desk{position:absolute;inset:0;z-index:4}
   .desk :global(.spot){position:absolute;animation:drop var(--d-slow) var(--e-pop) calc(400ms + var(--i) * 60ms) both}
-  @media (max-width:767px){.desk :global(.spot-2),.desk :global(.spot-3){display:none}.desk :global(.spot-1){left:auto!important;right:0}}
+  @media (max-width:767px){.desk :global(.spot-2),.desk :global(.spot-3){display:none}.desk :global(.spot-1){left:auto!important;right:0;top:58%!important}}
   .intro{position:relative;z-index:5;padding-top:var(--s-6)}
   .headline{color:var(--c-accent);margin-bottom:var(--s-3)}
   .ctas{display:flex;flex-wrap:wrap;gap:var(--s-3);margin:var(--s-5) 0 var(--s-4)}

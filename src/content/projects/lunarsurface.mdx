@@ -1,14 +1,39 @@
 ---
-# Needs owner input (Phase 10): what it is, your role, stack.
 title: LunarSurface
-summary: TBD
-proves: TBD
+summary: Classifies lunar terrain as a depression or a rise from a single grayscale image plus the sun's angle, using a ResNet18 fusion model.
+proves: Careful ML evaluation, reported honestly
 year: 2026
-dates: { start: 2026-09 }
-role: TBD
-stack: [Python]
-tags: [ai]
-links: { repo: https://github.com/AtharvaisOp/LunarSurface }
+dates: { start: 2026-09, end: 2026-09 }
+role: Solo · data, model, evaluation
+team: solo
+stack: [Python, PyTorch, ResNet18, OpenCV, Hugging Face]
+tags: [ai, data]
+links: { repo: https://github.com/AtharvaisOp/LunarSurface, writeup: https://huggingface.co/Crystalbullet/lunar_project }
 updated: 2026-12-12
-status: draft
+status: published
+order: 4
+resume:
+  include: true
+  bullets:
+    - Built a ResNet18 image + sun-azimuth fusion model to classify lunar terrain (depth vs rise), reaching 76.40% balanced accuracy on an untouched 1,122-image holdout.
+    - Designed grouped five-fold validation, quarantined conflicting labels and tested sun-angle rotation as a controlled alternative before choosing the final variant.
 ---
+
+## Problem
+"The Pareidolia Paradox": in a 256×256 grayscale image of the Moon, a crater and a hill can look identical. Which one you see depends on where the sun is. The task is to label each image as a **depth** or a **rise**, given the image and its sun azimuth angle.
+
+## My contribution
+- Cleaned 7,854 labelled observations down to 7,852: two identical image-and-angle pairs with conflicting labels were quarantined, not relabelled.
+- Kept every view of the same image in the same group, so validation never leaks a crater from training into testing.
+- Evaluated with five grouped folds plus an untouched 1,122-observation holdout, with the decision threshold frozen before the holdout was touched.
+
+## Architecture & decisions
+- **Image branch:** ImageNet-pretrained ResNet18.
+- **Sun-angle branch:** the angle as `[sin θ, cos θ]` through a small MLP, fused with the image features before a binary classifier.
+- **Rotate or not?** I tested rotating every image to a canonical sun direction. The dataset doesn't document its angle convention, so I didn't assume it was right: unrotated fusion scored 76.67% vs 76.09% across folds, so the final model keeps raw pixels and passes the angle as metadata.
+
+## Outcome
+76.40% balanced accuracy on the untouched holdout. A simple fixed-angle baseline scored 78.29% on the same holdout, so the write-up says plainly that the neural model is **not** better than that baseline. The trained model is published on Hugging Face.
+
+## Learnings
+A rigorous evaluation can tell you your model isn't the best answer — and saying so is part of the job.

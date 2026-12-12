@@ -9,6 +9,7 @@ h1,h2,h3{margin:0;font-weight:inherit}
 p{margin:0 0 var(--s-4)}
 ul{margin:0;padding:0;list-style:none}
 :focus-visible{outline:2px solid var(--c-accent);outline-offset:3px}
+main:focus{outline:none}
 ::selection{background:var(--c-accent);color:var(--c-on-accent)}
 
 .wrap{width:min(100% - 2*var(--gutter),var(--max));margin-inline:auto}

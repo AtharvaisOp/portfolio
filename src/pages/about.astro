@@ -21,7 +21,7 @@ const offDuty = visible(await getCollection('stickers')).filter((s) => s.data.pl
       <p class="serif quote">curious first, then careful</p>
       <div class="prose">{me.bio.split('\n\n').map((para) => <p>{para}</p>)}</div>
     </div>
-    <Picture class="portrait" src={cutout} alt={me.photo.alt} formats={['avif', 'webp']} widths={[320, 480, 640]} sizes="(min-width: 1024px) 320px, 70vw" />
+    <Picture class="portrait" src={cutout} alt={me.photo.alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[320, 480, 640]} sizes="(min-width: 1024px) 320px, 70vw" />
   </section>
 
   <section class="wrap rows" aria-label="Details">
