@@ -49,4 +49,4 @@ Test a deployed URL: `$env:BASE_URL = "<url>"; npm run test:e2e`.
 ## Gotchas
 - `compatibility_date` must not be newer than the installed workerd supports (`2026-12-13` was rejected; using `2026-11-15`). Bump it together with Wrangler.
 - `SITE_URL` must be the final domain at build time; changing domain = rebuild + redeploy.
-- Secrets: none needed for manual deploys. CI (optional, later) needs `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` as GitHub repo secrets, created by the owner.
+- Secrets: none needed for manual deploys. CI uses `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` as GitHub repo secrets, created by the owner.

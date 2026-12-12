@@ -10,8 +10,8 @@ Personal portfolio for Atharva Ghuge (3rd-year B.Tech CE, SAKEC Mumbai; backend 
 | 9 Polish | done | `docs/POLISH.md` |
 | 10 Resume & content | done | `docs/RESUME_LINKEDIN.md`; Canva edits deferred by owner — don't re-ask |
 | 11 Optimization | done | `docs/OPTIMIZATION.md` |
-| 12 Deploy | **live** — https://atharva-portfolio.atharvaghuge2006.workers.dev; CI/CD via GitHub Actions (`docs/DEPLOY.md`) | waiting only on owner's 2 repo secrets for auto-deploy |
-| 13 Evolution | later | runbooks: add project, change host, browser CMS (Sveltia/Keystatic) |
+| 12 Deploy | done | live + auto-deploy working, `docs/DEPLOY.md` |
+| 13 Evolution | **next, not started** | runbooks: add project, change host, browser CMS (Sveltia/Keystatic) |
 
 ## 2. Hard rules (from the owner's brief — do not break)
 - **₹0.** No paid tools, trials, templates, or card-on-file. Record any service in `docs/COST.md`.

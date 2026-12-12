@@ -24,7 +24,7 @@ After the run: cover images and the About portrait switched to `loading="eager" 
 
 ## Security
 - `public/_headers`: CSP `default-src 'self'; script-src 'self'` (scripts emitted as files via `vite.build.assetsInlineLimit: 0`), `style-src 'self' 'unsafe-inline'` (needed for per-sticker position style attributes; no user content exists), `frame-ancestors 'none'`, `form-action 'none'`, HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP. `/_astro/*` cached 1 year immutable.
-- **Not yet verified in a real header environment** — `astro preview` ignores `_headers`. Verify with `wrangler dev` / the preview deploy in Phase 12 (check console for CSP errors).
+- Verified on Cloudflare (`wrangler dev`, preview and production): all headers served, 0 CSP/console errors across 34 e2e tests (`docs/DEPLOY.md`).
 - No forms, no cookies, no third-party requests, no analytics.
 - `npm audit`: 5 moderate, build-time only (svgo/css-what), unchanged.
 - Tests assert the phone number never appears on `/`, `/about`, `/resume`, and that drafts aren't built.
