@@ -21,7 +21,7 @@ Generated, not pages: `sitemap.xml`, `robots.txt`, social preview images (Phase 
 
 **Navigation (4 items, always visible on desktop):** `Work` · `About` · `Resume ↗` · `Say hi` (accent pill → contact block in the footer). Logo `AG.` → `/`.
 **Mobile:** `AG.` · `Say hi` · `Menu` pill → full-screen sheet with the 4 links + socials + email.
-**Footer (every page):** contact block (email as text + copy button, GitHub, LinkedIn, resume), small "built with" credit, last-updated date.
+**Footer (every page):** contact block (email as text + copy button, GitHub, LinkedIn, resume), copyright + location line (owner removed the "built with" credit, 2026-12-13), last-updated date.
 
 ## 3. Home — section order and why
 

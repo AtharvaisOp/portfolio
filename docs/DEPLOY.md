@@ -9,8 +9,8 @@ Host: **Cloudflare Workers static assets** (free plan, `*.workers.dev`). Config:
 | Local verification with `wrangler dev` | done — see below |
 | Public GitHub repo | done — https://github.com/AtharvaisOp/portfolio (history scrubbed of the phone number before first push) |
 | Cloudflare login (`npx wrangler login`, owner does it) | done (no card asked) |
-| Preview → owner checks it | **live for review:** https://atharva-portfolio-preview.atharvaghuge2006.workers.dev (separate Worker `atharva-portfolio-preview`, deployed with `--name`; delete it after production with `npx wrangler delete --name atharva-portfolio-preview`) |
-| Production deploy | **needs separate owner approval** |
+| Preview → owner checks it | done; preview Worker deleted after go-live |
+| Production deploy | **live** — https://atharva-portfolio.atharvaghuge2006.workers.dev (owner approved 2026-12-13; 34/34 e2e passed against it) |
 
 ## Verified locally under `wrangler dev` (real Cloudflare asset server, workerd 1.20261208)
 - `/`, `/about`, `/work/kagaz` → 200; `/resume.pdf` → application/pdf; `/og.png`, sitemap, robots → 200.
@@ -36,6 +36,12 @@ npm run deploy                           # production (owner approval)
 Both deploy scripts run `scripts/check-dist.mjs` first and refuse a build that still contains `localhost` URLs.
 
 Test a deployed URL: `$env:BASE_URL = "<url>"; npm run test:e2e`.
+
+## CI/CD (GitHub Actions) — how agents ship changes
+`.github/workflows/deploy.yml`: every push to `main` runs `npm ci` → check → unit tests → build (+ resume PDF) → Playwright/axe → `npm run deploy`. Pull requests run the same gate without deploying. A failing gate never deploys.
+- **So an agent's job is:** make the change, run the gate locally, commit, push to `main`. Live in ~3–5 minutes. Watch with `gh run watch`.
+- **Needs two repo secrets the owner sets** (Settings → Secrets → Actions, or `gh secret set NAME`): `CLOUDFLARE_API_TOKEN` (Cloudflare dashboard → My Profile → API Tokens → template "Edit Cloudflare Workers") and `CLOUDFLARE_ACCOUNT_ID` (from `npx wrangler whoami`). Until both exist the deploy step is skipped (gate still runs).
+- The phone-number e2e test skips in CI (no `private/phone.txt` there); run it locally before pushing content changes.
 
 ## Roll back
 `npx wrangler rollback` (pick the previous version) or redeploy an older commit.

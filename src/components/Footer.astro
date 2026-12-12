@@ -17,7 +17,7 @@ const me = (await getEntry('profile', 'atharva'))!.data;
       <li><a href={me.links.linkedin}>LinkedIn ↗</a></li>
       <li><a href="/resume">Resume →</a></li>
     </ul>
-    <p class="label small">© {new Date().getFullYear()} {me.name} · built with Astro, hosted for ₹0 · {me.location}</p>
+    <p class="label small">© {new Date().getFullYear()} {me.name} · {me.location}</p>
   </div>
 </footer>
 <script>
