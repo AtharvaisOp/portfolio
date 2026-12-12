@@ -1,0 +1,16 @@
+---
+import { getEntry } from 'astro:content';
+const s = (await getEntry('profile', 'atharva'))!.data.status;
+const cells = [['Now', s.now], ['Also', s.also], ['Studying', s.studying], ['Next', s.next]].filter(([, v]) => v);
+---
+<section class="strip-wrap grid-bg" aria-label="Status">
+  <dl class="strip wrap">
+    {cells.map(([k, v]) => <div><dt class="label">{k}</dt><dd>{v}</dd></div>)}
+  </dl>
+</section>
+<style>
+  .strip-wrap{border-bottom:1px solid var(--c-line)}
+  .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-block:0;padding-block:var(--s-5)}
+  .strip div{padding:var(--s-3) var(--s-4);border-left:1px solid var(--c-line-strong)}
+  dd{margin:var(--s-1) 0 0;font-size:1.125rem;font-weight:500}
+</style>

@@ -1,0 +1,16 @@
+- id: ide-bootcamp-3
+  title: IDE Bootcamp, Edition 3
+  event: MIC / AICTE · KBT COE Nashik
+  date: 2026-04
+  result: 2nd runner-up with team TinkerMinds
+  status: published
+  order: 1
+  resume: { include: true }
+- id: sih-2025
+  title: Smart India Hackathon
+  event: Government of India
+  date: "2025"
+  result: Participant
+  status: published
+  order: 2
+  resume: { include: true }

@@ -1,0 +1,12 @@
+- id: react-scrimba
+  title: Learn React
+  issuer: Scrimba
+  date: 2025-09
+  status: published
+  resume: { include: true }
+- id: js-essentials-1
+  title: JavaScript Essentials 1
+  issuer: Cisco Networking Academy
+  date: 2025-10
+  status: published
+  resume: { include: true }

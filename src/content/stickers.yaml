@@ -1,0 +1,38 @@
+# Home shows max 4 (DESIGN.md §6). Every sticker needs a fact (detail) or a link (href).
+- id: chess
+  style: paper
+  icon: chess
+  label: chess.com
+  detail: rapid 673
+  placement: [home, about]
+  order: 1
+  status: published
+- id: valorant
+  style: accent
+  icon: crosshair
+  label: valorant
+  detail: college team tryouts
+  placement: [home, about]
+  order: 2
+  status: published
+- id: bootcamp
+  style: tag
+  label: IDE Bootcamp '26
+  detail: 2nd runner-up
+  placement: [home]
+  order: 3
+  status: published
+- id: explorer
+  style: serif
+  label: a tech explorer
+  detail: AI-curious, everything-curious
+  placement: [home]
+  order: 4
+  status: published
+- id: mumbai
+  style: tag
+  label: based in
+  detail: Mumbai, IN
+  placement: [about]
+  order: 5
+  status: published

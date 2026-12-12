@@ -1,0 +1,28 @@
+---
+title: Kagaz
+summary: A privacy-first PDF workspace. Merge, reorder, annotate and export in the browser; heavier jobs like OCR run on a server.
+proves: Shipping a real product with a hybrid client/server split
+year: 2026
+dates: { start: 2026-09, end: 2026-10 }
+role: Full-stack build
+stack: [React, TypeScript, Node.js, Express, Supabase, PDF.js, pdf-lib, Playwright]
+tags: [web, tools, backend]
+links: { repo: https://github.com/AtharvaisOp/Kagaz, live: https://kagaz-personal.vercel.app }
+featured: true
+order: 2
+updated: 2026-12-12
+status: published
+resume:
+  include: true
+  bullets:
+    - Created a privacy-first PDF workspace where files stay in the browser while users merge, reorder, rotate, delete, extract and export pages.
+    - Added local text, highlight, drawing, shape and image annotations with drag-and-drop page management and browser-side output generation.
+---
+
+## Problem
+Most free PDF tools upload your file to someone's server just to rotate a page.
+
+## My contribution
+- Page work (merge, split, reorder, rotate, delete, extract) and annotations (text, highlight, drawing, shapes, images, signatures) happen in the browser, so files stay on the device.
+- Jobs the browser can't do well — compression, OCR, conversion — go to a Node/Express service.
+- Deployed with the frontend on Vercel and the API on Render, with Supabase integration.

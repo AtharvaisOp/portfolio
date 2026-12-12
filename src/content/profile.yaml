@@ -1,0 +1,22 @@
+# You, right now. Editing headline/status here updates hero, meta tags and resume together.
+atharva:
+  name: Atharva Ghuge
+  headline: Full-stack + AI engineer
+  intro: I build full-stack products end to end and I'm going deep on AI. Right now I'm a backend intern at sidnl.ai.
+  bio: |
+    Third-year Computer Engineering student in Mumbai who likes turning ambitious ideas into working software.
+    I've built across React and Next.js, Django and FastAPI, and Solidity on Ethereum — mostly around privacy,
+    verification and tools people actually use. These days I'm a backend intern at sidnl.ai and the webmaster
+    of my college's ACM chapter. Off-duty: chess, Valorant, and whatever new AI thing came out this week.
+  location: Mumbai, India
+  email: atharvaghuge2006@gmail.com
+  links:
+    github: https://github.com/AtharvaisOp
+    linkedin: https://www.linkedin.com/in/atharvaisop
+  status:
+    now: Backend intern · sidnl.ai
+    also: Webmaster · SAKEC ACM
+    studying: B.Tech CE · SAKEC '28
+  photo:
+    alt: Atharva Ghuge in a dark blazer, smiling at the camera
+  languages: [English, Hindi, Marathi, German (elementary)]

@@ -1,0 +1,22 @@
+# Current roles (no end) show first. sidnl.ai: describe only what sidnl.ai says publicly (NDA).
+- id: sidnl
+  org: ScaleSignal AI · sidnl.ai
+  orgUrl: https://sidnl.ai
+  role: Technical Intern (Backend)
+  kind: internship
+  start: 2026-10
+  location: Mumbai
+  summary: Backend work on a quick-commerce analytics platform.
+  status: published
+  order: 1
+  resume: { include: true }
+- id: acm
+  org: SAKEC ACM Student Chapter
+  orgUrl: https://sakec.acm.org
+  role: Webmaster
+  kind: leadership
+  start: 2025-02
+  summary: Run and improve the chapter's website and digital presence, including its blog.
+  status: published
+  order: 2
+  resume: { include: true }

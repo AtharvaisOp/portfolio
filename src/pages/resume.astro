@@ -1,0 +1,73 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { byOrder, byRecency, fmtMonth, fmtRange, visible } from '../lib/content';
+
+// Same content as the rest of the site; resume.include decides what's here (CONTENT_SCHEMA §8). No phone number, by design.
+const me = (await getEntry('profile', 'atharva'))!.data;
+const inc = <T extends { data: { resume?: { include: boolean } } }>(l: T[]) => l.filter((x) => x.data.resume?.include);
+const jobs = inc(visible(await getCollection('experience'))).sort(byRecency);
+const projects = inc(visible(await getCollection('projects'))).sort(byOrder);
+const edu = inc(visible(await getCollection('education')));
+const certs = inc(visible(await getCollection('certifications')));
+const wins = inc(visible(await getCollection('achievements'))).sort(byOrder);
+const skills = (await getCollection('skills')).sort(byOrder);
+---
+<Base title="Resume" description={`Resume of ${me.name}, ${me.headline}.`}>
+  <div class="section wrap">
+    <div class="actions">
+      <h1 class="display d1">Resume</h1>
+      <button type="button" class="btn btn--primary" data-print>Save as PDF ↓</button>
+    </div>
+    <article class="cv">
+      <header>
+        <h2 class="name">{me.name}</h2>
+        <p>{me.headline} · {me.location}</p>
+        <p class="contact"><a href={`mailto:${me.email}`}>{me.email}</a> · <a href={me.links.github}>github.com/AtharvaisOp</a> · <a href={me.links.linkedin}>linkedin.com/in/atharvaisop</a></p>
+      </header>
+      <section><h3>Experience</h3>
+        {jobs.map((j) => <div class="item"><p class="row"><strong>{j.data.role}, {j.data.org}</strong><span>{fmtRange(j.data.start, j.data.end)}</span></p><ul>{(j.data.resume?.bullets ?? [j.data.summary]).map((b) => <li>{b}</li>)}</ul></div>)}
+      </section>
+      <section><h3>Projects</h3>
+        {projects.map((p) => <div class="item"><p class="row"><strong>{p.data.title}</strong><span>{p.data.stack.slice(0, 5).join(' · ')}</span></p><ul>{(p.data.resume?.bullets ?? [p.data.summary]).map((b) => <li>{b}</li>)}</ul></div>)}
+      </section>
+      <section><h3>Education</h3>
+        {edu.map((e) => <div class="item"><p class="row"><strong>{e.data.degree}, {e.data.institution}</strong><span>{e.data.expected ? `Expected ${fmtMonth(e.data.expected)}` : fmtRange(e.data.start, e.data.end)}</span></p>{e.data.grade?.show && <p>{e.data.grade.label}: {e.data.grade.value}</p>}</div>)}
+      </section>
+      <section><h3>Skills</h3>
+        <ul class="plain">{skills.map((g) => <li><strong>{g.data.name}:</strong> {g.data.items.join(', ')}</li>)}</ul>
+      </section>
+      <section><h3>Certifications & achievements</h3>
+        <ul class="plain">
+          {certs.map((c) => <li>{c.data.title}, {c.data.issuer} ({fmtMonth(c.data.date)})</li>)}
+          {wins.map((a) => <li>{a.data.title}: {a.data.result} ({fmtMonth(a.data.date)})</li>)}
+        </ul>
+      </section>
+    </article>
+  </div>
+</Base>
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>
+<style>
+  .actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--s-4);margin-bottom:var(--s-7)}
+  .cv{background:var(--c-ink);color:var(--c-ground);padding:clamp(var(--s-5),5vw,var(--s-8));max-width:900px;font-size:.9375rem;line-height:1.5}
+  .cv a{color:inherit}
+  .name{font:800 2.5rem/1 var(--f-display);text-transform:uppercase}
+  .contact{margin:0}
+  .cv section{margin-top:var(--s-5)}
+  h3{font:700 .8125rem/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:var(--s-2);margin-bottom:var(--s-3)}
+  .item{margin-bottom:var(--s-3)}
+  .row{display:flex;justify-content:space-between;gap:var(--s-4);margin:0}
+  .row span{white-space:nowrap}
+  .cv ul{list-style:disc;padding-left:1.2em}
+  .cv ul.plain{list-style:none;padding:0}
+  .cv p{margin:0 0 var(--s-1)}
+  @media (max-width:600px){.row{flex-direction:column;gap:0}}
+  @media print{
+    :global(body > *:not(main)),:global(.skip),.actions{display:none!important}
+    :global(body){background:#fff}
+    .section{padding:0}
+    .cv{max-width:none;padding:0;background:#fff;color:#000}
+  }
+</style>

@@ -1,0 +1,6 @@
+- { id: languages, order: 1, name: Languages, items: [TypeScript, JavaScript, Python, C, Java, Kotlin] }
+- { id: frontend, order: 2, name: Frontend, items: [React, Next.js, Tailwind CSS, shadcn/ui] }
+- { id: backend, order: 3, name: Backend, items: [Node.js, Express, Django, FastAPI, REST APIs] }
+- { id: data, order: 4, name: Data, items: [MongoDB, MySQL, Supabase, Prisma, SQLite] }
+- { id: web3, order: 5, name: Blockchain & infra, items: [Solidity, Ethereum, IPFS, Docker, Vercel, Render] }
+- { id: tools, order: 6, name: Tools, items: [Git, GitHub, Postman, Power BI] }

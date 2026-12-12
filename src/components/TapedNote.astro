@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { p: CollectionEntry<'projects'>; i: number }
+const { p, i } = Astro.props;
+const tilt = [-1.2, 0.8, -0.6][i % 3];
+---
+<article class="note" style={`--tilt:${tilt}deg`}>
+  <span class="label">{String(i + 1).padStart(2, '0')} · {p.data.year}</span>
+  <h3 class="display"><a href={`/work/${p.id}`}>{p.data.title}</a></h3>
+  <p>{p.data.summary}</p>
+  <p class="label stack">{p.data.stack.slice(0, 4).join(' · ')}</p>
+</article>
+<style>
+  .note{position:relative;background:var(--c-surface);border-top:6px solid var(--c-accent);padding:var(--s-6) var(--s-5) var(--s-5);rotate:var(--tilt);transition:rotate var(--d-base) var(--e-out),translate var(--d-base) var(--e-out)}
+  .note::before{content:'';position:absolute;top:-16px;left:50%;width:90px;height:26px;translate:-50% 0;rotate:-3deg;background:color-mix(in srgb,var(--c-ink) 20%,transparent)}
+  .note:hover,.note:focus-within{rotate:0deg;translate:0 -4px}
+  h3{font-size:var(--t-d2);line-height:.95;margin:var(--s-3) 0}
+  h3 a{text-decoration:none}
+  h3 a::after{content:'';position:absolute;inset:0}
+  .note:hover h3 a{color:var(--c-accent)}
+  p{color:var(--c-ink-2)}
+  .stack{margin:0}
+</style>

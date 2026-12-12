@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const items = [
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+  { href: '/resume', label: 'Resume' },
+];
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="nav wrap">
+  <a class="logo" href="/" aria-label="Atharva Ghuge, home">AG.</a>
+  <nav aria-label="Main">
+    <ul class="pills">
+      {items.map((i) => (
+        <li><a class="pill" href={i.href} aria-current={isActive(i.href) ? 'page' : undefined}><span class="roll"><b data-text={i.label}>{i.label}</b></span></a></li>
+      ))}
+      <li><a class="pill pill--cta" href="#contact"><span class="roll"><b data-text="Say hi">Say hi</b></span></a></li>
+    </ul>
+  </nav>
+  <div class="mobile">
+    <a class="pill pill--cta" href="#contact">Say hi</a>
+    <button class="pill" type="button" data-menu-open aria-haspopup="dialog"><Icon name="menu" /> Menu</button>
+  </div>
+  <dialog class="sheet" data-menu aria-label="Menu">
+    <div class="sheet-top">
+      <span class="logo">AG.</span>
+      <button class="pill" type="button" data-menu-close><Icon name="close" /> Close</button>
+    </div>
+    <ul class="sheet-links">
+      <li><a href="/">Home</a></li>
+      {items.map((i) => <li><a href={i.href} aria-current={isActive(i.href) ? 'page' : undefined}>{i.label}</a></li>)}
+      <li><a href="#contact" data-menu-close>Say hi</a></li>
+    </ul>
+  </dialog>
+</header>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-menu]');
+  document.querySelector('[data-menu-open]')?.addEventListener('click', () => dlg?.showModal());
+  dlg?.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => dlg.close()));
+</script>
+
+<style>
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);min-height:80px;position:relative;z-index:10}
+  .logo{font:800 1.75rem/1 var(--f-display);text-decoration:none;letter-spacing:.01em}
+  .logo:hover{color:var(--c-accent)}
+  .pills{display:flex;gap:var(--s-2)}
+  .pill{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:0 var(--s-4);border:1px solid var(--c-line-strong);border-radius:var(--r-pill);background:none;color:var(--c-ink);font:400 var(--t-mono)/1 var(--f-mono);text-decoration:none;cursor:pointer;transition:background var(--d-base) var(--e-out),color var(--d-base) var(--e-out),border-color var(--d-base) var(--e-out)}
+  .pill:hover{background:var(--c-ink);color:var(--c-ground);border-color:var(--c-ink)}
+  .pill[aria-current='page']{border-color:var(--c-accent);color:var(--c-accent)}
+  .pill[aria-current='page']:hover{background:none}
+  .pill--cta{background:var(--c-accent);border-color:var(--c-accent);color:var(--c-on-accent)}
+  .pill--cta:hover{background:var(--c-ink);border-color:var(--c-ink)}
+  .pill--cta:focus-visible{outline-color:var(--c-ink)}
+  /* rolling text: label slides up and its copy (::after) follows */
+  .roll{display:inline-block;height:1.15em;overflow:hidden;line-height:1.15}
+  .roll b{display:block;font-weight:inherit;transition:transform var(--d-base) var(--e-out)}
+  .roll b::after{content:attr(data-text);display:block}
+  .pill:hover .roll b,.pill:focus-visible .roll b{transform:translateY(-50%)}
+  .mobile{display:none;gap:var(--s-2)}
+  @media (max-width:767px){nav{display:none}.mobile{display:flex}}
+
+  .sheet{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:var(--s-4) var(--gutter);border:0;background:var(--c-ground);color:var(--c-ink)}
+  .sheet::backdrop{background:var(--c-ground)}
+  .sheet-top{display:flex;justify-content:space-between;align-items:center;min-height:48px}
+  .sheet-links{margin-top:var(--s-8);display:grid;gap:var(--s-4)}
+  .sheet-links a{font:800 clamp(3rem,16vw,5rem)/.9 var(--f-display);text-transform:uppercase;text-decoration:none}
+  .sheet-links a[aria-current='page']{color:var(--c-accent)}
+</style>

@@ -1,0 +1,31 @@
+---
+title: ChitraPramaan
+summary: Image provenance with a human in the loop. Finds where a face appears online and anchors a verifiable claim on Ethereum.
+proves: AI pipelines with a human check, plus tamper-evident records
+year: 2026
+dates: { start: 2026-09 }
+role: Full-stack build
+stack: [FastAPI, Python, Next.js, Solidity, Ethereum Sepolia, IPFS]
+tags: [ai, web3, security, backend]
+links: { repo: https://github.com/AtharvaisOp/ChitraPramaan }
+featured: true
+order: 1
+updated: 2026-12-12
+status: published
+resume:
+  include: true
+  bullets:
+    - Built an image provenance pipeline that detects faces, searches and ranks matching web content, and keeps a human confirmation step before creating a claim.
+    - Pins claim data to IPFS and anchors a SHA-256 fingerprint/CID pair on Ethereum Sepolia for timestamped, tamper-evident, independently verifiable records.
+---
+
+## Problem
+Reverse image search finds pictures that *look* similar. It can't tell you whether a photo of a specific person was reposted somewhere, and it leaves no record anyone else can check.
+
+## My contribution
+- A user uploads a consented image; the system detects the face, searches the web for matching social-source images and re-ranks the results using face embeddings.
+- A human reviews the candidates and confirms before any claim is created, so the model never decides alone.
+- Claim data is pinned to IPFS, and a SHA-256 fingerprint / CID pair is anchored on Ethereum Sepolia, giving a timestamped record anyone can verify independently.
+
+## Architecture & decisions
+FastAPI (Python) for the detection and ranking pipeline, Next.js for the review interface, and a Solidity contract on Sepolia for anchoring.

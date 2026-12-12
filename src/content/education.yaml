@@ -1,0 +1,8 @@
+- id: sakec
+  institution: Shah & Anchor Kutchhi Engineering College, Mumbai
+  degree: B.Tech, Computer Engineering
+  expected: 2028-05
+  grade: { label: CGPA, value: 9.5 / 10, show: true }
+  coursework: [DSA, OOP, DBMS, Web Technologies, Operating Systems]
+  status: published
+  resume: { include: true }

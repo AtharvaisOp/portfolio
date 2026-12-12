@@ -1,0 +1,27 @@
+/* DESIGN.md §10, verbatim except the body font name (Fontsource ships DM Sans as "DM Sans Variable"). */
+:root{
+  color-scheme: dark;
+  --c-ground:#0B0B0C; --c-surface:#1B1A18; --c-raised:#26241F;
+  --c-line:#2A2824; --c-line-strong:#77726A; --c-grid:#1A1917;
+  --c-ink:#EDEAE4; --c-ink-2:#C9C5BE; --c-muted:#9A968F;
+  --c-accent:#E0704F; --c-on-accent:#0B0B0C;
+
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"DM Sans Variable","DM Sans",system-ui,sans-serif;
+  --f-mono:"DM Mono",ui-monospace,monospace;
+  --f-serif:"Instrument Serif",Georgia,serif;
+
+  --t-hero:clamp(5.5rem,22vw,20.5rem); --t-d1:clamp(3rem,7vw,6.5rem);
+  --t-d2:clamp(2.25rem,4vw,3.25rem);  --t-serif:clamp(1.5rem,2.6vw,3.25rem);
+  --t-lead:1.25rem; --t-body:1rem; --t-small:.9375rem; --t-mono:.875rem; --t-mono-s:.8125rem;
+
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px;
+  --s-7:48px; --s-8:64px; --s-9:96px; --s-10:128px;
+  --gutter:clamp(16px,4vw,56px); --max:1328px;
+
+  --r-0:0; --r-paper:6px; --r-sticker:14px; --r-pill:999px;
+  --sticker-ring:0 0 0 4px var(--c-ground);
+
+  --d-fast:120ms; --d-base:200ms; --d-slow:320ms; --d-hero:560ms;
+  --e-out:cubic-bezier(.2,.8,.2,1); --e-pop:cubic-bezier(.34,1.56,.64,1);
+}

@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { items: CollectionEntry<'projects'>[] }
+const { items } = Astro.props;
+---
+<table class="spec">
+  <thead><tr><th scope="col">#</th><th scope="col">Project</th><th scope="col">What it proves</th><th scope="col">Stack</th><th scope="col">Year</th></tr></thead>
+  <tbody>
+    {items.map((p, i) => (
+      <tr>
+        <td class="label">{String(i + 1).padStart(2, '0')}{p.data.featured && <span title="Featured"> ★</span>}</td>
+        <th scope="row"><a href={`/work/${p.id}`}>{p.data.title}</a>{p.data.status === 'draft' && <span class="label"> (draft)</span>}</th>
+        <td>{p.data.proves}</td>
+        <td class="label">{p.data.stack.slice(0, 4).join(' · ')}</td>
+        <td class="label">{p.data.year}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+<style>
+  .spec{width:100%;border-collapse:collapse;text-align:left}
+  th,td{padding:var(--s-4) var(--s-3);border-bottom:1px solid var(--c-line);vertical-align:baseline}
+  thead th{font:400 var(--t-mono-s)/1.4 var(--f-mono);color:var(--c-muted);border-bottom-color:var(--c-line-strong)}
+  tbody th{font:800 1.75rem/1 var(--f-display);text-transform:uppercase}
+  tbody th a{text-decoration:none}
+  tbody tr:hover{background:var(--c-surface)}
+  td{color:var(--c-ink-2)}
+  @media (max-width:767px){
+    thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+    tr{display:grid;grid-template-columns:auto 1fr;gap:var(--s-1) var(--s-3);padding:var(--s-4) 0;border-bottom:1px solid var(--c-line)}
+    th,td{padding:0;border:0}
+    tbody th{grid-column:2}
+    td:not(:first-child){grid-column:2}
+  }
+</style>

@@ -1,0 +1,7 @@
+private/
+node_modules/
+dist/
+.astro/
+.env*
+gpt images/
+.claude/settings.local.json

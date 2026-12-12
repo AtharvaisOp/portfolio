@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { byOrder, fmtRange, visible } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const list = visible(await getCollection('projects'), { archived: true }).sort(byOrder);
+  return list.map((p, i) => ({ params: { slug: p.id }, props: { p, prev: list[i - 1], next: list[i + 1] } }));
+}
+const { p, prev, next } = Astro.props;
+const { Content, headings } = await render(p);
+const d = p.data;
+const meta = [
+  ['role', d.role], ['when', fmtRange(d.dates.start, d.dates.end)], ['stack', d.stack.join(' · ')],
+].filter(([, v]) => v);
+---
+<Base title={d.title} description={d.summary} noindex={d.status === 'draft'}>
+  <article class="section wrap">
+    <a class="label back" href="/work">← all work</a>
+    <header class="head">
+      <div>
+        <h1 class="display d1">{d.title}</h1>
+        <p class="lead">{d.summary}</p>
+      </div>
+      <dl class="meta mono">
+        {meta.map(([k, v]) => <div><dt class="label">{k}</dt><dd>{v}</dd></div>)}
+        {d.links.repo && <div><dt class="label">repo</dt><dd><a href={d.links.repo}>GitHub ↗</a></dd></div>}
+        {d.links.live && <div><dt class="label">live</dt><dd><a href={d.links.live}>{new URL(d.links.live).host} ↗</a></dd></div>}
+      </dl>
+    </header>
+    {d.cover && <Image class="cover" src={d.cover.src} alt={d.cover.alt} widths={[640, 1024, 1328]} sizes="(min-width: 1400px) 1328px, 100vw" />}
+    <div class="body">
+      {headings.length > 1 && (
+        <nav class="toc mono" aria-label="On this page">
+          <p class="label">On this page</p>
+          <ul>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </nav>
+      )}
+      <div class="prose"><Content /></div>
+    </div>
+    <nav class="pager" aria-label="More projects">
+      {prev ? <a href={`/work/${prev.id}`}><span class="label">← previous</span><strong>{prev.data.title}</strong></a> : <span />}
+      {next && <a class="next" href={`/work/${next.id}`}><span class="label">next →</span><strong>{next.data.title}</strong></a>}
+    </nav>
+  </article>
+</Base>
+<style>
+  .back{display:inline-flex;min-height:44px;align-items:center;text-decoration:none}
+  .head{display:grid;gap:var(--s-6);margin:var(--s-4) 0 var(--s-7)}
+  @media (min-width:1024px){.head{grid-template-columns:1fr 360px;gap:var(--s-8)}}
+  .head .lead{margin-top:var(--s-5)}
+  .meta{display:grid;gap:var(--s-3);margin:0;align-content:start}
+  .meta div{border-left:2px solid var(--c-accent);padding:var(--s-1) var(--s-3)}
+  .meta dd{margin:0}
+  :global(.cover){width:100%;height:auto;border:1px solid var(--c-line);margin-bottom:var(--s-7)}
+  .body{display:grid;gap:var(--s-7)}
+  @media (min-width:1024px){.body{grid-template-columns:220px 1fr}.toc{position:sticky;top:var(--s-6);align-self:start}}
+  .toc ul{display:grid;gap:var(--s-2);margin-top:var(--s-3)}
+  .toc a{text-decoration:none;color:var(--c-ink-2)}
+  .pager{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5);margin-top:var(--s-9)}
+  .pager a{display:grid;gap:var(--s-2);border:1px solid var(--c-line-strong);padding:var(--s-5);text-decoration:none}
+  .pager strong{font:800 1.75rem/1 var(--f-display);text-transform:uppercase}
+  .pager .next{text-align:right}
+  @media (max-width:767px){.pager{grid-template-columns:1fr}}
+</style>

@@ -1,0 +1,40 @@
+---
+import { getEntry } from 'astro:content';
+import Icon from './Icon.astro';
+const me = (await getEntry('profile', 'atharva'))!.data;
+---
+<footer id="contact" class="footer">
+  <div class="wrap">
+    <p class="label">Contact · inbox is open</p>
+    <h2 class="display d1">Say hi</h2>
+    <div class="mail">
+      <a class="email" href={`mailto:${me.email}`}>{me.email}</a>
+      <button type="button" class="btn" data-copy={me.email}><Icon name="copy" /> <span data-copy-label>Copy</span></button>
+      <span class="sr-only" aria-live="polite" data-copy-status></span>
+    </div>
+    <ul class="links mono">
+      <li><a href={me.links.github}>GitHub ↗</a></li>
+      <li><a href={me.links.linkedin}>LinkedIn ↗</a></li>
+      <li><a href="/resume">Resume →</a></li>
+    </ul>
+    <p class="label small">© {new Date().getFullYear()} {me.name} · built with Astro, hosted for ₹0 · {me.location}</p>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(b.dataset.copy!);
+      const label = b.querySelector('[data-copy-label]')!;
+      const status = b.parentElement!.querySelector('[data-copy-status]')!;
+      label.textContent = status.textContent = 'Copied';
+      setTimeout(() => (label.textContent = 'Copy'), 2000);
+    }));
+</script>
+<style>
+  .footer{border-top:1px solid var(--c-line);padding-block:var(--s-9) var(--s-6);scroll-margin-top:var(--s-4)}
+  h2{color:var(--c-accent);margin:var(--s-3) 0 var(--s-6)}
+  .mail{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4)}
+  .email{font:500 clamp(1.25rem,3vw,2rem)/1.2 var(--f-body);word-break:break-all}
+  .links{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-6);margin:var(--s-6) 0 var(--s-8)}
+  .links a{display:inline-flex;min-height:44px;align-items:center}
+</style>
