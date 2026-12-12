@@ -7,3 +7,4 @@ gpt images/
 .claude/settings.local.json
 test-results/
 playwright-report/
+.wrangler/

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { existsSync, readFileSync } from 'node:fs';
 
 const pages = ['/', '/work', '/work/chitrapramaan', '/work/kagaz', '/work/votesphere', '/work/lunarsurface', '/work/sakec-acm-website', '/work/nlp-knowledge-repository', '/about', '/resume', '/404'];
 
@@ -38,10 +39,14 @@ test('resume PDF is built', async ({ page }) => {
   expect(res.headers()['content-type']).toContain('pdf');
 });
 
+// The number itself lives only in git-ignored private/phone.txt (digits only), never in the repo.
+const phoneFile = 'private/phone.txt';
 test('no phone number anywhere public', async ({ page }) => {
+  test.skip(!existsSync(phoneFile), `${phoneFile} not present`);
+  const digits = readFileSync(phoneFile, 'utf8').replace(/\D/g, '');
   for (const path of ['/', '/about', '/resume']) {
     await page.goto(path);
-    expect(await page.content(), path).not.toMatch(/[redacted]\s?[redacted]|[redacted]/);
+    expect((await page.content()).replace(/\D/g, ''), path).not.toContain(digits);
   }
 });
 

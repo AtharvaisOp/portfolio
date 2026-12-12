@@ -5,8 +5,9 @@ export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
   reporter: 'list',
-  use: { baseURL: 'http://localhost:4321', channel: 'chrome' },
-  webServer: { command: 'npx astro preview --port 4321', port: 4321, reuseExistingServer: !process.env.CI },
+  // BASE_URL tests another server (wrangler dev, a preview deploy) instead of astro preview.
+  use: { baseURL: process.env.BASE_URL ?? 'http://localhost:4321', channel: 'chrome' },
+  webServer: process.env.BASE_URL ? undefined : { command: 'npx astro preview --port 4321', port: 4321, reuseExistingServer: !process.env.CI },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], channel: 'chrome', viewport: { width: 1440, height: 900 } } },
     { name: 'mobile', use: { ...devices['Pixel 7'], channel: 'chrome' } },

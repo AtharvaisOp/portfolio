@@ -1,6 +1,6 @@
 # HANDOFF — for the next agent
 
-Last updated: 2026-12-13, end of Phase 11. Run `git status` for uncommitted work.
+Last updated: 2026-12-13, Phase 12 (local part done). Run `git status` for uncommitted work.
 
 ## 1. The job
 Personal portfolio for Atharva Ghuge (3rd-year B.Tech CE, SAKEC Mumbai; backend intern at sidnl.ai). Built through a 13-phase process; the owner approves each phase before the next starts. Phases 0–8 are done and approved.
@@ -9,8 +9,8 @@ Personal portfolio for Atharva Ghuge (3rd-year B.Tech CE, SAKEC Mumbai; backend 
 |---|---|---|
 | 9 Polish | done | `docs/POLISH.md` |
 | 10 Resume & content | done | `docs/RESUME_LINKEDIN.md`; Canva edits deferred by owner — don't re-ask |
-| 11 Optimization | **done, awaiting approval** | `docs/OPTIMIZATION.md` |
-| 12 Deploy | next | **ask owner** before creating the GitHub repo and before production deploy; Cloudflare Workers static assets via `wrangler.jsonc`; if signup needs a card, fall back to Vercel Hobby / GitHub Pages (`docs/COST.md`) |
+| 11 Optimization | done | `docs/OPTIMIZATION.md` |
+| 12 Deploy | **in progress** — local setup verified, see `docs/DEPLOY.md` | **ask owner** before creating the GitHub repo and before production deploy; Cloudflare Workers static assets via `wrangler.jsonc`; if signup needs a card, fall back to Vercel Hobby / GitHub Pages (`docs/COST.md`) |
 | 13 Evolution | later | runbooks: add project, change host, browser CMS (Sveltia/Keystatic) |
 
 ## 2. Hard rules (from the owner's brief — do not break)
@@ -43,7 +43,7 @@ Commands: `npm run dev` · `npm run build` (also writes dist/resume.pdf) · `npm
 6. **Accessibility is not optional.** Keyboard + reduced-motion paths for anything interactive; one `h1` per page; new pages go into the `pages` list in `tests/site.spec.ts`.
 7. **Tests with logic.** New branching logic or scripts get a test (vitest for `src/lib`, Playwright for behaviour). Fix failing tests at the cause; never skip, loosen or delete an assertion to go green.
 8. **Comments** explain *why* only. Known limits use `// shortcut: <limit>, <when to upgrade>`.
-9. **Secrets & privacy.** No tokens, account IDs or `.env` in git; deploy secrets live in GitHub Actions secrets / Cloudflare only. Before every push: `git grep -nE "[redacted]|[redacted]"` must be empty and `private/` must stay ignored.
+9. **Secrets & privacy.** No tokens, account IDs or `.env` in git; deploy secrets live in GitHub Actions secrets / Cloudflare only. Before every push: `git grep -nFf private/phone.txt` must print nothing (the number lives only in git-ignored `private/phone.txt`) and `private/` must stay ignored.
 10. **Commits.** Small, one concern each, imperative subject, end with the `Co-Authored-By` line the session gives you. Commit only when the owner OKs it; never force-push, never rewrite history.
 11. **Docs move with code.** Update `docs/PROJECT_STATE.md` + this file's phase table at the end of every phase.
 
