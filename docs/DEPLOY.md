@@ -7,7 +7,7 @@ Host: **Cloudflare Workers static assets** (free plan, `*.workers.dev`). Config:
 |---|---|
 | `wrangler.jsonc`, `deploy` / `deploy:preview` scripts, localhost guard | done |
 | Local verification with `wrangler dev` | done — see below |
-| Public GitHub repo | **waiting for owner approval** |
+| Public GitHub repo | done — https://github.com/AtharvaisOp/portfolio (history scrubbed of the phone number before first push) |
 | Cloudflare login (`npx wrangler login`, owner does it) | waiting for owner |
 | Preview upload → owner checks it | not started |
 | Production deploy | **needs separate owner approval** |
