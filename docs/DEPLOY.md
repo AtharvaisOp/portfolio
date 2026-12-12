@@ -40,7 +40,7 @@ Test a deployed URL: `$env:BASE_URL = "<url>"; npm run test:e2e`.
 ## CI/CD (GitHub Actions) — how agents ship changes
 `.github/workflows/deploy.yml`: every push to `main` runs `npm ci` → check → unit tests → build (+ resume PDF) → Playwright/axe → `npm run deploy`. Pull requests run the same gate without deploying. A failing gate never deploys.
 - **So an agent's job is:** make the change, run the gate locally, commit, push to `main`. Live in ~3–5 minutes. Watch with `gh run watch`.
-- **Needs two repo secrets the owner sets** (Settings → Secrets → Actions, or `gh secret set NAME`): `CLOUDFLARE_API_TOKEN` (Cloudflare dashboard → My Profile → API Tokens → template "Edit Cloudflare Workers") and `CLOUDFLARE_ACCOUNT_ID` (from `npx wrangler whoami`). Until both exist the deploy step is skipped (gate still runs).
+- **Secrets set by owner 2026-12-13; first CI deploy succeeded (run 49021405564).** For reference — the two repo secrets (Settings → Secrets → Actions, or `gh secret set NAME`): `CLOUDFLARE_API_TOKEN` (Cloudflare dashboard → My Profile → API Tokens → template "Edit Cloudflare Workers") and `CLOUDFLARE_ACCOUNT_ID` (from `npx wrangler whoami`). Until both exist the deploy step is skipped (gate still runs).
 - The phone-number e2e test skips in CI (no `private/phone.txt` there); run it locally before pushing content changes.
 
 ## Roll back
