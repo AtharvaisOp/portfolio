@@ -8,8 +8,8 @@ Host: **Cloudflare Workers static assets** (free plan, `*.workers.dev`). Config:
 | `wrangler.jsonc`, `deploy` / `deploy:preview` scripts, localhost guard | done |
 | Local verification with `wrangler dev` | done — see below |
 | Public GitHub repo | done — https://github.com/AtharvaisOp/portfolio (history scrubbed of the phone number before first push) |
-| Cloudflare login (`npx wrangler login`, owner does it) | waiting for owner |
-| Preview upload → owner checks it | not started |
+| Cloudflare login (`npx wrangler login`, owner does it) | done (no card asked) |
+| Preview → owner checks it | **live for review:** https://atharva-portfolio-preview.atharvaghuge2006.workers.dev (separate Worker `atharva-portfolio-preview`, deployed with `--name`; delete it after production with `npx wrangler delete --name atharva-portfolio-preview`) |
 | Production deploy | **needs separate owner approval** |
 
 ## Verified locally under `wrangler dev` (real Cloudflare asset server, workerd 1.20261208)
@@ -18,6 +18,12 @@ Host: **Cloudflare Workers static assets** (free plan, `*.workers.dev`). Config:
 - `/about/` and `/about.html` → 307 to `/about` (one canonical URL per page).
 - All `public/_headers` headers present (CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP); `/_astro/*` cached 1 year immutable.
 - `BASE_URL=http://127.0.0.1:8787 npm run test:e2e` → **34/34 passed**: 0 axe violations, **0 console errors (so no CSP violations)**.
+
+## Verified on the real preview (2026-12-13)
+- All routes 200, unknown → 404, `/about/` → 307 `/about`, every `_headers` header present, canonical + sitemap use the preview URL.
+- `BASE_URL=<preview> npm run test:e2e` → 34/34 passed (0 axe violations, 0 console/CSP errors).
+- Lighthouse mobile: `/` 96/100/100/100 (LCP 2.3 s, CLS 0); `/work/kagaz` 97/100/100/100.
+- Why a separate Worker: `wrangler versions upload` needs an existing Worker, and a first `wrangler deploy` of `atharva-portfolio` would already be production.
 
 ## How to deploy
 ```powershell
