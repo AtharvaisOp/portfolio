@@ -7,8 +7,8 @@ Personal portfolio for Atharva Ghuge (3rd-year B.Tech CE, SAKEC Mumbai; backend 
 
 | Phase | Status | Output |
 |---|---|---|
-| 9 Polish | **in progress** | see §4 |
-| 10 Resume & content | next | owner input on copy, project details, screenshots; align resume headline to "Full-stack + AI engineer"; LinkedIn sync suggestions |
+| 9 Polish | done | `docs/POLISH.md` |
+| 10 Resume & content | **in progress** | `docs/RESUME_LINKEDIN.md` (awaiting approval); live-site screenshots done for Kagaz + ACM via headless Chrome (`chrome.exe --headless=new --screenshot --window-size=1440,900`) |
 | 11 Optimization | later | Lighthouse/axe, `public/_headers` (CSP, HSTS, cache rules), OG image, JSON-LD, Playwright + `@axe-core/playwright` tests, build-time resume PDF |
 | 12 Deploy | later | **ask owner** before creating the GitHub repo and before production deploy; Cloudflare Workers static assets via `wrangler.jsonc`; if signup needs a card, fall back to Vercel Hobby / GitHub Pages (`docs/COST.md`) |
 | 13 Evolution | later | runbooks: add project, change host, browser CMS (Sveltia/Keystatic) |
