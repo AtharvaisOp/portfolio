@@ -28,15 +28,49 @@ Personal portfolio for Atharva Ghuge (3rd-year B.Tech CE, SAKEC Mumbai; backend 
 - `src/components/` — Hero (wordmark + cutout + draggable stickers), Sticker, StatusStrip, TapedNote, SpecTable, Nav (native `<dialog>` mobile menu), Footer (copy-email), Icon (inline Lucide paths).
 - `src/scripts/stickers.ts` — drag/keyboard/tidy-up logic.
 - `src/styles/tokens.css` — DESIGN.md §10 tokens; `base.css` — globals and utility classes.
-- Pages: `/`, `/work`, `/work/[slug]`, `/about`, `/resume` (print = PDF for now), `/404`, `robots.txt`, sitemap.
+- Pages: `/`, `/work`, `/work/[slug]`, `/about`, `/resume` (links `/resume.pdf`, printed by `scripts/resume-pdf.mjs` at build), `/404`, `robots.txt`, sitemap.
 - Hero photo: `src/assets/hero-cutout.png` (rembg `isnet-general-use` from `D:\Atharva\Photo's\Blazzer.png`, cropped).
 
 Commands: `npm run dev` · `npm run build` (also writes dist/resume.pdf) · `npm run check` · `npm test` · `npm run test:e2e` (Playwright + axe, uses installed Chrome, port 4321) · `npm run og` (share image). Preview config: `.claude/launch.json` (`npx astro preview --port 4321`). Node 26 is installed; pnpm is not (we use npm).
 
-## 4. Phase 9 checklist (polish)
-See `docs/POLISH.md` for what was done and what's left.
+## 4. Code quality — rules for every change
+1. **Gate before any commit or deploy** — all must pass, in this order:
+   `npm run check` (0 errors, 0 warnings) → `npm test` → `npm run build` (11 pages + `dist/resume.pdf`) → `npm run test:e2e` (34/34, 0 axe violations). Paste the result lines in your phase summary; never say "should pass".
+2. **Smallest complete change.** Reuse what exists (`src/lib/content.ts`, components, tokens). No new dependency for a few lines; any new dependency gets exact pin (`-E`), a row in `docs/TECH_STACK.md` with licence, and must be free.
+3. **Content is data.** Career facts live only in `src/content/` and pass the Zod schemas; never hard-code them in pages. Unknown fact → `status: draft` + ask the owner.
+4. **Design.** `DESIGN.md` wins over code. Use tokens from `src/styles/tokens.css`; no raw colours/fonts/spacing, no UI libraries, no frameworks (ADR-008).
+5. **CSP-safe JS.** Only small vanilla modules in `<script>` tags that Astro bundles to files. No inline scripts/handlers, no third-party scripts, no `eval`. Change `public/_headers` only with a reason recorded in `docs/OPTIMIZATION.md`.
+6. **Accessibility is not optional.** Keyboard + reduced-motion paths for anything interactive; one `h1` per page; new pages go into the `pages` list in `tests/site.spec.ts`.
+7. **Tests with logic.** New branching logic or scripts get a test (vitest for `src/lib`, Playwright for behaviour). Fix failing tests at the cause; never skip, loosen or delete an assertion to go green.
+8. **Comments** explain *why* only. Known limits use `// shortcut: <limit>, <when to upgrade>`.
+9. **Secrets & privacy.** No tokens, account IDs or `.env` in git; deploy secrets live in GitHub Actions secrets / Cloudflare only. Before every push: `git grep -nE "[redacted]|[redacted]"` must be empty and `private/` must stay ignored.
+10. **Commits.** Small, one concern each, imperative subject, end with the `Co-Authored-By` line the session gives you. Commit only when the owner OKs it; never force-push, never rewrite history.
+11. **Docs move with code.** Update `docs/PROJECT_STATE.md` + this file's phase table at the end of every phase.
 
-## 5. Gotchas
+## 5. Phase 12 — Deploy (implementation guide)
+**Two owner approvals are required, asked separately:** (a) creating the public GitHub repo, (b) promoting to production. The owner creates/logs into the Cloudflare account themself; agents never create accounts, enter passwords, or add a card. If Cloudflare asks for a card → stop, fall back per `docs/COST.md`.
+
+Steps (smallest working path):
+1. **Repo** (after approval a): `gh repo create AtharvaisOp/<name> --public --source . --push`. Before pushing, run the §4 gate and the phone grep. Ask the owner for the repo name (suggest `portfolio`).
+2. **Wrangler config** — add `wrangler.jsonc` (once it exists, the owner's global rule says use Wrangler, not `cf`):
+   ```jsonc
+   {
+     "name": "atharva-portfolio",
+     "compatibility_date": "<today>",
+     "assets": { "directory": "./dist", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" }
+   }
+   ```
+   No Worker script is needed (assets only). Add `wrangler` as an exact-pinned devDependency and a `"deploy": "wrangler deploy"` script.
+3. **SITE_URL** — build with `SITE_URL=https://atharva-portfolio.<subdomain>.workers.dev` (the owner's subdomain shows after login). Without it canonical/OG/sitemap point at localhost. Add a test or build-time assert that fails if `dist/index.html` contains `localhost` when `CI` is set.
+4. **Local verification first:** `npx wrangler dev` → check in the browser: `/about` and `/work/kagaz` resolve, an unknown path returns the 404 page with status 404, response headers include the CSP/HSTS from `public/_headers`, and the console shows **no CSP violations** on every page (`astro preview` never tested `_headers`). Run `npm run test:e2e` against it by setting `baseURL` if needed.
+5. **Preview deploy:** `npx wrangler versions upload` gives a preview URL without touching production. Share it with the owner; rerun the checks there, plus Lighthouse mobile on `/`.
+6. **Production** (after approval b): `npx wrangler deploy`. Then: open the live URL, check headers with `curl -sI`, submit nothing anywhere (no Search Console etc. without the owner).
+7. **CI (optional, ask):** GitHub Actions on push to `main`: `npm ci` → gate → `wrangler deploy` with `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` as repo secrets the **owner** creates (scoped token: Workers Scripts edit only). `ubuntu-latest` has Google Chrome, so `resume-pdf.mjs` and e2e tests work; otherwise `PW_CHANNEL=chromium` after `npx playwright install --with-deps chromium`.
+8. **Record** in `docs/DEPLOY.md`: URLs, how to redeploy, how to roll back (`wrangler rollback`), where secrets live (names only). Update `docs/COST.md` (₹0) and the phase table.
+
+Done = live URL serves all 11 pages + `/resume.pdf`, headers verified, no console/CSP errors, canonical URLs use the real domain, owner approved.
+
+## 6. Gotchas
 - Astro 7: `z` from `astro/zod`, loaders from `astro/loaders`; Zod 4 (`z.url()`, `z.email()`).
 - `@astrojs/check` supports TypeScript ≤ 6; don't bump to TS 7.
 - `npm audit`: 5 moderate in svgo/css-what (build-time only, our own SVGs). Not exploitable here; recheck on Astro updates.
