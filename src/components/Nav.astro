@@ -9,7 +9,7 @@ const items = [
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
 <header class="nav wrap">
-  <a class="logo" href="/" aria-label="Atharva Ghuge, home">AG.</a>
+  <a class="logo" href="/">AG.<span class="sr-only"> Atharva Ghuge, home</span></a>
   <nav aria-label="Main">
     <ul class="pills">
       {items.map((i) => (

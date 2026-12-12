@@ -15,6 +15,13 @@ interface Props { title?: string; description?: string; noindex?: boolean }
 const me = (await getEntry('profile', 'atharva'))!.data;
 const { title, description = me.intro, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${me.name}` : `${me.name} · ${me.headline}`;
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: me.name, jobTitle: me.headline,
+  url: Astro.site?.href, email: `mailto:${me.email}`, image: new URL('/og.png', Astro.site).href,
+  address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' },
+  sameAs: [me.links.github, me.links.linkedin],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Shah & Anchor Kutchhi Engineering College' },
+};
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
 ---
 <!doctype html>
@@ -33,7 +40,12 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/i
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${me.name}: ${me.headline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {['/', '/index', '/index.html'].includes(Astro.url.pathname) && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

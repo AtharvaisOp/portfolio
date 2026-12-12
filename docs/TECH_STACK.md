@@ -13,7 +13,7 @@ Status: **approved 2026-12-12.** Versions = npm `latest` on 2026-12-12; exact pi
 | typescript (strict) + @astrojs/check | 6.0.3 (check doesn't support TS 7 yet) · 0.9.12 | Apache-2.0 · MIT | Type checking `.astro` and `.ts`. TS 7 is the new native compiler: confirm `astro check` support at install, else latest 6.x |
 | @fontsource/barlow-condensed, @fontsource-variable/dm-sans, @fontsource/dm-mono, @fontsource/instrument-serif | 5.3.1 | OFL-1.1 | Self-hosted fonts from DESIGN.md |
 | vitest | 5.1.2 | MIT | Unit tests (content helpers, sorting, schema rules) |
-| @playwright/test + @axe-core/playwright | 1.66.0 · 4.14.1 | Apache-2.0 · MPL-2.0 | E2E + automated accessibility checks (dev-only; MPL is fine unmodified) |
+| @playwright/test + @axe-core/playwright | 1.66.0 · 4.14.1 (installed) | Apache-2.0 · MPL-2.0 | E2E + axe checks, resume PDF, share image; uses installed Chrome (no browser download) |
 | eslint + eslint-plugin-astro | 10.17.0 · 3.2.3 | MIT | Linting |
 | prettier + prettier-plugin-astro | 3.10.2 · 1.1.2 | MIT | Formatting |
 | ~~pnpm~~ npm 11 | bundled with Node | Artistic-2.0 | Package manager + `package-lock.json` (pnpm wasn't installed; npm avoids a global install) |

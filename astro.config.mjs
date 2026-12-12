@@ -8,4 +8,6 @@ export default defineConfig({
   integrations: [mdx(), sitemap()],
   trailingSlash: 'never',
   build: { format: 'file' },
+  // Scripts as files (not inline) so the CSP can be script-src 'self' with no hashes.
+  vite: { build: { assetsInlineLimit: 0 } },
 });

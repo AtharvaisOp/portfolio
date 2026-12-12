@@ -30,7 +30,7 @@ const meta = [
         {d.links.writeup && <div><dt class="label">more</dt><dd><a href={d.links.writeup}>{new URL(d.links.writeup).host} ↗</a></dd></div>}
       </dl>
     </header>
-    {d.cover && <Image class="cover" src={d.cover.src} alt={d.cover.alt} widths={[640, 1024, 1328]} sizes="(min-width: 1400px) 1328px, 100vw" />}
+    {d.cover && <Image class="cover" src={d.cover.src} alt={d.cover.alt} loading="eager" fetchpriority="high" widths={[640, 1024, 1328]} sizes="(min-width: 1400px) 1328px, 100vw" />}
     <div class="body">
       {headings.length > 1 && (
         <nav class="toc mono" aria-label="On this page">

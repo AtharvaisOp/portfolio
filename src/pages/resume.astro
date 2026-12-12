@@ -17,7 +17,7 @@ const skills = (await getCollection('skills')).sort(byOrder);
   <div class="section wrap">
     <div class="actions">
       <h1 class="display d1">Resume</h1>
-      <button type="button" class="btn btn--primary" data-print>Save as PDF ↓</button>
+      <a class="btn btn--primary" href="/resume.pdf" download="Atharva_Ghuge_Resume.pdf">Download PDF ↓</a>
     </div>
     <article class="cv">
       <header>
@@ -46,9 +46,6 @@ const skills = (await getCollection('skills')).sort(byOrder);
     </article>
   </div>
 </Base>
-<script>
-  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
-</script>
 <style>
   .actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--s-4);margin-bottom:var(--s-7)}
   .cv{background:var(--c-ink);color:var(--c-ground);padding:clamp(var(--s-5),5vw,var(--s-8));max-width:900px;font-size:.9375rem;line-height:1.5}
@@ -63,11 +60,17 @@ const skills = (await getCollection('skills')).sort(byOrder);
   .cv ul{list-style:disc;padding-left:1.2em}
   .cv ul.plain{list-style:none;padding:0}
   .cv p{margin:0 0 var(--s-1)}
-  @media (max-width:600px){.row{flex-direction:column;gap:0}}
+  @media (max-width:600px){.row{flex-direction:column;gap:0}.row span{white-space:normal}}
+  .contact{overflow-wrap:anywhere}
   @media print{
     :global(body > *:not(main)),:global(.skip),.actions{display:none!important}
     :global(body){background:#fff}
     .section{padding:0}
-    .cv{max-width:none;padding:0;background:#fff;color:#000}
+    .cv{max-width:none;padding:0;background:#fff;color:#000;font-size:9.5pt;line-height:1.35}
+    .name{font-size:22pt}
+    .cv section{margin-top:10px}
+    h3{margin-bottom:6px;padding-bottom:3px}
+    .item{margin-bottom:5px}
+    .cv p{margin-bottom:1px}
   }
 </style>

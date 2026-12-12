@@ -1,0 +1,71 @@
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const pages = ['/', '/work', '/work/chitrapramaan', '/work/kagaz', '/work/votesphere', '/work/lunarsurface', '/work/sakec-acm-website', '/work/nlp-knowledge-repository', '/about', '/resume', '/404'];
+
+for (const path of pages) {
+  test(`${path}: loads, one h1, no a11y violations, no console errors`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(path);
+    await expect(page.locator('h1')).toHaveCount(1);
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
+
+test('no horizontal scroll at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const path of pages) {
+    await page.goto(path);
+    const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    expect(sw, path).toBeLessThanOrEqual(cw); // fails name the page
+  }
+});
+
+test('drafts are not built or linked', async ({ page }) => {
+  await page.goto('/work');
+  await expect(page.getByRole('link', { name: 'Insightz' })).toHaveCount(0);
+  const res = await page.request.get('/work/insightz');
+  expect(res.status()).toBe(404);
+});
+
+test('resume PDF is built', async ({ page }) => {
+  const res = await page.request.get('/resume.pdf');
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('pdf');
+});
+
+test('no phone number anywhere public', async ({ page }) => {
+  for (const path of ['/', '/about', '/resume']) {
+    await page.goto(path);
+    expect(await page.content(), path).not.toMatch(/[redacted]\s?[redacted]|[redacted]/);
+  }
+});
+
+test('stickers move with arrow keys and tidy up resets them', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // measure without the entrance animation
+  await page.goto('/');
+  const sticker = page.locator('[data-drag]').first();
+  const before = await sticker.boundingBox();
+  await sticker.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  const after = await sticker.boundingBox();
+  expect(Math.round(after!.x - before!.x)).toBe(16);
+  await page.getByRole('button', { name: 'tidy up' }).click();
+  expect(Math.round((await sticker.boundingBox())!.x)).toBe(Math.round(before!.x));
+});
+
+test('mobile menu opens, Esc closes, focus returns', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/');
+  const open = page.getByRole('button', { name: 'Menu' });
+  await open.click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(open).toBeFocused();
+});
