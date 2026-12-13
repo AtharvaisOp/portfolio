@@ -93,7 +93,7 @@ const [first, ...rest] = me.name.split(' ');
   }
   @keyframes bob{to{transform:translateY(-9px) rotate(1.2deg)}}
   @keyframes drift{to{transform:translate(var(--dx),var(--dy)) rotate(var(--dr))}}
-  @media (max-width:767px){.photo{translate:-58% 0}.desk :global(.spot-2),.desk :global(.spot-3){display:none}.desk :global(.spot-1){left:auto!important;right:0;top:74%!important}.desk :global(.spot-0){top:90%!important}.w2{top:calc(var(--t-hero) * .84 + 2%);bottom:auto;left:0;right:auto}}
+  @media (max-width:767px){.photo{translate:-58% 0;width:min(260px,66vw)} /* smaller photo leaves a slot under GHUGE for the top sticker, off the face (owner, 2026-12-13) */.desk :global(.spot-2),.desk :global(.spot-3){display:none}.desk :global(.spot-1){left:auto!important;right:0;top:calc(var(--t-hero) * 1.68 + 2% + 8px)!important}.desk :global(.spot-0){top:90%!important}.w2{top:calc(var(--t-hero) * .84 + 2%);bottom:auto;left:0;right:auto}}
   .intro{position:relative;z-index:5;padding-top:var(--s-6)}
   .headline{color:var(--c-accent);margin-bottom:var(--s-3)}
   .ctas{display:flex;flex-wrap:wrap;gap:var(--s-3);margin:var(--s-5) 0 var(--s-4)}
