@@ -250,7 +250,7 @@ export function initVeil(box = document.querySelector<HTMLElement>('[data-veil]'
       setTexParams(gl.LINEAR_MIPMAP_LINEAR);
       image = src;
       // when the boot screen is up, print the dots after its wipe
-      introStart = performance.now() + (document.querySelector('[data-boot]') ? 1100 : 0);
+      introStart = performance.now() + (document.querySelector('[data-boot]') ? 2300 : 0);
       wake();
     };
     src.src = img.currentSrc || img.src;

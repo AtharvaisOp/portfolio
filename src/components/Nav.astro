@@ -43,8 +43,10 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   dlg?.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => dlg.close()));
   import { initBar } from '../scripts/bar';
   import { initGlide } from '../scripts/glide';
+  import { initBlur } from '../scripts/blur';
   initBar();
   initGlide();
+  initBlur();
 </script>
 
 <style>

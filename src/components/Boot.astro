@@ -1,31 +1,42 @@
 ---
-// Terminal boot screen (DESIGN.md §7 exception, approved 2026-12-13). Pure CSS: it dismisses itself even without JS,
-// never takes pointer events, and the page is already rendered underneath. Script only skips it on repeat visits.
+// Terminal boot screen (DESIGN.md §7 exception, owner 2026-12-13): ~2.4s, the command types out, steps tick "ok",
+// a thin progress bar fills, then it wipes up. Pure CSS timeline: dismisses itself without JS and never takes
+// pointer events. Plays on every arrival from outside the site (and on reload); moving between our own pages skips it.
 const lines = ['compiling stickers', 'linking projects', 'brewing chai'];
+const cmd = 'npm run atharva';
 ---
 <div class="boot motion-ok" data-boot aria-hidden="true">
-  <p class="cmd"><span class="ps">$</span> npm run atharva</p>
+  <p class="cmd"><span class="ps">$</span> <span class="type" style={`--n:${cmd.length}`}>{cmd}</span></p>
   {lines.map((l, i) => <p class="ln" style={`--i:${i}`}>&gt; {l}… <span class="ok">ok</span></p>)}
   <p class="ln ready" style={`--i:${lines.length}`}>✓ ready<span class="caret"></span></p>
+  <span class="meta">atharva.ghuge · build 2026</span>
+  <span class="bar"></span>
 </div>
 
 <script>
-  // shortcut: a repeat visit may flash the boot screen for one frame before this runs; fine for a 1s cosmetic.
+  // shortcut: a module can run after first paint, so an in-site visit to home may flash this for a frame.
   try {
-    if (sessionStorage.getItem('booted')) document.querySelector('[data-boot]')?.remove();
-    else sessionStorage.setItem('booted', '1');
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const fromSite = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (fromSite && nav?.type !== 'reload') document.querySelector('[data-boot]')?.remove();
   } catch {}
 </script>
 
 <style>
-  .boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:center;gap:var(--s-2);padding:0 var(--gutter);background:var(--c-ground);font:var(--t-mono)/1.4 var(--f-mono);color:var(--c-muted);pointer-events:none;animation:wipe var(--d-slow) var(--e-out) 1000ms forwards}
+  .boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:center;gap:var(--s-2);padding:0 var(--gutter);background:radial-gradient(circle,var(--c-line) 1px,transparent 1.5px) 0 0/24px 24px,var(--c-ground);font:var(--t-mono)/1.4 var(--f-mono);color:var(--c-muted);pointer-events:none;animation:wipe var(--d-slow) var(--e-out) 2200ms forwards}
   .cmd{color:var(--c-ink)}
+  .type{display:inline-block;vertical-align:bottom;overflow:hidden;white-space:nowrap;width:0;animation:type 700ms steps(var(--n)) 200ms forwards}
   .ps,.ok,.ready{color:var(--c-accent)}
-  .ln{opacity:0;animation:show 1ms calc(180ms + var(--i) * 170ms) forwards}
-  .caret{display:inline-block;width:.6em;height:1.1em;margin-left:var(--s-1);vertical-align:text-bottom;background:var(--c-accent);animation:blink 400ms steps(1) infinite}
+  .ln{opacity:0;animation:show 1ms calc(1050ms + var(--i) * 260ms) forwards}
+  .ok{opacity:0;animation:show 1ms calc(1200ms + var(--i) * 260ms) forwards}
+  .ready .caret{display:inline-block;width:.6em;height:1.1em;margin-left:var(--s-1);vertical-align:text-bottom;background:var(--c-accent);animation:blink 400ms steps(1) infinite}
+  .meta{position:absolute;left:var(--gutter);bottom:var(--s-6);font-size:var(--t-mono-s);opacity:.5}
+  .bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--c-accent);transform-origin:left;transform:scaleX(0);opacity:.7;animation:fill 1800ms cubic-bezier(.3,.1,.2,1) 200ms forwards}
+  @keyframes type{to{width:calc(var(--n) * 1ch)}}
   @keyframes show{to{opacity:1}}
   @keyframes blink{50%{opacity:0}}
+  @keyframes fill{to{transform:scaleX(1)}}
   @keyframes wipe{to{transform:translateY(-100%);visibility:hidden}}
-  @media (prefers-reduced-motion:reduce){.boot{animation-name:fade}.caret{animation:none}}
   @keyframes fade{to{opacity:0;visibility:hidden}}
+  @media (prefers-reduced-motion:reduce){.boot{animation-name:fade}.caret{animation:none}}
 </style>

@@ -11,6 +11,8 @@ for (const path of pages) {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(path);
     await expect(page.locator('h1')).toHaveCount(1);
+    // audit the settled text, not blur-in mid-reveal (unrevealed text below the fold sits at opacity 0)
+    await page.addStyleTag({ content: '.bw,.bb{filter:none!important;opacity:1!important;translate:none!important;transition:none!important}' });
     const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([]);
     expect(errors).toEqual([]);
@@ -104,18 +106,19 @@ test('CMS admin page is served, pinned and kept out of search', async ({ page })
   expect(await (await page.request.get('/robots.txt')).text()).toContain('Disallow: /admin');
 });
 
-test('boot screen plays once per visit, never blocks clicks, fades out under reduced motion', async ({ page }) => {
+test('boot screen plays on arrival, skipped in-site, never blocks clicks, fades out under reduced motion', async ({ page }) => {
   await page.goto('/');
   const boot = page.locator('[data-boot]');
   await expect(boot).toHaveCount(1);
   await expect(boot).toHaveCSS('pointer-events', 'none');
-  await expect(boot).toBeHidden({ timeout: 3000 });
-  await page.reload();
-  await expect(boot).toHaveCount(0);
+  await expect(boot).toBeHidden({ timeout: 4000 });
+  await page.getByRole('link', { name: 'About' }).first().click();
+  await page.getByRole('link', { name: 'AG.' }).first().click(); // in-site trip home skips the boot
+  await expect(page.locator('[data-boot]')).toHaveCount(0);
   const fresh = await page.context().browser()!.newPage({ reducedMotion: 'reduce' });
   await fresh.goto(page.url());
   await expect(fresh.locator('[data-boot]')).toBeVisible();
-  await expect(fresh.locator('[data-boot]')).toBeHidden({ timeout: 3000 });
+  await expect(fresh.locator('[data-boot]')).toBeHidden({ timeout: 4000 });
   await fresh.close();
 });
 
@@ -150,15 +153,12 @@ test('hero name reads as one heading and swells under the pointer', async ({ pag
   await expect.poll(() => first.evaluate((el) => el.style.fontVariationSettings)).toMatch(/wght\W+[3-6]\d\d/);
 });
 
-test('about shows the stack as one gentle logo rail, pausable', async ({ page }) => {
+test('about shows the stack as one gentle logo rail', async ({ page }) => {
   await page.goto('/about');
   const loops = page.locator('.loop');
   await expect(loops).toHaveCount(1);
   await expect(loops.first().locator('svg').first()).toBeVisible();
-  const btn = loops.first().locator('[data-loop-toggle]');
-  await expect(btn).toHaveText('pause');
-  await btn.click();
-  await expect(btn).toHaveAttribute('aria-pressed', 'true');
+  await expect(loops.first().locator('[data-loop-toggle]')).toHaveCount(0); // owner removed the toggle
 });
 
 test('project rows get the target cursor for mouse users, even with reduced motion', async ({ page, isMobile }) => {
@@ -179,4 +179,12 @@ test('hero line rotates through true, CMS-backed phrases', async ({ page }) => {
   const rot = page.locator('[data-rotate]');
   const first = await rot.textContent();
   await expect.poll(() => rot.textContent(), { timeout: 8000 }).not.toBe(first);
+});
+
+test('text blurs into focus as it scrolls into view', async ({ page }) => {
+  await page.goto('/about');
+  const h = page.locator('main h1').first();
+  await expect(h).toHaveClass(/is-in/);
+  await expect(h.locator('.bw').first()).toHaveCSS('opacity', '1');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('About');
 });

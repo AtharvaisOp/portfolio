@@ -53,3 +53,9 @@ html[data-tcur] [data-cursor-scope],html[data-tcur] [data-cursor-scope] *{cursor
 .tcur i{position:absolute;top:0;left:0;width:12px;height:12px;border:solid var(--c-accent);border-width:2px 0 0 2px;transform-origin:0 0}
 .tcur b{position:absolute;top:0;left:0;width:5px;height:5px;border-radius:50%;background:var(--c-accent)}
 .tcur span{position:absolute;top:0;left:0;padding:2px 6px;background:var(--c-accent);color:var(--c-on-accent);font:500 var(--t-mono-s)/1.3 var(--f-mono);white-space:nowrap;opacity:0}
+
+/* Blur-in text (src/scripts/blur.ts, rotate.ts): .bw = one word, .bb = whole block; .is-in brings it into focus. */
+.bw{display:inline-block}
+.bw,.bb{filter:blur(8px);opacity:0;translate:0 -.3em;transition:filter 600ms var(--e-out),opacity 600ms var(--e-out),translate 700ms var(--e-out);transition-delay:calc(min(var(--i,0),16) * 40ms)}
+.is-in .bw,.bb.is-in{filter:none;opacity:1;translate:none}
+@media (prefers-reduced-motion:reduce){.bw,.bb{translate:none}}
