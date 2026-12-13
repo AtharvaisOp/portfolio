@@ -14,7 +14,7 @@ const tags = [...new Set(current.flatMap((p) => p.data.tags))].sort();
     <p class="label">{current.length} projects · ★ = featured on home</p>
     <h1 class="display d1">Work</h1>
     <p class="lead">Everything I'd stand behind. Click a project for the full story.</p>
-    <ul class="chips mono" aria-label="Topics">{tags.map((t) => <li>{t}</li>)}</ul>
+    <p class="topics mono"><span class="label">Topics covered:</span> {tags.join(' · ')}</p>
     <SpecTable items={current} />
     {archived.length > 0 && (
       <details class="archived">
@@ -26,8 +26,7 @@ const tags = [...new Set(current.flatMap((p) => p.data.tags))].sort();
 </Base>
 <style>
   h1{margin:var(--s-3) 0 var(--s-5)}
-  .chips{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:var(--s-6) 0}
-  .chips li{border:1px solid var(--c-line-strong);border-radius:var(--r-pill);padding:var(--s-1) var(--s-3);color:var(--c-ink-2)}
+  .topics{margin:var(--s-6) 0;color:var(--c-ink-2)}
   .archived{margin-top:var(--s-7)}
   summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 </style>

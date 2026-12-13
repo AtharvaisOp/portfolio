@@ -8,7 +8,8 @@ const items = [
 ];
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
-<header class="nav wrap">
+<header class="bar" data-bar>
+<div class="nav wrap">
   <a class="logo" href="/">AG.<span class="sr-only"> Atharva Ghuge, home</span></a>
   <nav aria-label="Main">
     <ul class="pills">
@@ -33,15 +34,22 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       <li><a href="#contact" data-menu-close>Say hi</a></li>
     </ul>
   </dialog>
+</div>
 </header>
 
 <script>
   const dlg = document.querySelector<HTMLDialogElement>('[data-menu]');
   document.querySelector('[data-menu-open]')?.addEventListener('click', () => dlg?.showModal());
   dlg?.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => dlg.close()));
+  import { initBar } from '../scripts/bar';
+  initBar();
 </script>
 
 <style>
+  /* Sticky bar: hides while scrolling down, returns on scroll up (scripts/bar.ts). Transform only. */
+  .bar{position:sticky;top:0;z-index:10;background:var(--c-ground);border-bottom:1px solid transparent;transition:transform var(--d-base) var(--e-out),border-color var(--d-base) var(--e-out)}
+  .bar[data-scrolled]{border-bottom-color:var(--c-line)}
+  .bar[data-hidden]{transform:translateY(-100%)}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);min-height:80px;position:relative;z-index:10}
   .logo{font:800 1.75rem/1 var(--f-display);text-decoration:none;letter-spacing:.01em}
   .logo:hover{color:var(--c-accent)}

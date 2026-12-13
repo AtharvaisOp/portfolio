@@ -1,5 +1,5 @@
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px} /* clears the sticky nav bar */
 body{margin:0;background:var(--c-ground);color:var(--c-ink);font:400 var(--t-body)/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
 @media (min-width:1024px){body{font-size:17px}}
 img,svg{display:block;max-width:100%;height:auto}

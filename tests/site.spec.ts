@@ -74,3 +74,24 @@ test('mobile menu opens, Esc closes, focus returns', async ({ page }) => {
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(open).toBeFocused();
 });
+
+test('nav bar hides on scroll down and returns on scroll up', async ({ page }) => {
+  await page.goto('/work/chitrapramaan');
+  const bar = page.locator('[data-bar]');
+  await page.mouse.wheel(0, 1200);
+  await expect(bar).toHaveAttribute('data-hidden', '');
+  await page.mouse.wheel(0, -300);
+  await expect(bar).not.toHaveAttribute('data-hidden', '');
+});
+
+test('contact is one selection away from Selected work', async ({ page }) => {
+  await page.goto('/');
+  const link = page.locator('#work').getByRole('link', { name: 'Say hi ↓' });
+  await expect(link).toHaveAttribute('href', '#contact');
+});
+
+test('work topics are plain text, not buttons', async ({ page }) => {
+  await page.goto('/work');
+  await expect(page.getByText('Topics covered:')).toBeVisible();
+  await expect(page.locator('ul[aria-label="Topics"]')).toHaveCount(0);
+});
