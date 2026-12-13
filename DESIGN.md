@@ -32,7 +32,7 @@ If code and this file disagree, this file wins until it is changed on purpose.
 Rule: a joke never replaces a fact. If a sentence carries information a recruiter needs, it's plain.
 
 **Anti-patterns** (rejected unless a specific rationale is written down)
-Gradient washes; glassmorphism; glow; rounded-card bento grids; skill percentage bars; decorative animation on every section; generic hero copy; testimonials; fake metrics; emoji as icons; lorem ipsum anywhere public; loading screens before content (one exception: the terminal boot screen, §7); scroll-jacking; WebGL/3D in v1; custom cursor. Exception (owner, 2026-12-13): the hero photo's dither veil (§5) is WebGL.
+Gradient washes; glassmorphism; glow; rounded-card bento grids; skill percentage bars; decorative animation on every section; generic hero copy; testimonials; fake metrics; emoji as icons; lorem ipsum anywhere public; loading screens before content (one exception: the terminal boot screen, §7); scroll-jacking; WebGL/3D in v1; custom cursor. Exceptions (owner, 2026-12-13): the hero photo's halftone (§5) is WebGL with a soft glow edge; a target cursor appears only over project lists (§7).
 
 ## 2. Colour
 
@@ -110,7 +110,8 @@ Rules: body measure ≤ 68ch. Nothing below 13px. Headings follow document order
 - **No blur shadows.** Depth comes from (a) surface steps, (b) the **sticker outline** `0 0 0 4px var(--c-ground), 0 0 0 6px <sticker colour>`, (c) **tape** (`--c-ink` at 20% opacity, 90×26px, rotated) on notes.
 - **Tilt tokens:** `--tilt-note` ±0.5–1.5° · `--tilt-tag` ±2–5° · `--tilt-sticker` ±6–8°. Text inside any tilt stays horizontal-readable (≤8°).
 - **Cutout photo:** transparent-background WebP/AVIF; sits in front of **both** name lines and behind the stickers. Explicit width/height to prevent layout shift.
-- **Dither veil (owner, 2026-12-13):** the photo is drawn as 1-bit Floyd–Steinberg dots in `--c-ground`/`--c-ink` on a WebGL canvas; the pointer reveals the real photo, which knits back into dots (~1s); a click sends a colour ring. The `<img>` stays in the DOM (alt text, LCP) and shows as-is without WebGL2. Code: `src/scripts/veil.ts` (port of React Bits DitherVeil, `ogl`).
+- **Halftone photo (owner, 2026-12-13):** the cutout is printed as a 45° halftone in `--c-accent` dots on a WebGL2 canvas, clipped to the cutout's own alpha so the edge stays exact; a thin ink edge + soft glow (`drop-shadow`) follows that silhouette. The pointer swells the dots back into the real photo (lingers ~1s); a click sends a ring. The `<img>` stays in the DOM (alt text, LCP) and shows as-is without WebGL2. Code: `src/scripts/veil.ts` (hybrid of React Bits HalftoneReveal + DitherVeil, raw WebGL, no library).
+- **Hero name:** set in Archivo Variable (`--f-press`; Barlow Condensed has no variable cut) at wght 800 / wdth 62 to match the poster. **Text pressure:** letters near the pointer ease toward wght 300 / wdth 88; a click sends a ripple. Screen readers get one `sr-only` “Atharva Ghuge”. Off under reduced motion. Code: `src/scripts/pressure.ts`.
 - **Project imagery:** real screenshots only, square corners, 1px `--c-line` border, inside a note or detail page. No device mockups.
 - **Icons:** inline stroke SVG, 1.8 stroke, round caps; source Lucide (ISC licence) or hand-drawn. Decorative icons `aria-hidden`.
 
@@ -215,3 +216,7 @@ Built in Phase 7–8; this defines what they look like.
   --e-out:cubic-bezier(.2,.8,.2,1); --e-pop:cubic-bezier(.34,1.56,.64,1);
 }
 ```
+
+### Additions (owner, 2026-12-13)
+- **Logo loop (About):** the skills list from `skills.yaml` slides past as two mono rows with Simple Icons glyphs (CC0), opposite directions, paused on hover/focus and by a visible pause button (WCAG 2.2.2). Reduced motion: one still, wrapped list. Code: `src/components/LogoLoop.astro`, pure CSS.
+- **Target cursor (project lists only):** over the home project notes and the /work table, mouse users get four `--c-accent` brackets that spin while roaming and snap around the hovered project, with a mono label (“read the case study →”). Not on touch, not under reduced motion, keyboard focus ring unchanged. Code: `src/scripts/target.ts` (after React Bits TargetCursor).

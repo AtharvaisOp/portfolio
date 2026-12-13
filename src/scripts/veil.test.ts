@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { diffuse, hexToRgb } from './veil';
+import { containRect, hexToRgb } from './veil';
 
 describe('veil', () => {
   it('parses CSS hex colours, including short and padded forms', () => {
@@ -8,17 +8,9 @@ describe('veil', () => {
     expect(hexToRgb('nope')).toEqual([0, 0, 0]);
   });
 
-  it('dithers mid-grey to about half the dots on, 1-bit, keeping alpha', () => {
-    const n = 32 * 32, px = new Uint8ClampedArray(n * 4);
-    for (let i = 0; i < n; i++) px.set([128, 128, 128, i % 2 ? 255 : 0], i * 4);
-    const out = diffuse(px, 32, 32, (v) => v);
-    let on = 0;
-    for (let i = 0; i < n; i++) {
-      expect([0, 255]).toContain(out[i * 4]);
-      expect(out[i * 4 + 3]).toBe(px[i * 4 + 3]);
-      on += out[i * 4] ? 1 : 0;
-    }
-    expect(on / n).toBeGreaterThan(0.45);
-    expect(on / n).toBeLessThan(0.55);
+  it('fits the image inside the box, centred, keeping its aspect', () => {
+    expect(containRect(200, 100, 100, 100)).toEqual([50, 0, 100, 100]); // wide box: side bars
+    expect(containRect(100, 200, 200, 100)).toEqual([0, 75, 100, 50]); // tall box: top/bottom bars
+    expect(containRect(300, 150, 600, 300)).toEqual([0, 0, 300, 150]); // same aspect: fills
   });
 });

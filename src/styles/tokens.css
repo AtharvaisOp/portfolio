@@ -10,6 +10,7 @@
   --f-body:"DM Sans Variable","DM Sans",system-ui,sans-serif;
   --f-mono:"DM Mono",ui-monospace,monospace;
   --f-serif:"Instrument Serif",Georgia,serif;
+  --f-press:"Archivo Variable","Barlow Condensed","Arial Narrow",sans-serif;
 
   --t-hero:clamp(5.5rem,22vw,20.5rem); --t-d1:clamp(3rem,7vw,6.5rem);
   --t-d2:clamp(2.25rem,4vw,3.25rem);  --t-serif:clamp(1.5rem,2.6vw,3.25rem);

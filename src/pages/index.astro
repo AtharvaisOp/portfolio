@@ -23,7 +23,7 @@ const skills = (await getCollection('skills')).sort(byOrder);
         <h2 id="work-title" class="display d1">Selected work</h2>
         <p class="serif tagline">the ones I'd demo at 2am</p>
       </div>
-      <div class="notes">{work.map((p, i) => <TapedNote p={p} i={i} />)}</div>
+      <div class="notes" data-cursor-scope>{work.map((p, i) => <TapedNote p={p} i={i} />)}</div>
       <p class="more"><a class="btn" href="/work">All projects →</a> <a class="btn" href="#contact">Say hi ↓</a></p>
     </section>
   )}

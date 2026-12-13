@@ -1,4 +1,5 @@
 ---
+import '@fontsource-variable/archivo/wdth.css';
 import { Picture } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
 import cutout from '../assets/hero-cutout.png';
@@ -15,9 +16,10 @@ const [first, ...rest] = me.name.split(' ');
 ---
 <section class="hero grid-bg" data-desk aria-labelledby="hero-title">
   <div class="stage wrap">
-    <h1 id="hero-title" class="word">
-      <span class="w1">{first}</span>{" "}
-      <span class="w2">{rest.join(' ')}</span>
+    <h1 id="hero-title" class="word" data-press>
+      <span class="sr-only">{me.name}</span>
+      <span class="w1" aria-hidden="true">{[...first].map((c) => <span class="ch">{c}</span>)}</span>
+      <span class="w2" aria-hidden="true">{[...rest.join(' ')].map((c) => <span class="ch">{c}</span>)}</span>
     </h1>
     <div class="photo" data-veil>
     <Picture
@@ -46,8 +48,10 @@ const [first, ...rest] = me.name.split(' ');
 <script>
   import { initDesk } from '../scripts/stickers';
   import { initVeil } from '../scripts/veil';
+  import { initPressure } from '../scripts/pressure';
   initDesk();
   initVeil();
+  initPressure();
 </script>
 
 <style>
@@ -56,13 +60,16 @@ const [first, ...rest] = me.name.split(' ');
   :global(:root:has([data-boot])) .hero{--boot:1100ms}
   .hero{padding-bottom:var(--s-7);overflow:hidden;border-bottom:1px solid var(--c-line)}
   .stage{position:relative;height:clamp(440px,50vw,620px)}
-  .word{position:absolute;inset:0;z-index:1;font:800 var(--t-hero)/.84 var(--f-display);text-transform:uppercase;letter-spacing:-.01em;color:var(--c-accent);pointer-events:none}
+  .word{position:absolute;inset:0;z-index:1;font:var(--t-hero)/.84 var(--f-press);text-transform:uppercase;letter-spacing:-.01em;color:var(--c-accent);pointer-events:none}
+  .ch{display:inline-block;font-variation-settings:'wght' 800,'wdth' 62}
   .w1{position:absolute;top:2%;left:0;animation:rise var(--d-hero) var(--e-out) var(--boot) both}
   .w2{position:absolute;bottom:4%;right:0;animation:rise var(--d-hero) var(--e-out) calc(var(--boot) + 160ms) both}
   /* Both name lines sit behind the photo; the photo is a box so the dither canvas can lie exactly over the <img>. */
   .photo{position:absolute;z-index:2;bottom:0;left:50%;translate:-90% 0;width:clamp(300px,40vw,520px);touch-action:pan-y;animation:rise var(--d-hero) var(--e-out) calc(var(--boot) + 80ms) both}
   .photo :global(img){display:block;width:100%;height:auto}
-  .photo :global(canvas){position:absolute;inset:0}
+  .photo :global(canvas){position:absolute;inset:0;width:100%;height:100%}
+  /* Owner-requested outline: a thin ink edge plus a soft glow, following the cutout's alpha (img or canvas). */
+  .photo{filter:drop-shadow(0 0 1.5px var(--c-ink)) drop-shadow(0 0 14px rgb(237 234 228 / .28))}
   .photo:global(.is-veiled) :global(img){opacity:0}
   .desk{position:absolute;inset:0;z-index:4;pointer-events:none}
   .desk > *{pointer-events:auto}

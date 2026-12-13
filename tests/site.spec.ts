@@ -118,7 +118,7 @@ test('boot screen plays once per visit, never blocks clicks, skipped with reduce
   await fresh.close();
 });
 
-test('hero photo is dithered on a canvas, original image kept for a11y', async ({ page }) => {
+test('hero photo is a halftone on a canvas, original image kept for a11y', async ({ page }) => {
   await page.goto('/');
   const veil = page.locator('[data-veil]');
   await expect(veil.locator('canvas')).toHaveCount(1);
@@ -137,4 +137,38 @@ test('hero stickers bob and drift away on scroll', async ({ page }) => {
   const before = await spot.boundingBox();
   await page.mouse.wheel(0, 400);
   await expect.poll(async () => (await spot.boundingBox())!.y - before!.y).toBeLessThan(-400 - 40);
+});
+
+test('hero name reads as one heading and swells under the pointer', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Atharva Ghuge');
+  const first = page.locator('.w1 .ch').first();
+  const box = (await first.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await expect.poll(() => first.evaluate((el) => el.style.fontVariationSettings)).toMatch(/wght\W+[3-6]\d\d/);
+});
+
+test('about shows the stack as two logo loops, pausable', async ({ page }) => {
+  await page.goto('/about');
+  const loops = page.locator('.loop');
+  await expect(loops).toHaveCount(2);
+  await expect(loops.first().locator('svg').first()).toBeVisible();
+  const btn = loops.first().locator('[data-loop-toggle]');
+  await expect(btn).toHaveText('pause');
+  await btn.click();
+  await expect(btn).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('project rows get the target cursor for mouse users only', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'touch devices keep the normal cursor by design');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/work');
+  const row = page.locator('tr.cursor-target').first();
+  const box = (await row.boundingBox())!;
+  await page.mouse.move(box.x + 40, box.y + box.height / 2);
+  await expect(page.locator('html')).toHaveAttribute('data-tcur', '');
+  await expect.poll(() => page.locator('.tcur span').evaluate((el) => Number(getComputedStyle(el).opacity))).toBeGreaterThan(0.5);
+  await page.mouse.move(5, 5);
+  await expect(page.locator('html')).not.toHaveAttribute('data-tcur', '');
 });

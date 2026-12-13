@@ -4,12 +4,17 @@ interface Props { p: CollectionEntry<'projects'>; i: number }
 const { p, i } = Astro.props;
 const tilt = [-1.2, 0.8, -0.6][i % 3];
 ---
-<article class="note" style={`--tilt:${tilt}deg`}>
+<article class="note cursor-target" data-cursor-label="open case study →" style={`--tilt:${tilt}deg`}>
   <span class="label">{String(i + 1).padStart(2, '0')} · {p.data.year}</span>
   <h3 class="display"><a href={`/work/${p.id}`}>{p.data.title}</a></h3>
   <p>{p.data.summary}</p>
   <p class="label stack">{p.data.stack.slice(0, 4).join(' · ')}</p>
 </article>
+<script>
+  import { initTarget } from '../scripts/target';
+  initTarget();
+</script>
+
 <style>
   .note{position:relative;background:var(--c-surface);border-top:6px solid var(--c-accent);padding:var(--s-6) var(--s-5) var(--s-5);rotate:var(--tilt);transition:rotate var(--d-base) var(--e-out),translate var(--d-base) var(--e-out)}
   .note::before{content:'';position:absolute;top:-16px;left:50%;width:90px;height:26px;translate:-50% 0;rotate:-3deg;background:color-mix(in srgb,var(--c-ink) 20%,transparent)}

@@ -3,11 +3,11 @@ import type { CollectionEntry } from 'astro:content';
 interface Props { items: CollectionEntry<'projects'>[] }
 const { items } = Astro.props;
 ---
-<table class="spec">
+<table class="spec" data-cursor-scope>
   <thead><tr><th scope="col">#</th><th scope="col">Project</th><th scope="col">What it proves</th><th scope="col">Stack</th><th scope="col">Year</th></tr></thead>
   <tbody>
     {items.map((p, i) => (
-      <tr>
+      <tr class="cursor-target" data-cursor-label="read the case study →">
         <td class="label">{String(i + 1).padStart(2, '0')}{p.data.featured && <span title="Featured"> ★</span>}</td>
         <th scope="row"><a href={`/work/${p.id}`}>{p.data.title}</a>{p.data.status === 'draft' && <span class="label"> (draft)</span>}</th>
         <td>{p.data.proves}</td>
@@ -17,6 +17,11 @@ const { items } = Astro.props;
     ))}
   </tbody>
 </table>
+<script>
+  import { initTarget } from '../scripts/target';
+  initTarget();
+</script>
+
 <style>
   .spec{width:100%;border-collapse:collapse;text-align:left}
   th,td{padding:var(--s-4) var(--s-3);border-bottom:1px solid var(--c-line);vertical-align:baseline}
