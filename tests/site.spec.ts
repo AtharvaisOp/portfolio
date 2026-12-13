@@ -193,3 +193,11 @@ test('resume loads in one go, no blur-in', async ({ page }) => {
   await page.goto('/resume');
   await expect(page.locator('main .bw, main .bb')).toHaveCount(0);
 });
+
+test('case study demo clip plays in view and screenshots render', async ({ page }) => {
+  await page.goto('/work/chitrapramaan');
+  const v = page.locator('video[data-demo]');
+  await v.scrollIntoViewIfNeeded();
+  await expect.poll(() => v.evaluate((el: HTMLVideoElement) => !el.paused && el.currentTime > 0), { timeout: 8000 }).toBe(true);
+  await expect(page.locator('.shots img')).toHaveCount(3);
+});

@@ -9,6 +9,20 @@ team: solo
 stack: [FastAPI, Python, Next.js, Solidity, Ethereum Sepolia, IPFS]
 tags: [ai, web3, security, backend]
 links: { repo: https://github.com/AtharvaisOp/ChitraPramaan }
+demo:
+  src: /media/chitrapramaan-demo.mp4
+  poster: ./images/chitrapramaan-poster.webp
+  caption: The full flow, sped up — upload, analyse, review matches, anchor, re-verify. Third-party faces blurred.
+shots:
+  - src: ./images/chitrapramaan-review.webp
+    alt: Review screen listing ranked web matches with similarity scores of 0.944 and 0.920, one selected for anchoring
+    caption: A person picks the match; the model only ranks.
+  - src: ./images/chitrapramaan-anchored.webp
+    alt: Claim anchored screen showing the SHA-256 fingerprint, the IPFS CID and the Sepolia transaction
+    caption: The claim's fingerprint, IPFS CID and Sepolia transaction.
+  - src: ./images/chitrapramaan-verified.webp
+    alt: Re-verify screen with a green Verification passed banner after recomputing the fingerprint from IPFS
+    caption: Re-verify recomputes the fingerprint from IPFS and checks it on-chain.
 featured: true
 order: 1
 updated: 2026-12-12
@@ -26,7 +40,11 @@ Reverse image search finds pictures that *look* similar. It can't tell you wheth
 ## My contribution
 - A user uploads a consented image; the system detects the face, searches the web for matching social-source images and re-ranks the results using face embeddings.
 - A human reviews the candidates and confirms before any claim is created, so the model never decides alone.
+- I built it from scratch, end to end. The GitHub repo shows a few teammates' commits only because the hackathon we entered required every team member to contribute.
 - Claim data is pinned to IPFS, and a SHA-256 fingerprint / CID pair is anchored on Ethereum Sepolia, giving a timestamped record anyone can verify independently.
 
 ## Architecture & decisions
 FastAPI (Python) for the detection and ranking pipeline, Next.js for the review interface, and a Solidity contract on Sepolia for anchoring.
+
+## Result
+Works end to end on the Sepolia testnet, as the demo above shows: a photo goes in, ranked matches come out with similarity scores, a person confirms one, and the claim is pinned and anchored. Anyone can then re-verify it, and the check recomputes the fingerprint from the public IPFS copy and compares it with the on-chain record. Photos without a clear face are rejected before any search runs.

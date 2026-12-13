@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { byOrder, fmtRange, visible } from '../../lib/content';
 
@@ -14,6 +14,7 @@ const d = p.data;
 const meta = [
   ['role', d.role], ['when', fmtRange(d.dates.start, d.dates.end)], ['stack', d.stack.join(' · ')],
 ].filter(([, v]) => v);
+const poster = d.demo && (await getImage({ src: d.demo.poster, width: 1328, format: 'webp' })).src;
 ---
 <Base title={d.title} description={d.summary} noindex={d.status === 'draft'}>
   <article class="section wrap">
@@ -30,7 +31,13 @@ const meta = [
         {d.links.writeup && <div><dt class="label">more</dt><dd><a href={d.links.writeup}>{new URL(d.links.writeup).host} ↗</a></dd></div>}
       </dl>
     </header>
-    {d.cover && <Image class="cover" src={d.cover.src} alt={d.cover.alt} loading="eager" fetchpriority="high" widths={[640, 1024, 1328]} sizes="(min-width: 1400px) 1328px, 100vw" />}
+    {d.demo && (
+      <figure class="demo">
+        <video data-demo src={d.demo.src} poster={poster} muted loop playsinline controls preload="none" width="1280" height={Math.round(1280 * d.demo.poster.height / d.demo.poster.width)} aria-label={d.demo.caption}></video>
+        <figcaption class="label">{d.demo.caption}</figcaption>
+      </figure>
+    )}
+    {!d.demo && d.cover && <Image class="cover" src={d.cover.src} alt={d.cover.alt} loading="eager" fetchpriority="high" widths={[640, 1024, 1328]} sizes="(min-width: 1400px) 1328px, 100vw" />}
     <div class="body">
       {headings.length > 1 && (
         <nav class="toc mono" aria-label="On this page">
@@ -38,7 +45,14 @@ const meta = [
           <ul>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
         </nav>
       )}
-      <div class="prose"><Content /></div>
+      <div class="prose">
+        <Content />
+        {d.shots && (
+          <div class="shots">
+            {d.shots.map((s) => <figure><Image src={s.src} alt={s.alt} widths={[640, 1024]} sizes="(min-width: 1024px) 50vw, 100vw" /><figcaption class="label">{s.caption}</figcaption></figure>)}
+          </div>
+        )}
+      </div>
     </div>
     <nav class="pager" aria-label="More projects">
       {prev ? <a href={`/work/${prev.id}`}><span class="label">← previous</span><strong>{prev.data.title}</strong></a> : <span />}
@@ -46,6 +60,18 @@ const meta = [
     </nav>
   </article>
 </Base>
+<script>
+  // Demo clips behave like GIFs: play only while on screen; a manual pause sticks.
+  document.querySelectorAll<HTMLVideoElement>('video[data-demo]').forEach((v) => {
+    let held = false, auto = false;
+    v.addEventListener('pause', () => { if (!auto) held = true; auto = false; });
+    v.addEventListener('play', () => { held = false; });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !held) v.play().catch(() => {});
+      else if (!e.isIntersecting && !v.paused) { auto = true; v.pause(); }
+    }, { threshold: 0.4 }).observe(v);
+  });
+</script>
 <style>
   .back{display:inline-flex;min-height:44px;align-items:center;text-decoration:none}
   .head{display:grid;gap:var(--s-6);margin:var(--s-4) 0 var(--s-7)}
@@ -55,6 +81,14 @@ const meta = [
   .meta div{border-left:2px solid var(--c-accent);padding:var(--s-1) var(--s-3)}
   .meta dd{margin:0}
   :global(.cover){width:100%;height:auto;border:1px solid var(--c-line);margin-bottom:var(--s-7)}
+  .demo{margin:0 0 var(--s-7)}
+  .demo video{display:block;width:100%;height:auto;background:var(--c-ink);border:1px solid var(--c-line)}
+  .demo figcaption,.shots figcaption{margin-top:var(--s-2);color:var(--c-ink-2)}
+  .shots{display:grid;gap:var(--s-5);margin-top:var(--s-7)}
+  @media (min-width:768px){.shots{grid-template-columns:1fr 1fr}}
+  .shots figure{margin:0}
+  @media (min-width:768px){.shots figure:last-child:nth-child(odd){grid-column:1/-1}}
+  .shots :global(img){width:100%;height:auto;border:1px solid var(--c-line)}
   .body{display:grid;gap:var(--s-7)}
   @media (min-width:1024px){.body{grid-template-columns:220px 1fr}.toc{position:sticky;top:var(--s-6);align-self:start}}
   .toc ul{display:grid;gap:var(--s-2);margin-top:var(--s-3)}
