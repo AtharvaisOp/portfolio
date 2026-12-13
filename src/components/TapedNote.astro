@@ -19,6 +19,7 @@ const tilt = [-1.2, 0.8, -0.6][i % 3];
   .note{position:relative;background:var(--c-surface);border-top:6px solid var(--c-accent);padding:var(--s-6) var(--s-5) var(--s-5);rotate:var(--tilt);transition:rotate var(--d-base) var(--e-out),translate var(--d-base) var(--e-out)}
   .note::before{content:'';position:absolute;top:-16px;left:50%;width:90px;height:26px;translate:-50% 0;rotate:-3deg;background:color-mix(in srgb,var(--c-ink) 20%,transparent)}
   .note:hover,.note:focus-within{rotate:0deg;translate:0 -4px}
+  .note:active{translate:0 -1px;transition-duration:80ms} /* press: card settles back down */
   .note:focus-within{outline:2px solid var(--c-accent);outline-offset:4px}
   h3 a:focus-visible{outline:none}
   h3{font-size:var(--t-d2);line-height:.95;margin:var(--s-3) 0}

@@ -13,9 +13,9 @@ const me = (await getEntry('profile', 'atharva'))!.data;
       <span class="sr-only" aria-live="polite" data-copy-status></span>
     </div>
     <ul class="links mono">
-      <li><a href={me.links.github}>GitHub ↗</a></li>
-      <li><a href={me.links.linkedin}>LinkedIn ↗</a></li>
-      <li><a href="/resume">Resume →</a></li>
+      <li><a href={me.links.github}>GitHub <span class="arr arr--out">↗</span></a></li>
+      <li><a href={me.links.linkedin}>LinkedIn <span class="arr arr--out">↗</span></a></li>
+      <li><a href="/resume">Resume <span class="arr">→</span></a></li>
     </ul>
     <p class="label small">© {new Date().getFullYear()} {me.name} · {me.location}</p>
   </div>

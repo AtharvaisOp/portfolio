@@ -41,8 +41,8 @@ const [first, ...rest] = me.name.split(' ');
     <p class="headline mono"><span class="sr-only">{me.headline}</span><span class="rot motion-ok" aria-hidden="true" data-rotate={JSON.stringify(phrases)}>{me.headline}</span> · {me.location}</p>
     <p class="lead">{me.intro}</p>
     <div class="ctas">
-      <a class="btn btn--primary" href="#work">See my work ↓</a>
-      <a class="btn" href="/resume">Resume →</a>
+      <a class="btn btn--primary" href="#work">See my work <span class="arr arr--down">↓</span></a>
+      <a class="btn" href="/resume">Resume <span class="arr">→</span></a>
     </div>
     <p class="hint label" id="desk-hint" hidden>psst — you can move the stickers (drag, or arrow keys) <button type="button" class="tidy" data-tidy hidden>tidy up</button></p>
   </div>

@@ -24,7 +24,7 @@ const skills = (await getCollection('skills')).sort(byOrder);
         <p class="serif tagline">the ones I'd demo at 2am</p>
       </div>
       <div class="notes" data-cursor-scope>{work.map((p, i) => <TapedNote p={p} i={i} />)}</div>
-      <p class="more"><a class="btn" href="/work">All projects →</a> <a class="btn" href="#contact">Say hi ↓</a></p>
+      <p class="more"><a class="btn" href="/work">All projects <span class="arr">→</span></a> <a class="btn" href="#contact">Say hi <span class="arr arr--down">↓</span></a></p>
     </section>
   )}
 
@@ -47,7 +47,7 @@ const skills = (await getCollection('skills')).sort(byOrder);
     <div>
       <h2 id="about-title" class="display d1">About</h2>
       <p class="lead">{me.bio.trim().replace(/\s*\n\s*/g, ' ')}</p>
-      <a class="btn" href="/about">More about me →</a>
+      <a class="btn" href="/about">More about me <span class="arr">→</span></a>
     </div>
     <dl class="skills">
       {skills.map((g) => <div><dt class="label">{g.data.name}</dt><dd>{g.data.items.join(', ')}</dd></div>)}

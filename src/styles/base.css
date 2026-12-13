@@ -59,3 +59,17 @@ html[data-tcur] [data-cursor-scope],html[data-tcur] [data-cursor-scope] *{cursor
 .bw,.bb{filter:blur(8px);opacity:0;translate:0 -.3em;transition:filter 600ms var(--e-out),opacity 600ms var(--e-out),translate 700ms var(--e-out);transition-delay:calc(min(var(--i,0),16) * 40ms)}
 .is-in .bw,.bb.is-in{filter:none;opacity:1;translate:none}
 @media (prefers-reduced-motion:reduce){.bw,.bb{translate:none}}
+
+/* Micro-interactions (owner, 2026-12-13): one small vocabulary everywhere, transform/opacity only, ≤ 200ms.
+   Hover lifts 1px (pointer devices only), press sinks to .96, arrows nudge toward where they point,
+   inline links redraw their underline. Reduced motion: base rule above makes these instant. */
+.btn,.pill{transition-property:background,color,border-color,transform;transition-duration:var(--d-base),var(--d-base),var(--d-base),160ms;transition-timing-function:var(--e-out)}
+@media (hover:hover){.btn:hover,.pill:hover{transform:translateY(-1px)}}
+.btn:active,.pill:active{transform:scale(.96);transition-duration:var(--d-base),var(--d-base),var(--d-base),70ms}
+.arr{display:inline-block;transition:transform 200ms var(--e-out)}
+a:hover .arr,a:focus-visible .arr{transform:translateX(3px)}
+a:hover .arr--down,a:focus-visible .arr--down{transform:translateY(2px)}
+a:hover .arr--out,a:focus-visible .arr--out{transform:translate(2px,-2px)}
+:is(p,li,dd,td,div) > a:not([class]){text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:1px}
+@media (hover:hover){:is(p,li,dd,td,div) > a:not([class]):hover{animation:redraw 480ms var(--e-out)}}
+@keyframes redraw{0%{background-size:100% 1px;background-position:100% 100%}45%{background-size:0 1px;background-position:100% 100%}46%{background-position:0 100%}100%{background-size:100% 1px;background-position:0 100%}}

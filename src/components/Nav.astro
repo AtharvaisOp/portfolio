@@ -50,6 +50,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   import { initBar } from '../scripts/bar';
   import { initGlide } from '../scripts/glide';
   import { initBlur } from '../scripts/blur';
+  document.addEventListener('touchstart', () => {}, { passive: true }); // iOS Safari only shows :active press states with a touch listener
   initBar();
   initGlide();
   initBlur();
@@ -64,7 +65,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   .logo{font:800 1.75rem/1 var(--f-display);text-decoration:none;letter-spacing:.01em}
   .logo:hover{color:var(--c-accent)}
   .pills{display:flex;gap:var(--s-2)}
-  .pill{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:0 var(--s-4);border:1px solid var(--c-line-strong);border-radius:var(--r-pill);background:none;color:var(--c-ink);font:400 var(--t-mono)/1 var(--f-mono);text-decoration:none;cursor:pointer;transition:background var(--d-base) var(--e-out),color var(--d-base) var(--e-out),border-color var(--d-base) var(--e-out)}
+  .pill{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;padding:0 var(--s-4);border:1px solid var(--c-line-strong);border-radius:var(--r-pill);background:none;color:var(--c-ink);font:400 var(--t-mono)/1 var(--f-mono);text-decoration:none;cursor:pointer;transition:background var(--d-base) var(--e-out),color var(--d-base) var(--e-out),border-color var(--d-base) var(--e-out),transform 160ms var(--e-out)}
   .pill:hover{background:var(--c-ink);color:var(--c-ground);border-color:var(--c-ink)}
   .pill[aria-current='page']{border-color:var(--c-accent);color:var(--c-accent)}
   .pill[aria-current='page']:hover{background:none}
