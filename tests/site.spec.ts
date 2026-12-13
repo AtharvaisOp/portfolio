@@ -104,7 +104,7 @@ test('CMS admin page is served, pinned and kept out of search', async ({ page })
   expect(await (await page.request.get('/robots.txt')).text()).toContain('Disallow: /admin');
 });
 
-test('boot screen plays once per visit, never blocks clicks, skipped with reduced motion', async ({ page }) => {
+test('boot screen plays once per visit, never blocks clicks, fades out under reduced motion', async ({ page }) => {
   await page.goto('/');
   const boot = page.locator('[data-boot]');
   await expect(boot).toHaveCount(1);
@@ -114,7 +114,8 @@ test('boot screen plays once per visit, never blocks clicks, skipped with reduce
   await expect(boot).toHaveCount(0);
   const fresh = await page.context().browser()!.newPage({ reducedMotion: 'reduce' });
   await fresh.goto(page.url());
-  await expect(fresh.locator('[data-boot]')).toBeHidden();
+  await expect(fresh.locator('[data-boot]')).toBeVisible();
+  await expect(fresh.locator('[data-boot]')).toBeHidden({ timeout: 3000 });
   await fresh.close();
 });
 
@@ -149,10 +150,10 @@ test('hero name reads as one heading and swells under the pointer', async ({ pag
   await expect.poll(() => first.evaluate((el) => el.style.fontVariationSettings)).toMatch(/wght\W+[3-6]\d\d/);
 });
 
-test('about shows the stack as two logo loops, pausable', async ({ page }) => {
+test('about shows the stack as one gentle logo rail, pausable', async ({ page }) => {
   await page.goto('/about');
   const loops = page.locator('.loop');
-  await expect(loops).toHaveCount(2);
+  await expect(loops).toHaveCount(1);
   await expect(loops.first().locator('svg').first()).toBeVisible();
   const btn = loops.first().locator('[data-loop-toggle]');
   await expect(btn).toHaveText('pause');
@@ -160,9 +161,9 @@ test('about shows the stack as two logo loops, pausable', async ({ page }) => {
   await expect(btn).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('project rows get the target cursor for mouse users only', async ({ page, isMobile }) => {
+test('project rows get the target cursor for mouse users, even with reduced motion', async ({ page, isMobile }) => {
   test.skip(!!isMobile, 'touch devices keep the normal cursor by design');
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // Windows "animation effects off" must not hide it
   await page.goto('/work');
   const row = page.locator('tr.cursor-target').first();
   const box = (await row.boundingBox())!;
@@ -171,4 +172,11 @@ test('project rows get the target cursor for mouse users only', async ({ page, i
   await expect.poll(() => page.locator('.tcur span').evaluate((el) => Number(getComputedStyle(el).opacity))).toBeGreaterThan(0.5);
   await page.mouse.move(5, 5);
   await expect(page.locator('html')).not.toHaveAttribute('data-tcur', '');
+});
+
+test('hero line rotates through true, CMS-backed phrases', async ({ page }) => {
+  await page.goto('/');
+  const rot = page.locator('[data-rotate]');
+  const first = await rot.textContent();
+  await expect.poll(() => rot.textContent(), { timeout: 8000 }).not.toBe(first);
 });

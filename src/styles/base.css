@@ -43,7 +43,8 @@ main:focus{outline:none}
 @media (prefers-reduced-motion:reduce){
   @view-transition{navigation:none}
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition-duration:0s!important}
+  /* Reduced = calmer, not off (owner, 2026-12-13): ambient motion stops; .motion-ok keeps its own calmer variant. */
+  :not(.motion-ok,.motion-ok *),:not(.motion-ok,.motion-ok *)::before,:not(.motion-ok,.motion-ok *)::after{animation:none!important;transition-duration:0s!important}
 }
 
 /* Target cursor (src/scripts/target.ts): only inside [data-cursor-scope], mouse users, motion allowed. */

@@ -218,5 +218,8 @@ Built in Phase 7–8; this defines what they look like.
 ```
 
 ### Additions (owner, 2026-12-13)
-- **Logo loop (About):** the skills list from `skills.yaml` slides past as two mono rows with Simple Icons glyphs (CC0), opposite directions, paused on hover/focus and by a visible pause button (WCAG 2.2.2). Reduced motion: one still, wrapped list. Code: `src/components/LogoLoop.astro`, pure CSS.
+- **Logo rail (About):** the skills list from `skills.yaml` slides past as one gentle mono rail (~40 px/s) with Simple Icons glyphs (CC0), paused on hover/focus and by a visible pause button (WCAG 2.2.2). Code: `src/components/LogoLoop.astro`, pure CSS.
+- **Reduced motion = calmer, not off (owner, 2026-12-13):** Windows “Animation effects: off” makes browsers report reduced motion, which had hidden every effect. Now: ambient motion (sticker bob/drift, entrances, blinking carets) stops; pointer-driven effects (text pressure, target cursor, photo reveal) stay; the boot screen fades instead of wiping; the logo rail runs at half speed. Elements opt in with `.motion-ok` (base.css).
+- **Inertia scroll:** mouse-wheel input eases to its target (`src/scripts/glide.ts`, ~120 ms time constant), so notched wheels don't step. Skips ctrl-zoom, horizontal wheels, inner scroll boxes, touch; keyboard and scrollbar are native.
+- **Rotating line:** the mono line under the name types through the headline and current roles (`profile.yaml` + `experience.yaml`, no hand-written claims), 2.6 s each; reduced motion swaps without typing; screen readers get the static headline. Code: `src/scripts/rotate.ts`.
 - **Target cursor (project lists only):** over the home project notes and the /work table, mouse users get four `--c-accent` brackets that spin while roaming and snap around the hovered project, with a mono label (“read the case study →”). Not on touch, not under reduced motion, keyboard focus ring unchanged. Code: `src/scripts/target.ts` (after React Bits TargetCursor).

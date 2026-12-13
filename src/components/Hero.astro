@@ -4,9 +4,12 @@ import { Picture } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
 import cutout from '../assets/hero-cutout.png';
 import Sticker from './Sticker.astro';
-import { byOrder, visible } from '../lib/content';
+import { byOrder, byRecency, visible } from '../lib/content';
 
 const me = (await getEntry('profile', 'atharva'))!.data;
+const jobs = visible(await getCollection('experience')).sort(byRecency);
+// rotating "currently" line: only true, CMS-backed phrases (headline + current roles)
+const phrases = [me.headline, ...jobs.filter((j) => !j.data.end).map((j) => `${j.data.role.toLowerCase()} @ ${j.data.org.split(' · ').pop()}`)];
 const stickers = visible(await getCollection('stickers')).filter((s) => s.data.placement.includes('home')).sort(byOrder).slice(0, 4);
 // Resting spots around the photo, as % of the desk. Index 2–3 hide on mobile (max 2 there).
 const spots = [
@@ -35,7 +38,7 @@ const [first, ...rest] = me.name.split(' ');
     </div>
   </div>
   <div class="intro wrap">
-    <p class="headline mono">{me.headline} · {me.location}</p>
+    <p class="headline mono"><span class="sr-only">{me.headline}</span><span class="rot" aria-hidden="true" data-rotate={JSON.stringify(phrases)}>{me.headline}</span> · {me.location}</p>
     <p class="lead">{me.intro}</p>
     <div class="ctas">
       <a class="btn btn--primary" href="#work">See my work ↓</a>
@@ -49,9 +52,11 @@ const [first, ...rest] = me.name.split(' ');
   import { initDesk } from '../scripts/stickers';
   import { initVeil } from '../scripts/veil';
   import { initPressure } from '../scripts/pressure';
+  import { initRotate } from '../scripts/rotate';
   initDesk();
   initVeil();
   initPressure();
+  initRotate();
 </script>
 
 <style>
@@ -90,6 +95,8 @@ const [first, ...rest] = me.name.split(' ');
   @media (max-width:767px){.photo{translate:-58% 0}.desk :global(.spot-2),.desk :global(.spot-3){display:none}.desk :global(.spot-1){left:auto!important;right:0;top:74%!important}.desk :global(.spot-0){top:90%!important}.w2{top:calc(var(--t-hero) * .84 + 2%);bottom:auto;left:0;right:auto}}
   .intro{position:relative;z-index:5;padding-top:var(--s-6)}
   .headline{color:var(--c-accent);margin-bottom:var(--s-3)}
+  .rot::after{content:'';display:inline-block;width:.55em;height:1em;margin-left:2px;vertical-align:text-bottom;background:currentColor;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
   .ctas{display:flex;flex-wrap:wrap;gap:var(--s-3);margin:var(--s-5) 0 var(--s-4)}
   .tidy{background:none;border:0;padding:var(--s-2);color:var(--c-ink);font:inherit;text-decoration:underline;cursor:pointer;min-height:44px}
   @media (max-width:479px){.ctas .btn{flex:1 1 100%;justify-content:center}}

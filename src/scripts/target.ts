@@ -16,7 +16,7 @@ let started = false;
 export function initTarget() {
   if (started) return;
   started = true;
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return; // pointer-driven: kept under reduced motion
   if (!document.querySelector('[data-cursor-scope]')) return;
 
   const root = document.createElement('div');

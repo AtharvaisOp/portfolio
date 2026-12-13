@@ -26,8 +26,7 @@ const offDuty = visible(await getCollection('stickers')).filter((s) => s.data.pl
   </section>
 
   <section class="stack" aria-label="Stack">
-    <LogoLoop items={skills.slice(0, 3).flatMap((g) => g.data.items)} label="Languages, frontend and backend" />
-    <LogoLoop items={skills.slice(3).flatMap((g) => g.data.items)} label="Data, infra and tools" reverse />
+    <LogoLoop items={skills.flatMap((g) => g.data.items)} label="Tools I work with" />
   </section>
 
   <section class="wrap rows" aria-label="Details">

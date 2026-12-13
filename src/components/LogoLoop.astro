@@ -3,12 +3,12 @@
 // at build from Simple Icons (CC0). Names come from the caller (skills.yaml), so the CMS stays the source of truth;
 // a name without a Simple Icons match shows as text only. Pauses on hover/focus and via the button (WCAG 2.2.2).
 import * as si from 'simple-icons';
-interface Props { items: string[]; label: string; reverse?: boolean }
-const { items, label, reverse = false } = Astro.props;
+interface Props { items: string[]; label: string }
+const { items, label } = Astro.props;
 const byTitle = new Map(Object.values(si).map((i) => [i.title.toLowerCase(), i]));
 const logos = items.map((t) => ({ t, icon: byTitle.get(t.toLowerCase()) }));
 ---
-<div class:list={['loop', { 'loop--rev': reverse }]} role="region" aria-label={label} style={`--n:${logos.length}`}>
+<div class="loop motion-ok" role="region" aria-label={label} style={`--n:${logos.length}`}>
   <div class="track">
     {[0, 1].map((copy) => (
       <ul class="list" aria-hidden={copy ? 'true' : undefined}>
@@ -32,9 +32,8 @@ const logos = items.map((t) => ({ t, icon: byTitle.get(t.toLowerCase()) }));
 </script>
 
 <style>
-  .loop{position:relative;overflow:hidden;padding:var(--s-5) 0;border-block:1px solid var(--c-line);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
-  .track{display:flex;width:max-content;animation:slide calc(var(--n) * 2.4s) linear infinite}
-  .loop--rev .track{animation-direction:reverse}
+  .loop{position:relative;overflow:hidden;padding:var(--s-5) 0;border-block:1px solid var(--c-line);-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+  .track{display:flex;width:max-content;animation:slide calc(var(--n) * 3.6s) linear infinite}
   .loop:hover .track,.loop:focus-within .track,.loop:has([aria-pressed='true']) .track{animation-play-state:paused}
   .list{display:flex;align-items:center;gap:var(--s-8);padding-right:var(--s-8);margin:0;list-style:none}
   li{display:flex;align-items:center;gap:var(--s-3);color:var(--c-ink-2);font:var(--t-mono)/1 var(--f-mono);white-space:nowrap;transition:color var(--d-fast) var(--e-out)}
@@ -43,12 +42,6 @@ const logos = items.map((t) => ({ t, icon: byTitle.get(t.toLowerCase()) }));
   .toggle{position:absolute;right:var(--gutter);bottom:var(--s-1);min-height:44px;padding:0 var(--s-3);background:var(--c-ground);color:var(--c-muted);border:0;font-size:var(--t-mono-s);cursor:pointer}
   .toggle:hover{color:var(--c-ink)}
   @keyframes slide{to{transform:translateX(-50%)}}
-  /* Still: show every tool once, wrapped, no mask, no button. */
-  @media (prefers-reduced-motion:reduce){
-    .loop{mask-image:none}
-    .track{width:auto}
-    .list{flex-wrap:wrap;gap:var(--s-5) var(--s-7);padding:0 var(--gutter)}
-    .list[aria-hidden]{display:none}
-    .toggle{display:none}
-  }
+  /* Reduced motion: same rail, half speed; the pause button covers WCAG 2.2.2. */
+  @media (prefers-reduced-motion:reduce){.track{animation-duration:calc(var(--n) * 7.2s)}}
 </style>

@@ -17,7 +17,7 @@ export const rippleAt = (d: number, age: number, span: number) => {
 };
 
 export function initPressure(root = document.querySelector<HTMLElement>('[data-press]'), area = root?.closest('section')) {
-  if (!root || !area || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!root || !area) return; // pointer-driven, so it stays on under reduced motion (owner, 2026-12-13)
   const letters = [...root.querySelectorAll<HTMLElement>('.ch')];
   const applied: string[] = [];
   const cursor = { x: -1e4, y: -1e4 }, mouse = { ...cursor };

@@ -3,7 +3,7 @@
 // never takes pointer events, and the page is already rendered underneath. Script only skips it on repeat visits.
 const lines = ['compiling stickers', 'linking projects', 'brewing chai'];
 ---
-<div class="boot" data-boot aria-hidden="true">
+<div class="boot motion-ok" data-boot aria-hidden="true">
   <p class="cmd"><span class="ps">$</span> npm run atharva</p>
   {lines.map((l, i) => <p class="ln" style={`--i:${i}`}>&gt; {l}… <span class="ok">ok</span></p>)}
   <p class="ln ready" style={`--i:${lines.length}`}>✓ ready<span class="caret"></span></p>
@@ -26,5 +26,6 @@ const lines = ['compiling stickers', 'linking projects', 'brewing chai'];
   @keyframes show{to{opacity:1}}
   @keyframes blink{50%{opacity:0}}
   @keyframes wipe{to{transform:translateY(-100%);visibility:hidden}}
-  @media (prefers-reduced-motion:reduce){.boot{display:none}}
+  @media (prefers-reduced-motion:reduce){.boot{animation-name:fade}.caret{animation:none}}
+  @keyframes fade{to{opacity:0;visibility:hidden}}
 </style>
