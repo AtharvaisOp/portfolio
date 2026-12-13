@@ -157,7 +157,7 @@ export function initVeil(box = document.querySelector<HTMLElement>('[data-veil]'
   let masks = [createMask(2, 2), createMask(2, 2)];
 
   const css = getComputedStyle(document.documentElement);
-  const ink = hexToRgb(css.getPropertyValue('--c-accent')), paper = hexToRgb(css.getPropertyValue('--c-ground'));
+  const ink = hexToRgb(css.getPropertyValue('--c-ink')), paper = hexToRgb(css.getPropertyValue('--c-ground'));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bursts: { x: number; y: number; start: number }[] = [];
   const burstData = new Float32Array(MAX_BURSTS * 4);
