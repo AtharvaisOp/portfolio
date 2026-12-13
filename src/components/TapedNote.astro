@@ -1,11 +1,12 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import ReleaseStamp from './ReleaseStamp.astro';
 interface Props { p: CollectionEntry<'projects'>; i: number }
 const { p, i } = Astro.props;
 const tilt = [-1.2, 0.8, -0.6][i % 3];
 ---
 <article class="note cursor-target" data-cursor-label="open case study →" style={`--tilt:${tilt}deg`}>
-  <span class="label">{String(i + 1).padStart(2, '0')} · {p.data.year}</span>
+  <p class="top"><span class="label">{String(i + 1).padStart(2, '0')} · {p.data.year}</span><ReleaseStamp release={p.data.release} /></p>
   <h3 class="display"><a href={`/work/${p.id}`}>{p.data.title}</a></h3>
   <p>{p.data.summary}</p>
   <p class="label stack">{p.data.stack.slice(0, 4).join(' · ')}</p>
@@ -28,4 +29,5 @@ const tilt = [-1.2, 0.8, -0.6][i % 3];
   .note:hover h3 a{color:var(--c-accent)}
   p{color:var(--c-ink-2)}
   .stack{margin:0}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);margin:0}
 </style>

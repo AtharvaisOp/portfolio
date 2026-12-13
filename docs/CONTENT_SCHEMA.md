@@ -64,7 +64,8 @@ Every entry in every list/folder collection has:
 | `team` | `solo` or number | |
 | `stack` | string[] 1–8 | mono stack line |
 | `tags` | string[] from a fixed list in config | /work chips |
-| `links` | `{ repo?, live?, writeup? }` https | missing ones are hidden |
+| `links` | `{ repo?, live?, writeup?, walkthrough? }` https | missing ones are hidden; `walkthrough` = a technical walkthrough (e.g. a README section) |
+| `release` | `live` \| `testnet` \| `archived`, optional | release stamp on notes, /work and the case study; must be true |
 | `cover` | `{ src, alt }` | `alt` required, ≥ 10 chars |
 | `featured` | bool | home notes (max 3 shown) |
 | `status`, `order`, `resume` | shared | |

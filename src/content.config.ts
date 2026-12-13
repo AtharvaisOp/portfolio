@@ -56,7 +56,8 @@ const projects = defineCollection({
     team: z.union([z.literal('solo'), z.number().int().positive()]).optional(),
     stack: z.array(z.string()).min(1).max(8),
     tags: z.array(z.enum(['ai', 'web', 'backend', 'security', 'web3', 'tools', 'data', 'mobile'])),
-    links: z.object({ repo: url.optional(), live: url.optional(), writeup: url.optional() }).strict().default({}),
+    links: z.object({ repo: url.optional(), live: url.optional(), writeup: url.optional(), walkthrough: url.optional() }).strict().default({}),
+    release: z.enum(['live', 'testnet', 'archived']).optional(),
     cover: z.object({ src: image(), alt: z.string().min(10) }).strict().optional(),
     // demo: a short muted loop cut from a screen recording; file lives in public/media so it ships as-is
     demo: z.object({ src: z.string().regex(/^\/media\/[\w-]+\.mp4$/), poster: image(), caption: z.string().min(10) }).strict().optional(),

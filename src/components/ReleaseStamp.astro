@@ -1,0 +1,11 @@
+---
+// Release stamp: a small rubber-stamp label for a project's release state (DESIGN.md §6).
+interface Props { release?: 'live' | 'testnet' | 'archived' }
+const { release } = Astro.props;
+const text = { live: 'Live', testnet: 'Testnet', archived: 'Archived' } as const;
+---
+{release && <span class="stamp" data-release={release}>{text[release]}</span>}
+<style>
+  .stamp{display:inline-block;font:400 var(--t-mono-s)/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c-accent);border:2px solid currentColor;border-radius:var(--r-paper);padding:4px 8px;rotate:-4deg;white-space:nowrap;vertical-align:middle}
+  .stamp[data-release='archived']{color:var(--c-muted)}
+</style>

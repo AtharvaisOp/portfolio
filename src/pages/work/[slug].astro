@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import ReleaseStamp from '../../components/ReleaseStamp.astro';
 import { byOrder, fmtRange, visible } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -11,8 +12,9 @@ export async function getStaticPaths() {
 const { p, prev, next } = Astro.props;
 const { Content, headings } = await render(p);
 const d = p.data;
+const releaseText = { live: 'Live', testnet: 'Public testnet demo, not production', archived: 'Archived' } as const;
 const meta = [
-  ['role', d.role], ['when', fmtRange(d.dates.start, d.dates.end)], ['stack', d.stack.join(' · ')],
+  ['role', d.role], ['status', d.release && releaseText[d.release]], ['when', fmtRange(d.dates.start, d.dates.end)], ['stack', d.stack.join(' · ')],
 ].filter(([, v]) => v);
 const poster = d.demo && (await getImage({ src: d.demo.poster, width: 1328, format: 'webp' })).src;
 ---
@@ -22,11 +24,13 @@ const poster = d.demo && (await getImage({ src: d.demo.poster, width: 1328, form
     <header class="head">
       <div>
         <h1 class="display d1">{d.title}</h1>
+        <ReleaseStamp release={d.release} />
         <p class="lead">{d.summary}</p>
       </div>
       <dl class="meta mono">
         {meta.map(([k, v]) => <div><dt class="label">{k}</dt><dd>{v}</dd></div>)}
         {d.links.repo && <div><dt class="label">repo</dt><dd><a href={d.links.repo}>GitHub ↗</a></dd></div>}
+        {d.links.walkthrough && <div><dt class="label">walkthrough</dt><dd><a href={d.links.walkthrough}>Pipeline walkthrough ↗</a></dd></div>}
         {d.links.live && <div><dt class="label">live</dt><dd><a href={d.links.live}>{new URL(d.links.live).host} ↗</a></dd></div>}
         {d.links.writeup && <div><dt class="label">more</dt><dd><a href={d.links.writeup}>{new URL(d.links.writeup).host} ↗</a></dd></div>}
       </dl>
@@ -77,6 +81,7 @@ const poster = d.demo && (await getImage({ src: d.demo.poster, width: 1328, form
   .head{display:grid;gap:var(--s-6);margin:var(--s-4) 0 var(--s-7)}
   @media (min-width:1024px){.head{grid-template-columns:1fr 360px;gap:var(--s-8)}}
   .head .lead{margin-top:var(--s-5)}
+  .head :global(.stamp){margin-top:var(--s-4)}
   .meta{display:grid;gap:var(--s-3);margin:0;align-content:start}
   .meta div{border-left:2px solid var(--c-accent);padding:var(--s-1) var(--s-3)}
   .meta dd{margin:0}
@@ -90,7 +95,7 @@ const poster = d.demo && (await getImage({ src: d.demo.poster, width: 1328, form
   @media (min-width:768px){.shots figure:last-child:nth-child(odd){grid-column:1/-1}}
   .shots :global(img){width:100%;height:auto;border:1px solid var(--c-line)}
   .body{display:grid;gap:var(--s-7)}
-  @media (min-width:1024px){.body{grid-template-columns:220px 1fr}.toc{position:sticky;top:var(--s-6);align-self:start}}
+  @media (min-width:1024px){.body{grid-template-columns:220px 1fr}.toc{position:sticky;top:calc(88px + var(--s-3));align-self:start}}
   .toc ul{display:grid;gap:var(--s-2);margin-top:var(--s-3)}
   .toc a{text-decoration:none;color:var(--c-ink-2)}
   .pager{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5);margin-top:var(--s-9)}

@@ -209,4 +209,14 @@ test('outside links open in a new tab, inside links stay put', async ({ page }) 
   await expect(gh).toHaveAttribute('rel', 'noopener');
   await expect(page.locator('footer a[href="/resume"]')).not.toHaveAttribute('target', /./);
   await expect(page.locator('footer a[href^="mailto:"]')).not.toHaveAttribute('target', /./);
+test('ChitraPramaan shows testnet status and the pipeline walkthrough', async ({ page }) => {
+  await page.goto('/work/chitrapramaan');
+  await expect(page.locator('.meta')).toContainText('Public testnet demo, not production');
+  await expect(page.getByRole('link', { name: /Pipeline walkthrough/ })).toHaveAttribute('href', /#pipeline-walkthrough$/);
+  await expect(page.locator('.head .stamp')).toHaveText('Testnet');
+});
+
+test('release stamp shows on the work archive', async ({ page }) => {
+  await page.goto('/work');
+  await expect(page.locator('.spec .stamp', { hasText: 'Testnet' })).toBeVisible();
 });
