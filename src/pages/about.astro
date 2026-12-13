@@ -1,10 +1,8 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
-import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Sticker from '../components/Sticker.astro';
 import LogoLoop from '../components/LogoLoop.astro';
-import cutout from '../assets/hero-cutout.png';
 import { byOrder, byRecency, fmtMonth, fmtRange, visible } from '../lib/content';
 
 const me = (await getEntry('profile', 'atharva'))!.data;
@@ -22,7 +20,7 @@ const offDuty = visible(await getCollection('stickers')).filter((s) => s.data.pl
       <p class="serif quote">curious first, then careful</p>
       <div class="prose">{me.bio.split('\n\n').map((para) => <p>{para}</p>)}</div>
     </div>
-    <Picture class="portrait" src={cutout} alt={me.photo.alt} loading="eager" fetchpriority="high" formats={['avif', 'webp']} fallbackFormat="webp" widths={[320, 480, 640]} sizes="(min-width: 1024px) 320px, 70vw" />
+    <!-- one photo for the whole site: it lives in the home hero (owner, 2026-12-13) -->
   </section>
 
   <section class="stack" aria-label="Stack">
@@ -61,9 +59,7 @@ const offDuty = visible(await getCollection('stickers')).filter((s) => s.data.pl
 </Base>
 <style>
   .head{display:grid;gap:var(--s-7)}
-  @media (min-width:1024px){.head{grid-template-columns:1fr 320px;align-items:end}}
   .quote{font-size:var(--t-serif);color:var(--c-ink-2);margin:var(--s-3) 0 var(--s-6)}
-  :global(.portrait){width:100%;max-width:320px;height:auto;border-bottom:1px solid var(--c-line)}
   .stack{display:grid;margin-bottom:var(--s-6)}
   .stack > :global(* + *){border-top:0}
   .row{display:grid;gap:var(--s-4);padding:var(--s-6) 0;border-top:1px dashed var(--c-line-strong)}
