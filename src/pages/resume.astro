@@ -12,12 +12,25 @@ const edu = inc(visible(await getCollection('education')));
 const certs = inc(visible(await getCollection('certifications')));
 const wins = inc(visible(await getCollection('achievements'))).sort(byOrder);
 const skills = (await getCollection('skills')).sort(byOrder);
+// The PDF is printed from this page on every build, so the build date is its print date.
+const printed = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date());
+// Torn receipt edge: a zig-zag along the bottom, 24 teeth.
+const teeth = Array.from({ length: 25 }, (_, k) => `${(k * 100) / 24}% ${k % 2 ? 'calc(100% - 7px)' : '100%'}`).reverse().join(',');
 ---
 <Base title="Resume" description={`Resume of ${me.name}, ${me.headline}.`}>
   <div class="section wrap" data-noblur><!-- resume loads in one go, no blur-in (owner: recruiters want it plain) -->
     <div class="actions">
       <h1 class="display d1">Resume</h1>
-      <a class="btn btn--primary" href="/resume.pdf" download="Atharva_Ghuge_Resume.pdf">Download PDF <span class="arr arr--down">↓</span></a>
+      <div class="receipt mono" style={`clip-path:polygon(0 0,100% 0,${teeth})`}>
+        <p class="r-head">Resume · PDF</p>
+        <dl>
+          <div><dt>Format</dt><dd>PDF · A4</dd></div>
+          <div><dt>Printed</dt><dd><time>{printed}</time></dd></div>
+          <div><dt>Contents</dt><dd>Same as this page</dd></div>
+        </dl>
+        <a class="btn btn--primary" href="/resume.pdf" download="Atharva_Ghuge_Resume.pdf">Download PDF <span class="arr arr--down">↓</span></a>
+        <p class="r-foot">Keep this stub</p>
+      </div>
     </div>
     <article class="cv">
       <header>
@@ -48,6 +61,14 @@ const skills = (await getCollection('skills')).sort(byOrder);
 </Base>
 <style>
   .actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--s-4);margin-bottom:var(--s-7)}
+  /* Receipt card: the download as a paper till slip with a torn bottom edge (DESIGN.md §6). */
+  .receipt{display:grid;gap:var(--s-3);width:min(100%,300px);background:var(--c-ink);color:var(--c-ground);padding:var(--s-5) var(--s-5) calc(var(--s-5) + 7px);font-size:var(--t-mono-s);rotate:1deg}
+  .receipt dl{display:grid;gap:var(--s-1);margin:0;padding-block:var(--s-3);border-block:1px dashed currentColor}
+  .receipt dl div{display:flex;justify-content:space-between;gap:var(--s-3)}
+  .receipt dd{margin:0}
+  .r-head,.r-foot{margin:0;text-transform:uppercase;letter-spacing:.08em;text-align:center}
+  .r-foot{opacity:.7}
+  .receipt .btn{justify-content:center}
   .cv{background:var(--c-ink);color:var(--c-ground);padding:clamp(var(--s-5),5vw,var(--s-8));max-width:900px;font-size:.9375rem;line-height:1.5}
   .cv a{color:inherit}
   .name{font:800 2.5rem/1 var(--f-display);text-transform:uppercase}

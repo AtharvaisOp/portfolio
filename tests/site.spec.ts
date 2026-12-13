@@ -249,3 +249,10 @@ test('work archive rows carry bracketed outside links', async ({ page }) => {
   await expect(row.locator('.links a', { hasText: '[repo]' })).toHaveAttribute('href', /github\.com/);
   await expect(row.locator('.links a', { hasText: '[live]' })).toHaveCount(1);
 });
+
+test('resume download sits on a receipt card with its print date', async ({ page }) => {
+  await page.goto('/resume');
+  const r = page.locator('.receipt');
+  await expect(r.getByRole('link', { name: /Download PDF/ })).toHaveAttribute('href', '/resume.pdf');
+  await expect(r.locator('time')).toContainText(/\d{4}/);
+});
