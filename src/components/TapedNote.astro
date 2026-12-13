@@ -18,7 +18,7 @@ const tilt = [-1.2, 0.8, -0.6][i % 3];
 
 <style>
   .note{position:relative;background:var(--c-surface);border-top:6px solid var(--c-accent);padding:var(--s-6) var(--s-5) var(--s-5);rotate:var(--tilt);transition:rotate var(--d-base) var(--e-out),translate var(--d-base) var(--e-out)}
-  .note::before{content:'';position:absolute;top:-16px;left:50%;width:90px;height:26px;translate:-50% 0;rotate:-3deg;background:color-mix(in srgb,var(--c-ink) 20%,transparent)}
+  .note::before{content:'';position:absolute;top:-16px;left:50%;width:90px;height:26px;translate:-50% 0;rotate:-3deg;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--c-ink) 20%,transparent) 0 3px,color-mix(in srgb,var(--c-ink) 15%,transparent) 3px 5px);clip-path:polygon(3px 0,calc(100% - 2px) 0,100% 18%,calc(100% - 4px) 34%,calc(100% - 1px) 52%,calc(100% - 4px) 70%,100% 86%,calc(100% - 3px) 100%,2px 100%,0 84%,4px 66%,1px 48%,4px 30%,0 14%)} /* tape: see-through, faint fibres, torn ends */
   .note:hover,.note:focus-within{rotate:0deg;translate:0 -4px}
   .note:active{translate:0 -1px;transition-duration:80ms} /* press: card settles back down */
   .note:focus-within{outline:2px solid var(--c-accent);outline-offset:4px}

@@ -126,7 +126,7 @@ Built in Phase 7–8; this defines what they look like.
 | **Fact-sticker** | Paper or accent, `--r-sticker`, sticker outline, tilt `--tilt-sticker`, icon + two mono lines. Must state a real fact or link somewhere. Max 4 per viewport desktop, 2 on mobile |
 | **Tag-sticker** | Pill, 2px ink border, ground fill, mono 15px, tilt `--tilt-tag` |
 | **Serif sticker** | Paper, `--r-paper`, Instrument Serif italic 26px — one per page |
-| **Taped note** (featured project) | Surface fill, 6px accent top border, tape strip, tilt `--tilt-note`, display-600 title, one-line hook, mono stack line |
+| **Taped note** (featured project) | Surface fill, 6px accent top border, tape strip (see-through, faint vertical fibres, torn left and right ends via `clip-path`), tilt `--tilt-note`, display-600 title, one-line hook, mono stack line |
 | **Status strip** (from B) | 3–4 cells, 1px line border, mono label + 18px value: Now / Also / Studying (/ Next) |
 | **Spec table** (from B) | Archive list: `#` · Project · What it proves · Stack · ↗. Real `<table>` on desktop; stacked rows under 768px |
 | **Release stamp** | Purpose: say at a glance whether a project is live, a testnet demo or archived. Anatomy: DM Mono 13px uppercase, 2px border in `currentColor`, `--r-paper`, rotated −4°; accent for Live/Testnet, muted for Archived. States: static, no motion. A11y: the word itself carries the meaning, colour is secondary; case study also spells it out in the meta list. Used on taped notes, the spec table and case study headers. Shown only when `release` is set |
