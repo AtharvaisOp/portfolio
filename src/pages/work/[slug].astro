@@ -20,6 +20,7 @@ const poster = d.demo && (await getImage({ src: d.demo.poster, width: 1328, form
 ---
 <Base title={d.title} description={d.summary} noindex={d.status === 'draft'}>
   <article class="section wrap">
+    <div class="progress" aria-hidden="true"></div>
     <a class="label back" href="/work">← all work</a>
     <header class="head">
       <div>
@@ -77,6 +78,12 @@ const poster = d.demo && (await getImage({ src: d.demo.poster, width: 1328, form
   });
 </script>
 <style>
+  /* Reading progress: a 2px accent line on the top edge that fills as you read; decorative, scroll-driven, no script. */
+  .progress{display:none}
+  @supports (animation-timeline: scroll()){
+    .progress{display:block;position:fixed;inset:0 0 auto;height:2px;z-index:11;background:var(--c-accent);transform-origin:0 50%;scale:0 1;animation:read linear both;animation-timeline:scroll(root)}
+    @keyframes read{to{scale:1 1}}
+  }
   .back{display:inline-flex;min-height:44px;align-items:center;text-decoration:none}
   .head{display:grid;gap:var(--s-6);margin:var(--s-4) 0 var(--s-7)}
   @media (min-width:1024px){.head{grid-template-columns:1fr 360px;gap:var(--s-8)}}

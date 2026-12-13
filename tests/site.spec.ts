@@ -230,3 +230,8 @@ test('project title shares its transition name with the case-study heading', asy
   await page.goto('/work/chitrapramaan');
   await expect(page.locator('h1')).toHaveCSS('view-transition-name', 'pt-chitrapramaan');
 });
+
+test('case studies have a decorative reading-progress line', async ({ page }) => {
+  await page.goto('/work/chitrapramaan');
+  await expect(page.locator('.progress')).toHaveAttribute('aria-hidden', 'true');
+});
