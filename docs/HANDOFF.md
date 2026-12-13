@@ -11,7 +11,7 @@ Personal portfolio for Atharva Ghuge (3rd-year B.Tech CE, SAKEC Mumbai; backend 
 | 10 Resume & content | done | `docs/RESUME_LINKEDIN.md`; Canva edits deferred by owner — don't re-ask |
 | 11 Optimization | done | `docs/OPTIMIZATION.md` |
 | 12 Deploy | done | live + auto-deploy working, `docs/DEPLOY.md` |
-| 13 Evolution | **next, not started** | runbooks: add project, change host, browser CMS (Sveltia/Keystatic) |
+| 13 Evolution | **in progress** — `docs/RUNBOOKS.md` done; `docs/CMS.md` proposal awaiting approval | runbooks: add project, change host, browser CMS (Sveltia/Keystatic) |
 
 ## 2. Hard rules (from the owner's brief — do not break)
 - **₹0.** No paid tools, trials, templates, or card-on-file. Record any service in `docs/COST.md`.

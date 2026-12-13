@@ -2,7 +2,7 @@
 
 Read this first when resuming, then `docs/HANDOFF.md`. Brief: 13-phase plan (0 discovery → 13 evolution); one phase at a time, owner approval at each exit.
 
-- **Current phase:** 12 done — live at https://atharva-portfolio.atharvaghuge2006.workers.dev, auto-deploy on push to `main` working (GitHub Actions → Cloudflare). Next: Phase 13 (evolution runbooks + browser CMS), not started.
+- **Current phase:** 13 — Evolution, in progress. Runbooks done (`docs/RUNBOOKS.md`). Browser CMS proposal (`docs/CMS.md`, Sveltia) awaiting owner approval.
 - **Completed (all approved 2026-12-12):** 0 `docs/CONTEXT.md` · 1 `docs/REFERENCES.md` · 2 `docs/DESIGN_EXPLORATION.md` · 3 `DESIGN.md` · 4 `docs/SITEMAP.md`, `docs/WIREFRAMES.md` · 5 `docs/ARCHITECTURE.md`, `TECH_STACK.md`, `DECISIONS.md`, `COST.md` · 6 `docs/CONTENT_SCHEMA.md` · 7 `docs/COMPONENTS.md` · 8 code in `src/` · 9 `docs/POLISH.md` · 10 `docs/RESUME_LINKEDIN.md` (Canva edits deferred) · 11 `docs/OPTIMIZATION.md` · 12 `docs/DEPLOY.md`
 - **Canvas (claude.ai artifact, private):** https://claude.ai/artifact/V2eUGb4hctsmsHzpeEz5Ud — pages: principles, directions, design system, wireframes
 - **Stack:** Astro 7.5 static, npm, TypeScript 6, plain CSS tokens, no React/UI libs. Hosting: Cloudflare Workers static assets (free, `*.workers.dev`).
