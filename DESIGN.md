@@ -32,7 +32,7 @@ If code and this file disagree, this file wins until it is changed on purpose.
 Rule: a joke never replaces a fact. If a sentence carries information a recruiter needs, it's plain.
 
 **Anti-patterns** (rejected unless a specific rationale is written down)
-Gradient washes; glassmorphism; glow; rounded-card bento grids; skill percentage bars; decorative animation on every section; generic hero copy; testimonials; fake metrics; emoji as icons; lorem ipsum anywhere public; loading screens before content (one exception: the terminal boot screen, §7); scroll-jacking; WebGL/3D in v1; custom cursor.
+Gradient washes; glassmorphism; glow; rounded-card bento grids; skill percentage bars; decorative animation on every section; generic hero copy; testimonials; fake metrics; emoji as icons; lorem ipsum anywhere public; loading screens before content (one exception: the terminal boot screen, §7); scroll-jacking; WebGL/3D in v1; custom cursor. Exception (owner, 2026-12-13): the hero photo's dither veil (§5) is WebGL.
 
 ## 2. Colour
 
@@ -109,7 +109,8 @@ Rules: body measure ≤ 68ch. Nothing below 13px. Headings follow document order
 - **Radii:** `--r-0` 0 (panels, tables, notes, images) · `--r-paper` 6px (paper stickers) · `--r-sticker` 14px (badge stickers) · `--r-pill` 999px (nav, buttons, tag stickers).
 - **No blur shadows.** Depth comes from (a) surface steps, (b) the **sticker outline** `0 0 0 4px var(--c-ground), 0 0 0 6px <sticker colour>`, (c) **tape** (`--c-ink` at 20% opacity, 90×26px, rotated) on notes.
 - **Tilt tokens:** `--tilt-note` ±0.5–1.5° · `--tilt-tag` ±2–5° · `--tilt-sticker` ±6–8°. Text inside any tilt stays horizontal-readable (≤8°).
-- **Cutout photo:** transparent-background WebP/AVIF of the blazer photo, no filters, no duotone; sits between wordmark (behind) and stickers (front). Explicit width/height to prevent layout shift.
+- **Cutout photo:** transparent-background WebP/AVIF; sits in front of **both** name lines and behind the stickers. Explicit width/height to prevent layout shift.
+- **Dither veil (owner, 2026-12-13):** the photo is drawn as 1-bit Floyd–Steinberg dots in `--c-ground`/`--c-ink` on a WebGL canvas; the pointer reveals the real photo, which knits back into dots (~1s); a click sends a colour ring. The `<img>` stays in the DOM (alt text, LCP) and shows as-is without WebGL2. Code: `src/scripts/veil.ts` (port of React Bits DitherVeil, `ogl`).
 - **Project imagery:** real screenshots only, square corners, 1px `--c-line` border, inside a note or detail page. No device mockups.
 - **Icons:** inline stroke SVG, 1.8 stroke, round caps; source Lucide (ISC licence) or hand-drawn. Decorative icons `aria-hidden`.
 
@@ -144,6 +145,7 @@ Built in Phase 7–8; this defines what they look like.
 
 **Choreography (home):** wordmark slides up (560ms) → cutout rises (stagger 80ms) → stickers drop with `--e-pop`, 60ms apart. Total ≤ 1s; content is in the HTML from the first paint.
 **Boot screen (approved exception, 2026-12-13):** home only, once per browser session. Mono terminal lines (`$ npm run atharva` → `✓ ready`) appear over ~0.7s, then the screen wipes up (`--d-slow`) at 1s and the hero entrance starts. Pure CSS so it dismisses without JS; `pointer-events:none` and `aria-hidden`, the page is already rendered underneath; not shown under reduced motion. Component: `src/components/Boot.astro`.
+**Hero stickers:** after landing they bob ±9px / 1.2° (4–6s, alternate); on scroll each drifts up and off in its own direction over the first 90vh (CSS scroll-driven animation, browsers without it just bob).
 **Hover:** notes straighten to 0° and lift 4px; stickers wiggle ±2° once; nav pills fill.
 **Scroll:** native scrolling only. Optional fade-up (8px, `--d-slow`) for section headings, once.
 **Signature interaction (candidate, decided in Phase 7):** stickers can be dragged around the hero (pointer) and nudged with arrow keys when focused; a "tidy up" button resets them.

@@ -17,6 +17,7 @@ Status: **approved 2026-12-12.** Versions = npm `latest` on 2026-12-12; exact pi
 | eslint + eslint-plugin-astro | 10.17.0 · 3.2.3 | MIT | Linting |
 | prettier + prettier-plugin-astro | 3.10.2 · 1.1.2 | MIT | Formatting |
 | ~~pnpm~~ npm 11 | bundled with Node | Artistic-2.0 | Package manager + `package-lock.json` (pnpm wasn't installed; npm avoids a global install) |
+| ogl | 1.0.11 | Unlicense | Minimal WebGL for the hero dither veil (`src/scripts/veil.ts`); ~10 KB of it is bundled, home page only. Added 2026-12-13 |
 | wrangler | 4.173.1 | MIT/Apache-2.0 | Deploy to Cloudflare Workers static assets (ADR-002) |
 | GitHub Actions + Dependabot | — | free for public repos | CI checks, dependency updates |
 

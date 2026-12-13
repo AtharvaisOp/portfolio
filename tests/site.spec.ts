@@ -117,3 +117,24 @@ test('boot screen plays once per visit, never blocks clicks, skipped with reduce
   await expect(fresh.locator('[data-boot]')).toBeHidden();
   await fresh.close();
 });
+
+test('hero photo is dithered on a canvas, original image kept for a11y', async ({ page }) => {
+  await page.goto('/');
+  const veil = page.locator('[data-veil]');
+  await expect(veil.locator('canvas')).toHaveCount(1);
+  await expect(veil).toHaveClass(/is-veiled/);
+  await expect(veil.locator('img')).toHaveAttribute('alt', /.+/);
+});
+
+test('hero stickers bob and drift away on scroll', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const spot = page.locator('.spot').first();
+  const anims = await spot.evaluate((el) => el.getAnimations().map((a) => (a as CSSAnimation).animationName));
+  expect(anims).toContain('bob');
+  const supportsScroll = await page.evaluate(() => CSS.supports('animation-timeline', 'scroll()'));
+  test.skip(!supportsScroll, 'scroll-driven animations unsupported');
+  const before = await spot.boundingBox();
+  await page.mouse.wheel(0, 400);
+  await expect.poll(async () => (await spot.boundingBox())!.y - before!.y).toBeLessThan(-400 - 40);
+});

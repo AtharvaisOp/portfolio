@@ -15,6 +15,8 @@ Status: **approved 2026-12-12.** Rule from ADR-005: native platform first; a lib
 | Lucide icons | ISC | **Yes, as copied SVG** (copy, arrow, menu, close) | No package; paste the 4–5 paths inline |
 | Simple Icons | CC0 | **Yes, as copied SVG** (GitHub, LinkedIn) | Brand marks used only to link to those profiles |
 
+**Update 2026-12-13:** owner asked for React Bits **DitherVeil** on the hero photo. Ported to vanilla TS (no React) in `src/scripts/veil.ts` on `ogl`; trimmed to duotone + Floyd + reveal trail + click burst, and keeps the cutout's alpha. Licence note: React Bits is MIT + Commons Clause; using it in this site is allowed, but the port's source sits in a public repo — if that is ever challenged, move the file out of the repo or rewrite the shader.
+
 ## 2. Component decisions
 | Component (DESIGN.md / SITEMAP.md) | Build | JS? | Notes |
 |---|---|---|---|
