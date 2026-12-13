@@ -14,7 +14,7 @@ If code and this file disagree, this file wins until it is changed on purpose.
 
 **Creative principles** (from Phase 1, all approved)
 1. Your name is the poster.
-2. One loud colour (terracotta); near-black and off-white do the rest.
+2. One loud colour (acid lime, since 2026-12-13; was terracotta); near-black and off-white do the rest.
 3. Mono is the system voice.
 4. A second voice with character (serif italic), one phrase at a time.
 5. Facts within one scroll; nav always visible.
@@ -32,7 +32,7 @@ If code and this file disagree, this file wins until it is changed on purpose.
 Rule: a joke never replaces a fact. If a sentence carries information a recruiter needs, it's plain.
 
 **Anti-patterns** (rejected unless a specific rationale is written down)
-Gradient washes; glassmorphism; glow; rounded-card bento grids; skill percentage bars; decorative animation on every section; generic hero copy; testimonials; fake metrics; emoji as icons; lorem ipsum anywhere public; loading screens before content; scroll-jacking; WebGL/3D in v1; custom cursor.
+Gradient washes; glassmorphism; glow; rounded-card bento grids; skill percentage bars; decorative animation on every section; generic hero copy; testimonials; fake metrics; emoji as icons; lorem ipsum anywhere public; loading screens before content (one exception: the terminal boot screen, §7); scroll-jacking; WebGL/3D in v1; custom cursor.
 
 ## 2. Colour
 
@@ -48,7 +48,7 @@ Dark only (owner preference). `color-scheme: dark`.
 | `--c-ink` | `#EDEAE4` | Primary text, paper stickers |
 | `--c-ink-2` | `#C9C5BE` | Secondary text |
 | `--c-muted` | `#9A968F` | Labels, metadata |
-| `--c-accent` | `#E0704F` | Terracotta: wordmark, primary button, highlights, focus |
+| `--c-accent` | `#C6F432` | Acid lime: wordmark, primary button, highlights, focus. Replaced terracotta `#E0704F` on 2026-12-13 (owner): two peer portfolios use orange/red, so terracotta read as a copy |
 | `--c-on-accent` | `#0B0B0C` | Text on accent |
 | `--c-grid` | `#1A1917` | 48px grid texture lines |
 
@@ -58,8 +58,8 @@ Dark only (owner preference). `color-scheme: dark`.
 | ink | 16.39 | 14.48 | 12.91 |
 | ink-2 | 11.44 | 10.11 | 9.02 |
 | muted | 6.68 | 5.91 | 5.27 |
-| accent | 6.18 | 5.47 | 4.87 |
-| on-accent on accent | 6.18 | | |
+| accent | 15.35 | 13.57 | 12.10 |
+| on-accent on accent | 15.35 | | |
 | line-strong (UI, needs 3:1) | 4.12 | 3.64 | |
 
 All text pairs pass AA (4.5:1). `--c-line` is decorative only; never the sole boundary of a control.
@@ -143,6 +143,7 @@ Built in Phase 7–8; this defines what they look like.
 | `--e-pop` | `cubic-bezier(.34,1.56,.64,1)` | Sticker landing only |
 
 **Choreography (home):** wordmark slides up (560ms) → cutout rises (stagger 80ms) → stickers drop with `--e-pop`, 60ms apart. Total ≤ 1s; content is in the HTML from the first paint.
+**Boot screen (approved exception, 2026-12-13):** home only, once per browser session. Mono terminal lines (`$ npm run atharva` → `✓ ready`) appear over ~0.7s, then the screen wipes up (`--d-slow`) at 1s and the hero entrance starts. Pure CSS so it dismisses without JS; `pointer-events:none` and `aria-hidden`, the page is already rendered underneath; not shown under reduced motion. Component: `src/components/Boot.astro`.
 **Hover:** notes straighten to 0° and lift 4px; stickers wiggle ±2° once; nav pills fill.
 **Scroll:** native scrolling only. Optional fade-up (8px, `--d-slow`) for section headings, once.
 **Signature interaction (candidate, decided in Phase 7):** stickers can be dragged around the hero (pointer) and nudged with arrow keys when focused; a "tidy up" button resets them.
@@ -151,7 +152,7 @@ Built in Phase 7–8; this defines what they look like.
 
 ## 8. Interaction & accessibility (WCAG 2.2 AA)
 
-- **Focus:** `outline: 2px solid var(--c-accent); outline-offset: 3px` on everything focusable; on accent backgrounds use `--c-ink`. Never removed.
+- **Focus:** `outline: 2px solid var(--c-accent); outline-offset: 3px` on everything focusable; on accent backgrounds use `--c-ground` (ink on lime is ~1:1). Never removed.
 - **Targets:** ≥44×44px (nav pills, buttons, stickers that are links).
 - **Keyboard:** skip link first; logical tab order (nav → hero CTA → status → work); draggable stickers are also arrow-key movable and announce position.
 - **Landmarks:** `header` / `nav` / `main` / `footer`; one `h1`.
@@ -190,7 +191,7 @@ Built in Phase 7–8; this defines what they look like.
   --c-ground:#0B0B0C; --c-surface:#1B1A18; --c-raised:#26241F;
   --c-line:#2A2824; --c-line-strong:#77726A; --c-grid:#1A1917;
   --c-ink:#EDEAE4; --c-ink-2:#C9C5BE; --c-muted:#9A968F;
-  --c-accent:#E0704F; --c-on-accent:#0B0B0C;
+  --c-accent:#C6F432; --c-on-accent:#0B0B0C;
 
   --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
   --f-body:"DM Sans",system-ui,sans-serif;

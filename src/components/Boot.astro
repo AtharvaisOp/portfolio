@@ -1,0 +1,30 @@
+---
+// Terminal boot screen (DESIGN.md §7 exception, approved 2026-12-13). Pure CSS: it dismisses itself even without JS,
+// never takes pointer events, and the page is already rendered underneath. Script only skips it on repeat visits.
+const lines = ['compiling stickers', 'linking projects', 'brewing chai'];
+---
+<div class="boot" data-boot aria-hidden="true">
+  <p class="cmd"><span class="ps">$</span> npm run atharva</p>
+  {lines.map((l, i) => <p class="ln" style={`--i:${i}`}>&gt; {l}… <span class="ok">ok</span></p>)}
+  <p class="ln ready" style={`--i:${lines.length}`}>✓ ready<span class="caret"></span></p>
+</div>
+
+<script>
+  // shortcut: a repeat visit may flash the boot screen for one frame before this runs; fine for a 1s cosmetic.
+  try {
+    if (sessionStorage.getItem('booted')) document.querySelector('[data-boot]')?.remove();
+    else sessionStorage.setItem('booted', '1');
+  } catch {}
+</script>
+
+<style>
+  .boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:center;gap:var(--s-2);padding:0 var(--gutter);background:var(--c-ground);font:var(--t-mono)/1.4 var(--f-mono);color:var(--c-muted);pointer-events:none;animation:wipe var(--d-slow) var(--e-out) 1000ms forwards}
+  .cmd{color:var(--c-ink)}
+  .ps,.ok,.ready{color:var(--c-accent)}
+  .ln{opacity:0;animation:show 1ms calc(180ms + var(--i) * 170ms) forwards}
+  .caret{display:inline-block;width:.6em;height:1.1em;margin-left:var(--s-1);vertical-align:text-bottom;background:var(--c-accent);animation:blink 400ms steps(1) infinite}
+  @keyframes show{to{opacity:1}}
+  @keyframes blink{50%{opacity:0}}
+  @keyframes wipe{to{transform:translateY(-100%);visibility:hidden}}
+  @media (prefers-reduced-motion:reduce){.boot{display:none}}
+</style>

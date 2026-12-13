@@ -103,3 +103,17 @@ test('CMS admin page is served, pinned and kept out of search', async ({ page })
   expect((await page.request.get('/admin/config.yml')).status()).toBe(200);
   expect(await (await page.request.get('/robots.txt')).text()).toContain('Disallow: /admin');
 });
+
+test('boot screen plays once per visit, never blocks clicks, skipped with reduced motion', async ({ page }) => {
+  await page.goto('/');
+  const boot = page.locator('[data-boot]');
+  await expect(boot).toHaveCount(1);
+  await expect(boot).toHaveCSS('pointer-events', 'none');
+  await expect(boot).toBeHidden({ timeout: 3000 });
+  await page.reload();
+  await expect(boot).toHaveCount(0);
+  const fresh = await page.context().browser()!.newPage({ reducedMotion: 'reduce' });
+  await fresh.goto(page.url());
+  await expect(fresh.locator('[data-boot]')).toBeHidden();
+  await fresh.close();
+});
