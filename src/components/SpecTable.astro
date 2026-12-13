@@ -5,7 +5,7 @@ interface Props { items: CollectionEntry<'projects'>[] }
 const { items } = Astro.props;
 ---
 <table class="spec" data-cursor-scope>
-  <thead><tr><th scope="col">#</th><th scope="col">Project</th><th scope="col">What it proves</th><th scope="col">Stack</th><th scope="col">Year</th></tr></thead>
+  <thead><tr><th scope="col">#</th><th scope="col">Project</th><th scope="col">What it proves</th><th scope="col">Stack</th><th scope="col">Year</th><th scope="col">Links</th></tr></thead>
   <tbody>
     {items.map((p, i) => (
       <tr class="cursor-target" data-cursor-label="read the case study →">
@@ -14,6 +14,7 @@ const { items } = Astro.props;
         <td>{p.data.proves}</td>
         <td class="label">{p.data.stack.slice(0, 4).join(' · ')}</td>
         <td class="label">{p.data.year}</td>
+        <td class="links mono">{[['repo', p.data.links.repo], ['live', p.data.links.live], ['more', p.data.links.writeup]].filter(([, u]) => u).map(([k, u]) => <a href={u}>[{k}]</a>)}</td>
       </tr>
     ))}
   </tbody>
@@ -32,6 +33,10 @@ const { items } = Astro.props;
   .pt{display:inline-block}
   tbody tr:hover{background:var(--c-surface)}
   td{color:var(--c-ink-2)}
+  /* Bracketed link column: [repo] [live] [more]; the title is the case-study link. */
+  .links{white-space:nowrap;font-size:var(--t-mono-s)}
+  .links a{display:inline-flex;min-height:44px;align-items:center;margin-right:var(--s-2);text-decoration:none;color:var(--c-ink-2)}
+  .links a:hover,.links a:focus-visible{color:var(--c-accent)}
   @media (max-width:767px){
     thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
     tr{display:grid;grid-template-columns:auto 1fr;gap:var(--s-1) var(--s-3);padding:var(--s-4) 0;border-bottom:1px solid var(--c-line)}

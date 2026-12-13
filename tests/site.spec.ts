@@ -242,3 +242,10 @@ test('experience rows show a calendar leaf and keep the date range as text', asy
   await expect(row.locator('.leaf')).toHaveAttribute('aria-hidden', 'true');
   await expect(row.locator('.when .label')).toContainText(/\d{4}/);
 });
+
+test('work archive rows carry bracketed outside links', async ({ page }) => {
+  await page.goto('/work');
+  const row = page.locator('.spec tr', { has: page.locator('a[href="/work/kagaz"]') });
+  await expect(row.locator('.links a', { hasText: '[repo]' })).toHaveAttribute('href', /github\.com/);
+  await expect(row.locator('.links a', { hasText: '[live]' })).toHaveCount(1);
+});
