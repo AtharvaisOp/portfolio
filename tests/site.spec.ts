@@ -204,7 +204,7 @@ test('case study demo clip plays in view and screenshots render', async ({ page 
 
 test('outside links open in a new tab, inside links stay put', async ({ page }) => {
   await page.goto('/');
-  const gh = page.locator('footer a[href*="github.com"]');
+  const gh = page.locator('footer .links a[href*="github.com"]');
   await expect(gh).toHaveAttribute('target', '_blank');
   await expect(gh).toHaveAttribute('rel', 'noopener');
   await expect(page.locator('footer a[href="/resume"]')).not.toHaveAttribute('target', /./);
@@ -255,4 +255,9 @@ test('resume download sits on a receipt card with its print date', async ({ page
   const r = page.locator('.receipt');
   await expect(r.getByRole('link', { name: /Download PDF/ })).toHaveAttribute('href', '/resume.pdf');
   await expect(r.locator('time')).toContainText(/\d{4}/);
+});
+
+test('footer colophon links the source and a new-issue form', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('footer .colophon a', { hasText: 'File a bug' })).toHaveAttribute('href', 'https://github.com/AtharvaisOp/portfolio/issues/new');
 });

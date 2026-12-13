@@ -19,6 +19,7 @@ const me = (await getEntry('profile', 'atharva'))!.data;
       <li><a href={me.links.linkedin}>LinkedIn <span class="arr arr--out">↗</span></a></li>
       <li><a href="/resume">Resume <span class="arr">→</span></a></li>
     </ul>
+    <p class="colophon label">Built with Astro and plain CSS · set in Barlow Condensed, Archivo, DM Sans, DM Mono and Instrument Serif · hosted on Cloudflare · <a href="https://github.com/AtharvaisOp/portfolio">source</a> · <a href="https://github.com/AtharvaisOp/portfolio/issues/new">File a bug <span class="arr">→</span></a></p>
     <p class="label small">© {new Date().getFullYear()} {me.name} · {me.location}</p>
   </div>
 </footer>
@@ -46,4 +47,7 @@ const me = (await getEntry('profile', 'atharva'))!.data;
   .ask a:active{transform:scale(.96)}
   .links{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-6);margin:var(--s-6) 0 var(--s-8)}
   .links a{display:inline-flex;min-height:44px;align-items:center;gap:.35em}
+  /* Colophon: how the site is made, with a way to report a bug. */
+  .colophon{max-width:72ch;margin-bottom:var(--s-4);line-height:1.6}
+  .colophon a{color:var(--c-ink-2);display:inline-flex;min-height:44px;align-items:center}
 </style>
