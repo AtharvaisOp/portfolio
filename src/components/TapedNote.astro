@@ -7,7 +7,7 @@ const tilt = [-1.2, 0.8, -0.6][i % 3];
 ---
 <article class="note cursor-target" data-cursor-label="open case study →" style={`--tilt:${tilt}deg`}>
   <p class="top"><span class="label">{String(i + 1).padStart(2, '0')} · {p.data.year}</span><ReleaseStamp release={p.data.release} /></p>
-  <h3 class="display"><a href={`/work/${p.id}`}>{p.data.title}</a></h3>
+  <h3 class="display" style={`view-transition-name:pt-${p.id};view-transition-class:project-title`}><a href={`/work/${p.id}`}>{p.data.title}</a></h3>
   <p>{p.data.summary}</p>
   <p class="label stack">{p.data.stack.slice(0, 4).join(' · ')}</p>
 </article>

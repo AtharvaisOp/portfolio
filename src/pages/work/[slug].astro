@@ -23,7 +23,7 @@ const poster = d.demo && (await getImage({ src: d.demo.poster, width: 1328, form
     <a class="label back" href="/work">← all work</a>
     <header class="head">
       <div>
-        <h1 class="display d1">{d.title}</h1>
+        <h1 class="display d1" data-noblur style={`view-transition-name:pt-${p.id};view-transition-class:project-title`}>{d.title}</h1>
         <ReleaseStamp release={d.release} />
         <p class="lead">{d.summary}</p>
       </div>

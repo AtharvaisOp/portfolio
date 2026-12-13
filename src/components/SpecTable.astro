@@ -10,7 +10,7 @@ const { items } = Astro.props;
     {items.map((p, i) => (
       <tr class="cursor-target" data-cursor-label="read the case study →">
         <td class="label">{String(i + 1).padStart(2, '0')}{p.data.featured && <span title="Featured"> ★</span>}</td>
-        <th scope="row"><a href={`/work/${p.id}`}>{p.data.title}</a>{p.data.status === 'draft' && <span class="label"> (draft)</span>} <ReleaseStamp release={p.data.release} /></th>
+        <th scope="row"><a class="pt" href={`/work/${p.id}`} style={`view-transition-name:pt-${p.id};view-transition-class:project-title`}>{p.data.title}</a>{p.data.status === 'draft' && <span class="label"> (draft)</span>} <ReleaseStamp release={p.data.release} /></th>
         <td>{p.data.proves}</td>
         <td class="label">{p.data.stack.slice(0, 4).join(' · ')}</td>
         <td class="label">{p.data.year}</td>
@@ -29,6 +29,7 @@ const { items } = Astro.props;
   thead th{font:400 var(--t-mono-s)/1.4 var(--f-mono);color:var(--c-muted);border-bottom-color:var(--c-line-strong)}
   tbody th{font:800 1.75rem/1 var(--f-display);text-transform:uppercase}
   tbody th a{text-decoration:none}
+  .pt{display:inline-block}
   tbody tr:hover{background:var(--c-surface)}
   td{color:var(--c-ink-2)}
   @media (max-width:767px){

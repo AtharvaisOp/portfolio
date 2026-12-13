@@ -148,6 +148,7 @@ Built in Phase 7–8; this defines what they look like.
 **Choreography (home):** wordmark slides up (560ms) → cutout rises (stagger 80ms) → stickers drop with `--e-pop`, 60ms apart. Total ≤ 1s; content is in the HTML from the first paint.
 **Boot screen (approved exception, 2026-12-13):** home only, once per browser session. Mono terminal lines (`$ npm run atharva` → `✓ ready`) appear over ~0.7s, then the screen wipes up (`--d-slow`) at 1s and the hero entrance starts. Pure CSS so it dismisses without JS; `pointer-events:none` and `aria-hidden`, the page is already rendered underneath; not shown under reduced motion. Component: `src/components/Boot.astro`.
 **Hero stickers:** after landing they bob ±9px / 1.2° (4–6s, alternate); on scroll each drifts up and off in its own direction over the first 90vh (CSS scroll-driven animation, browsers without it just bob).
+**Title morph:** a project's title on the home notes or the /work table morphs into its case-study heading and back (`view-transition-class: project-title`, `--d-slow`, `--e-out`); the heading skips blur-in so it arrives by the morph. Off with reduced motion.
 **Hover:** notes straighten to 0° and lift 4px; stickers wiggle ±2° once; nav pills fill.
 **Scroll:** native scrolling only. Optional fade-up (8px, `--d-slow`) for section headings, once.
 **Signature interaction (candidate, decided in Phase 7):** stickers can be dragged around the hero (pointer) and nudged with arrow keys when focused; a "tidy up" button resets them.

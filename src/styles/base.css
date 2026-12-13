@@ -40,6 +40,8 @@ main:focus{outline:none}
 .section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-3) var(--s-6);margin-bottom:var(--s-7)}
 
 @view-transition{navigation:auto}
+/* Title morph: a project title on the home notes or /work table becomes the case-study heading (and back). */
+::view-transition-group(*.project-title){animation-duration:var(--d-slow);animation-timing-function:var(--e-out)}
 @media (prefers-reduced-motion:reduce){
   @view-transition{navigation:none}
   html{scroll-behavior:auto}

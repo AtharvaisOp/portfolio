@@ -222,3 +222,11 @@ test('release stamp shows on the work archive', async ({ page }) => {
   await page.goto('/work');
   await expect(page.locator('.spec .stamp', { hasText: 'Testnet' })).toBeVisible();
 });
+
+test('project title shares its transition name with the case-study heading', async ({ page }) => {
+  await page.goto('/work');
+  const name = await page.locator('.spec a[href="/work/chitrapramaan"]').evaluate((el) => getComputedStyle(el).viewTransitionName);
+  expect(name).toBe('pt-chitrapramaan');
+  await page.goto('/work/chitrapramaan');
+  await expect(page.locator('h1')).toHaveCSS('view-transition-name', 'pt-chitrapramaan');
+});
