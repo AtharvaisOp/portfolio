@@ -235,3 +235,10 @@ test('case studies have a decorative reading-progress line', async ({ page }) =>
   await page.goto('/work/chitrapramaan');
   await expect(page.locator('.progress')).toHaveAttribute('aria-hidden', 'true');
 });
+
+test('experience rows show a calendar leaf and keep the date range as text', async ({ page }) => {
+  await page.goto('/about');
+  const row = page.locator('#experience li').first();
+  await expect(row.locator('.leaf')).toHaveAttribute('aria-hidden', 'true');
+  await expect(row.locator('.when .label')).toContainText(/\d{4}/);
+});

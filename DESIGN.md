@@ -130,6 +130,7 @@ Built in Phase 7–8; this defines what they look like.
 | **Status strip** (from B) | 3–4 cells, 1px line border, mono label + 18px value: Now / Also / Studying (/ Next) |
 | **Spec table** (from B) | Archive list: `#` · Project · What it proves · Stack · ↗. Real `<table>` on desktop; stacked rows under 768px |
 | **Release stamp** | Purpose: say at a glance whether a project is live, a testnet demo or archived. Anatomy: DM Mono 13px uppercase, 2px border in `currentColor`, `--r-paper`, rotated −4°; accent for Live/Testnet, muted for Archived. States: static, no motion. A11y: the word itself carries the meaning, colour is secondary; case study also spells it out in the meta list. Used on taped notes, the spec table and case study headers. Shown only when `release` is set |
+| **Calendar leaf** | Purpose: show when a role started at a glance on About. Anatomy: 56px paper card, `--r-paper`, 1px `--c-line-strong`, tilted 1.5°; month in mono on an accent band, year in display type. States: static. A11y: `aria-hidden`; the date range stays as text beside it. Experience rows only |
 | **Annotation** (from B) | Mono 13px, 2px accent left rule, `key: value`; used on project detail pages to label screenshots |
 
 ## 7. Motion
