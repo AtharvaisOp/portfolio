@@ -188,3 +188,8 @@ test('text blurs into focus as it scrolls into view', async ({ page }) => {
   await expect(h.locator('.bw').first()).toHaveCSS('opacity', '1');
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('About');
 });
+
+test('resume loads in one go, no blur-in', async ({ page }) => {
+  await page.goto('/resume');
+  await expect(page.locator('main .bw, main .bb')).toHaveCount(0);
+});

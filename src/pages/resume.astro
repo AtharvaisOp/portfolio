@@ -14,7 +14,7 @@ const wins = inc(visible(await getCollection('achievements'))).sort(byOrder);
 const skills = (await getCollection('skills')).sort(byOrder);
 ---
 <Base title="Resume" description={`Resume of ${me.name}, ${me.headline}.`}>
-  <div class="section wrap">
+  <div class="section wrap" data-noblur><!-- resume loads in one go, no blur-in (owner: recruiters want it plain) -->
     <div class="actions">
       <h1 class="display d1">Resume</h1>
       <a class="btn btn--primary" href="/resume.pdf" download="Atharva_Ghuge_Resume.pdf">Download PDF ↓</a>
