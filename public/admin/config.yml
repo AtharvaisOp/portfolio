@@ -1,0 +1,277 @@
+# Sveltia CMS config. Mirrors src/content.config.ts (the build re-checks everything; a bad save never deploys).
+# Saving commits to main → GitHub Actions checks → Cloudflare deploy (~1 min).
+# Note: saving a YAML file through the CMS drops its # comments. Rules that lived there are repeated as field hints below.
+backend:
+  name: github
+  repo: AtharvaisOp/portfolio
+  branch: main
+  commit_messages:
+    create: "Content: create {{collection}} “{{slug}}” (via CMS)"
+    update: "Content: update {{collection}} “{{slug}}” (via CMS)"
+    delete: "Content: delete {{collection}} “{{slug}}” (via CMS)"
+    uploadMedia: "Content: upload “{{path}}” (via CMS)"
+    deleteMedia: "Content: delete “{{path}}” (via CMS)"
+
+site_url: https://atharva-portfolio.atharvaghuge2006.workers.dev
+display_url: https://atharva-portfolio.atharvaghuge2006.workers.dev
+# Global default (unused today: the only image field is a project cover, configured on the collection).
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: "Only facts you can stand behind: no invented metrics, clients or contributions. Keep status Draft until ready."
+    folder: src/content/projects
+    extension: mdx
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{status}} · {{year}}"
+    sortable_fields: [order, title, year]
+    media_folder: images
+    public_folder: ./images
+    preview_path: "work/{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string, maxlength: 60 }
+      - { name: summary, label: Summary, widget: text, maxlength: 160, hint: "One-line hook, also the page's search description." }
+      - { name: proves, label: What it proves, widget: string, maxlength: 90 }
+      - { name: year, label: Year, widget: number, value_type: int }
+      - name: dates
+        label: Dates
+        widget: object
+        fields:
+          - { name: start, label: Start (YYYY-MM), widget: string, pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Use YYYY-MM'] }
+          - { name: end, label: End (YYYY-MM, empty = ongoing), widget: string, required: false, pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Use YYYY-MM'] }
+      - { name: role, label: Your role, widget: string }
+      - { name: team, label: Team, widget: select, options: [solo], required: false, hint: "For a team size, edit the file directly (a number)." }
+      - { name: stack, label: Stack, widget: list, min: 1, max: 8, hint: "1–8 items" }
+      - name: tags
+        label: Tags
+        widget: select
+        multiple: true
+        options: [ai, web, backend, security, web3, tools, data, mobile]
+      - name: links
+        label: Links
+        widget: object
+        required: false
+        fields:
+          - { name: repo, label: Repo, widget: string, required: false, pattern: ['^https://', 'Must start with https://'] }
+          - { name: live, label: Live site, widget: string, required: false, pattern: ['^https://', 'Must start with https://'] }
+          - { name: writeup, label: Write-up, widget: string, required: false, pattern: ['^https://', 'Must start with https://'] }
+      - name: cover
+        label: Cover image
+        widget: object
+        required: false
+        fields:
+          - { name: src, label: Image, widget: image }
+          - { name: alt, label: Alt text (what the image shows), widget: string, hint: "At least 10 characters." }
+      - { name: featured, label: Featured on home (max 3 shown), widget: boolean, default: false, hint: "Archived projects can't be featured." }
+      - { name: updated, label: Last updated, widget: datetime, time_format: false, format: YYYY-MM-DD }
+      - { name: status, label: Status, widget: select, options: [draft, published, archived], default: draft }
+      - { name: order, label: Order (1 = first), widget: number, value_type: int, required: false }
+      - name: resume
+        label: Resume
+        widget: object
+        required: false
+        fields:
+          - { name: include, label: Show on resume, widget: boolean, default: false }
+          - { name: bullets, label: Resume bullets (max 4 × 200 chars), widget: list, max: 4, required: false }
+      - { name: body, label: Case study, widget: markdown, hint: "Sections: Problem, Context, My contribution, Architecture & decisions, Challenges, Outcome, Learnings (use what fits)." }
+
+  - name: data
+    label: About me
+    files:
+      - name: profile
+        label: Profile & hero
+        file: src/content/profile.yaml
+        fields:
+          - name: atharva
+            label: Profile
+            widget: object
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: headline, label: Headline, widget: string, maxlength: 60 }
+              - { name: intro, label: Intro (hero), widget: text, maxlength: 200 }
+              - { name: bio, label: Bio (About page), widget: text }
+              - { name: location, label: Location, widget: string }
+              - { name: email, label: Public email, widget: string, hint: "Never add a phone number anywhere on the site." }
+              - name: links
+                label: Links
+                widget: object
+                fields:
+                  - { name: github, label: GitHub, widget: string, pattern: ['^https://', 'Must start with https://'] }
+                  - { name: linkedin, label: LinkedIn, widget: string, pattern: ['^https://', 'Must start with https://'] }
+              - name: status
+                label: Status strip
+                widget: object
+                fields:
+                  - { name: now, label: Now, widget: string }
+                  - { name: also, label: Also, widget: string, required: false }
+                  - { name: studying, label: Studying, widget: string, required: false }
+                  - { name: next, label: Next, widget: string, required: false }
+              - name: photo
+                label: Photo
+                widget: object
+                fields:
+                  - { name: alt, label: Photo description (no pronouns), widget: string }
+              - { name: languages, label: Languages spoken, widget: list }
+
+      - name: stickers
+        label: Hero stickers
+        file: src/content/stickers.yaml
+        fields:
+          - name: stickers
+            label: Stickers
+            label_singular: Sticker
+            widget: list
+            root: true
+            summary: "{{label}} · {{detail}} · {{status}}"
+            hint: "Home shows max 4. Each sticker needs a detail or a link."
+            fields:
+              - { name: id, label: ID (lowercase-dashes), widget: string, pattern: ['^[a-z0-9-]+$', 'lowercase letters, digits, dashes'] }
+              - { name: style, label: Style, widget: select, options: [paper, accent, tag, serif] }
+              - { name: icon, label: Icon, widget: select, options: [none, chess, crosshair, code], default: none, required: false }
+              - { name: label, label: Label, widget: string }
+              - { name: detail, label: Detail (a fact), widget: string, required: false }
+              - { name: href, label: Link, widget: string, required: false, pattern: ['^https://', 'Must start with https://'] }
+              - { name: placement, label: Show on, widget: select, multiple: true, options: [home, about] }
+              - { name: order, label: Order, widget: number, value_type: int }
+              - { name: status, label: Status, widget: select, options: [draft, published, archived], default: published }
+
+      - name: experience
+        label: Experience
+        file: src/content/experience.yaml
+        fields:
+          - name: experience
+            label: Roles
+            label_singular: Role
+            widget: list
+            root: true
+            summary: "{{role}} · {{org}}"
+            hint: "sidnl.ai (NDA): describe it only the way sidnl.ai's own public homepage does. No clients, internals or metrics."
+            fields:
+              - { name: id, label: ID, widget: string, pattern: ['^[a-z0-9-]+$', 'lowercase letters, digits, dashes'] }
+              - { name: org, label: Organization, widget: string }
+              - { name: orgUrl, label: Organization URL, widget: string, required: false, pattern: ['^https://', 'Must start with https://'] }
+              - { name: role, label: Role, widget: string }
+              - { name: kind, label: Kind, widget: select, options: [internship, part-time, full-time, freelance, leadership, volunteer] }
+              - { name: start, label: Start (YYYY-MM), widget: string, pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Use YYYY-MM'] }
+              - { name: end, label: End (empty = current), widget: string, required: false, pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Use YYYY-MM'] }
+              - { name: location, label: Location, widget: string, required: false }
+              - { name: mode, label: Mode, widget: select, options: [on-site, hybrid, remote], required: false }
+              - { name: summary, label: Summary, widget: text }
+              - { name: highlights, label: Highlights, widget: list, required: false }
+              - { name: stack, label: Stack, widget: list, required: false }
+              - { name: status, label: Status, widget: select, options: [draft, published, archived], default: published }
+              - { name: order, label: Order, widget: number, value_type: int, required: false }
+              - name: resume
+                label: Resume
+                widget: object
+                required: false
+                fields:
+                  - { name: include, label: Show on resume, widget: boolean, default: true }
+                  - { name: bullets, label: Bullets (max 4 × 200 chars), widget: list, max: 4, required: false }
+
+      - name: education
+        label: Education
+        file: src/content/education.yaml
+        fields:
+          - name: education
+            label: Education
+            widget: list
+            root: true
+            summary: "{{degree}} · {{institution}}"
+            fields:
+              - { name: id, label: ID, widget: string, pattern: ['^[a-z0-9-]+$', 'lowercase letters, digits, dashes'] }
+              - { name: institution, label: Institution, widget: string }
+              - { name: degree, label: Degree, widget: string }
+              - { name: start, label: Start (YYYY-MM), widget: string, required: false, pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Use YYYY-MM'] }
+              - { name: end, label: End (YYYY-MM), widget: string, required: false, pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Use YYYY-MM'] }
+              - { name: expected, label: Expected (YYYY-MM), widget: string, required: false, pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Use YYYY-MM'] }
+              - name: grade
+                label: Grade
+                widget: object
+                required: false
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: value, label: Value, widget: string }
+                  - { name: show, label: Show publicly, widget: boolean }
+              - { name: coursework, label: Coursework, widget: list, required: false }
+              - { name: status, label: Status, widget: select, options: [draft, published, archived], default: published }
+              - { name: order, label: Order, widget: number, value_type: int, required: false }
+              - name: resume
+                label: Resume
+                widget: object
+                required: false
+                fields:
+                  - { name: include, label: Show on resume, widget: boolean, default: true }
+
+      - name: certifications
+        label: Certifications
+        file: src/content/certifications.yaml
+        fields:
+          - name: certifications
+            label: Certifications
+            label_singular: Certification
+            widget: list
+            root: true
+            summary: "{{title}} · {{issuer}}"
+            fields:
+              - { name: id, label: ID, widget: string, pattern: ['^[a-z0-9-]+$', 'lowercase letters, digits, dashes'] }
+              - { name: title, label: Title, widget: string }
+              - { name: issuer, label: Issuer, widget: string }
+              - { name: date, label: Date (YYYY-MM or YYYY), widget: string, pattern: ['^\d{4}(-(0[1-9]|1[0-2]))?$', 'Use YYYY-MM or YYYY'] }
+              - { name: url, label: Certificate link, widget: string, required: false, pattern: ['^https://', 'Must start with https://'] }
+              - { name: status, label: Status, widget: select, options: [draft, published, archived], default: published }
+              - { name: order, label: Order, widget: number, value_type: int, required: false }
+              - name: resume
+                label: Resume
+                widget: object
+                required: false
+                fields:
+                  - { name: include, label: Show on resume, widget: boolean, default: true }
+
+      - name: achievements
+        label: Achievements
+        file: src/content/achievements.yaml
+        fields:
+          - name: achievements
+            label: Achievements
+            label_singular: Achievement
+            widget: list
+            root: true
+            summary: "{{title}} · {{result}}"
+            fields:
+              - { name: id, label: ID, widget: string, pattern: ['^[a-z0-9-]+$', 'lowercase letters, digits, dashes'] }
+              - { name: title, label: Title, widget: string }
+              - { name: event, label: Event / organizer, widget: string }
+              - { name: date, label: Date (YYYY-MM or YYYY), widget: string, pattern: ['^\d{4}(-(0[1-9]|1[0-2]))?$', 'Use YYYY-MM or YYYY'] }
+              - { name: result, label: Result, widget: string, required: false }
+              - { name: evidenceUrl, label: Evidence link, widget: string, required: false, pattern: ['^https://', 'Must start with https://'] }
+              - { name: status, label: Status, widget: select, options: [draft, published, archived], default: published }
+              - { name: order, label: Order, widget: number, value_type: int, required: false }
+              - name: resume
+                label: Resume
+                widget: object
+                required: false
+                fields:
+                  - { name: include, label: Show on resume, widget: boolean, default: true }
+
+      - name: skills
+        label: Skills
+        file: src/content/skills.yaml
+        fields:
+          - name: skills
+            label: Skill groups
+            label_singular: Skill group
+            widget: list
+            root: true
+            summary: "{{name}}"
+            fields:
+              - { name: id, label: ID, widget: string, pattern: ['^[a-z0-9-]+$', 'lowercase letters, digits, dashes'] }
+              - { name: name, label: Group name, widget: string }
+              - { name: items, label: Skills, widget: list, min: 1 }
+              - { name: order, label: Order, widget: number, value_type: int }

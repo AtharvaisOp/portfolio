@@ -1,6 +1,20 @@
 # CMS — browser editing proposal (Phase 13)
 
-Status: **proposal, awaiting owner approval.** Nothing installed.
+Status: **live (owner approved 2026-12-13).** https://atharva-portfolio.atharvaghuge2006.workers.dev/admin/
+
+## Use it
+1. Open `/admin/` → **Sign In Using Access Token** (not "Sign In with GitHub": that needs an OAuth server we deliberately don't run).
+2. The prompt links to GitHub's token page. Create a **fine-grained** token: repository `AtharvaisOp/portfolio` only, permission **Contents: read and write**, expiry e.g. 90 days. Paste it. It stays in this browser only.
+3. Edit → **Save**. That commits to `main`; GitHub Actions checks it and deploys (~1 min). If the check fails (Actions tab shows a red X), the live site is unchanged — fix the field and save again.
+4. Lost/expired token: revoke it at github.com → Settings → Developer settings → Fine-grained tokens, make a new one.
+
+## As built (differs from the proposal)
+- The CMS script is loaded from unpkg, **pinned to 5.7.5 with a sha384 integrity hash** (verified identical to the npm file). Self-hosting was dropped: Sveltia lazy-loads its chunks, fonts and locales from unpkg/jsdelivr anyway, so a local copy would still need those hosts. No npm dependency added.
+- `/admin/*` CSP (in `public/_headers`) replaces the site CSP; verified under `wrangler dev`: login screen renders with 0 console/CSP errors. Public pages unchanged (`'self'` only).
+- `docs/project-template.mdx` moved out of `src/content/projects/` so it doesn't appear as an entry.
+- Saving a YAML file drops its `#` comments; rules that lived in comments (NDA wording, no phone, sticker limits) are repeated as form hints.
+- Not tested: an actual save (needs the owner's token). The config was validated by Sveltia at startup and every existing field is covered by a form field (checked by script), so a save won't drop data.
+
 
 Goal (from `docs/CONTEXT.md`): edit portfolio content from a browser, no code, ₹0, site stays static and Git-based.
 

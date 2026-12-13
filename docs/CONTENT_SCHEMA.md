@@ -144,7 +144,7 @@ variants:
 ## 9. Everyday workflow
 | Task | Steps |
 |---|---|
-| Add a project | Copy `projects/_template.mdx` → `projects/<id>.mdx`, fill frontmatter, set `status: draft`, write body, run `pnpm dev` to preview, set `published`, push |
+| Add a project | Copy `docs/project-template.mdx` → `src/content/projects/<id>.mdx` (or use `/admin`), fill frontmatter, set `status: draft`, write body, run `npm run dev` to preview, set `published`, push |
 | Update featured work | Toggle `featured`, adjust `order`, push |
 | Add a job | Add an entry to `experience.yaml`; end the old one with `end:` if it finished |
 | Change headline | `profile.yaml → headline` (hero, meta tags and resume update together) |

@@ -5,12 +5,14 @@ How to keep the portfolio current. Every change ships the same way:
 GitHub Actions reruns the checks and deploys to Cloudflare in ~1 minute (`gh run watch`). A failed check never deploys.
 Live: https://atharva-portfolio.atharvaghuge2006.workers.dev · Repo: https://github.com/AtharvaisOp/portfolio
 
+**No code?** Use the browser editor at `/admin/` (`docs/CMS.md`): sign in with a GitHub token, edit, Save → live in ~1 min.
+
 Asking an agent: "Read AGENTS.md, then <change>. Run the gate and push." That's enough.
 
 ---
 
 ## 1. Add a project
-1. Copy `src/content/projects/_template.mdx` to `src/content/projects/<id>.mdx` (`<id>` = URL slug, lowercase-dashes).
+1. Copy `docs/project-template.mdx` to `src/content/projects/<id>.mdx` (`<id>` = URL slug, lowercase-dashes).
 2. Fill the frontmatter. Limits the build enforces: `title` ≤ 60, `summary` ≤ 160, `proves` ≤ 90, `stack` 1–8 items, `tags` from `ai, web, backend, security, web3, tools, data, mobile`, links `https://` only.
 3. Write the body under the template headings; delete headings you don't use. Only facts you can stand behind — no invented metrics.
 4. Cover image (optional): put a PNG/JPG in `src/content/projects/images/` and add `cover: { src: ./images/<file>.png, alt: "<what it shows>" }`.
@@ -63,3 +65,8 @@ Fastest: `npx wrangler rollback` (choose the previous version). Then fix forward
 - Cloudflare API token: GitHub repo secret `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare Workers"). Rotate: create a new token in the Cloudflare dashboard → `gh secret set CLOUDFLARE_API_TOKEN --repo AtharvaisOp/portfolio` → delete the old token.
 - Account ID: secret `CLOUDFLARE_ACCOUNT_ID` (32 hex chars).
 - Local `git push` 403: run `gh auth setup-git` once, or push with `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push`.
+
+## 10. Browser CMS maintenance
+- Forms live in `public/admin/config.yml`. **Any new field in `src/content.config.ts` must be added there too**, or saving through the CMS drops it. Check: every key in the content files appears in the config (script used in Phase 13 is easy to redo).
+- Upgrade Sveltia: change the version in `public/admin/index.html`, download that exact file, compute `sha384` (`openssl dgst -sha384 -binary sveltia-cms.js | openssl base64 -A`), update `integrity`. Load `/admin/` under `wrangler dev` and confirm 0 console errors (new versions may need CSP hosts added to `/admin/*` in `public/_headers`).
+

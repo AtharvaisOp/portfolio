@@ -95,3 +95,11 @@ test('work topics are plain text, not buttons', async ({ page }) => {
   await expect(page.getByText('Topics covered:')).toBeVisible();
   await expect(page.locator('ul[aria-label="Topics"]')).toHaveCount(0);
 });
+
+test('CMS admin page is served, pinned and kept out of search', async ({ page }) => {
+  const html = await (await page.request.get('/admin/index.html')).text();
+  expect(html).toContain('rel="cms-config-url"');
+  expect(html).toMatch(/@sveltia\/cms@\d+\.\d+\.\d+\/dist\/sveltia-cms\.js" integrity="sha384-/);
+  expect((await page.request.get('/admin/config.yml')).status()).toBe(200);
+  expect(await (await page.request.get('/robots.txt')).text()).toContain('Disallow: /admin');
+});

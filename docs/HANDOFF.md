@@ -11,7 +11,7 @@ Personal portfolio for Atharva Ghuge (3rd-year B.Tech CE, SAKEC Mumbai; backend 
 | 10 Resume & content | done | `docs/RESUME_LINKEDIN.md`; Canva edits deferred by owner — don't re-ask |
 | 11 Optimization | done | `docs/OPTIMIZATION.md` |
 | 12 Deploy | done | live + auto-deploy working, `docs/DEPLOY.md` |
-| 13 Evolution | **in progress** — `docs/RUNBOOKS.md` done; `docs/CMS.md` proposal awaiting approval | runbooks: add project, change host, browser CMS (Sveltia/Keystatic) |
+| 13 Evolution | done | `docs/RUNBOOKS.md`, browser CMS at `/admin/` (`docs/CMS.md`) |
 
 ## 2. Hard rules (from the owner's brief — do not break)
 - **₹0.** No paid tools, trials, templates, or card-on-file. Record any service in `docs/COST.md`.
@@ -79,6 +79,8 @@ Done = live URL serves all 11 pages + `/resume.pdf`, headers verified, no consol
 - `npm audit`: 5 moderate in svgo/css-what (build-time only, our own SVGs). Not exploitable here; recheck on Astro updates.
 - Sticker tilt: CSS `rotate: var(--tilt-drop, var(--tilt))`; script only sets `--tilt-drop` and `translate`.
 - `SITE_URL` env var sets the canonical/sitemap domain; defaults to localhost until deploy.
+- CMS: `public/admin/config.yml` must cover every content field (else CMS saves drop it); `/admin/*` has its own CSP in `public/_headers`.
+- Other agents may push to `main` too: `git pull --rebase` before pushing.
 - `astro preview` allows only one instance: tests reuse the server on :4321.
 - CSP is strict (`script-src 'self'`): never add inline `<script>` (JSON-LD data blocks are fine) or third-party scripts without updating `public/_headers`.
 - Screenshots in the in-app browser: set viewport with `resize_window` (1440×900 desktop, `mobile` preset); reset to `desktop` after.
