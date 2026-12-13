@@ -261,3 +261,9 @@ test('footer colophon links the source and a new-issue form', async ({ page }) =
   await page.goto('/');
   await expect(page.locator('footer .colophon a', { hasText: 'File a bug' })).toHaveAttribute('href', 'https://github.com/AtharvaisOp/portfolio/issues/new');
 });
+
+test('404 offers numbered errata links back into the site', async ({ page }) => {
+  await page.goto('/404');
+  await expect(page.locator('.slip ol a')).toHaveCount(4);
+  await expect(page.locator('.slip ol a').first()).toHaveAttribute('href', '/');
+});

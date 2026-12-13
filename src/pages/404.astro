@@ -1,12 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
+// Errata 404 (idea after "Errata 404" on 21st.dev, written fresh): a book's correction slip pointing back into the site.
+const fixes = [
+  ['/', 'Home', 'the desk'],
+  ['/work', 'Work', 'every project'],
+  ['/about', 'About', 'experience and the off-duty stuff'],
+  ['/resume', 'Resume', 'the one-page version'],
+];
 ---
 <Base title="Not found" noindex>
   <section class="section wrap">
-    <p class="label">404</p>
+    <p class="label">404 · Errata</p>
     <h1 class="display d1">This page rage-quit.</h1>
-    <p class="lead">Nothing lives at this address. Try the home page or the work list.</p>
-    <p class="ctas"><a class="btn btn--primary" href="/">Home</a> <a class="btn" href="/work">Work <span class="arr">→</span></a></p>
+    <div class="slip">
+      <p class="mono"><span class="label">p. 404</span> For <em>this page</em> read <em>one of these</em>:</p>
+      <ol class="mono">
+        {fixes.map(([href, name, note], i) => <li><span class="label">{String(i + 1).padStart(2, '0')}</span> <a href={href}>{name} <span class="arr">→</span></a> <span class="note">{note}</span></li>)}
+      </ol>
+    </div>
   </section>
 </Base>
-<style>.ctas{display:flex;gap:var(--s-3);margin-top:var(--s-6)} h1{margin:var(--s-3) 0 var(--s-5);color:var(--c-accent)}</style>
+<style>
+  h1{margin:var(--s-3) 0 var(--s-6);color:var(--c-accent)}
+  .slip{max-width:560px;background:var(--c-surface);border:1px solid var(--c-line-strong);border-radius:var(--r-paper);padding:var(--s-5);rotate:-.8deg}
+  .slip > p{margin:0 0 var(--s-4);color:var(--c-ink-2)}
+  .slip em{font:italic 400 1.15em/1 var(--f-serif);color:var(--c-ink)}
+  ol{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px dashed var(--c-line-strong)}
+  li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-3);border-bottom:1px dashed var(--c-line-strong)}
+  li a{display:inline-flex;min-height:44px;align-items:center;gap:.35em;font-weight:500}
+  .note{color:var(--c-muted);font-size:var(--t-mono-s)}
+</style>
