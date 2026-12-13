@@ -201,3 +201,12 @@ test('case study demo clip plays in view and screenshots render', async ({ page 
   await expect.poll(() => v.evaluate((el: HTMLVideoElement) => !el.paused && el.currentTime > 0), { timeout: 8000 }).toBe(true);
   await expect(page.locator('.shots img')).toHaveCount(3);
 });
+
+test('outside links open in a new tab, inside links stay put', async ({ page }) => {
+  await page.goto('/');
+  const gh = page.locator('footer a[href*="github.com"]');
+  await expect(gh).toHaveAttribute('target', '_blank');
+  await expect(gh).toHaveAttribute('rel', 'noopener');
+  await expect(page.locator('footer a[href="/resume"]')).not.toHaveAttribute('target', /./);
+  await expect(page.locator('footer a[href^="mailto:"]')).not.toHaveAttribute('target', /./);
+});

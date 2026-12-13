@@ -20,3 +20,9 @@ atharva:
   photo:
     alt: Atharva Ghuge in a blue T-shirt and glasses, laughing, eyes closed, head resting on one hand
   languages: [English, Hindi, Marathi, German (elementary)]
+  contact:  # footer "Right now" line and conversation starters
+    now: Backend intern at sidnl.ai through March 2027. Happy to talk about what comes after, a collaboration, or anything on this site.
+    askAbout:
+      - { label: Image provenance, href: /work/chitrapramaan }
+      - { label: Applied cryptography, href: /work/votesphere }
+      - { label: Hackathon builds, href: /work }

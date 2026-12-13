@@ -12,6 +12,8 @@ const me = (await getEntry('profile', 'atharva'))!.data;
       <button type="button" class="btn" data-copy={me.email}><Icon name="copy" /> <span data-copy-label>Copy</span></button>
       <span class="sr-only" aria-live="polite" data-copy-status></span>
     </div>
+    <p class="now"><span class="label">Right now</span> {me.contact.now}</p>
+    <p class="ask mono"><span class="label">Ask me about</span> {me.contact.askAbout.map((t) => <a href={t.href}>{t.label}</a>)}</p>
     <ul class="links mono">
       <li><a href={me.links.github}>GitHub <span class="arr arr--out">↗</span></a></li>
       <li><a href={me.links.linkedin}>LinkedIn <span class="arr arr--out">↗</span></a></li>
@@ -35,6 +37,13 @@ const me = (await getEntry('profile', 'atharva'))!.data;
   h2{color:var(--c-accent);margin:var(--s-3) 0 var(--s-6)}
   .mail{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4)}
   .email{font:500 clamp(1.25rem,3vw,2rem)/1.2 var(--f-body);word-break:break-all}
+  .now{max-width:60ch;margin-top:var(--s-6);color:var(--c-ink-2)}
+  .now .label,.ask .label{display:block;margin-bottom:var(--s-2)}
+  .ask{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-5)}
+  .ask .label{flex-basis:100%;margin:0}
+  .ask a{display:inline-flex;min-height:44px;align-items:center;padding:0 var(--s-4);border:1px solid var(--c-line-strong);border-radius:999px;text-decoration:none;transition:border-color var(--d-base) var(--e-out),color var(--d-base) var(--e-out),transform 160ms var(--e-out)}
+  .ask a:hover{border-color:var(--c-accent)}
+  .ask a:active{transform:scale(.96)}
   .links{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-6);margin:var(--s-6) 0 var(--s-8)}
-  .links a{display:inline-flex;min-height:44px;align-items:center}
+  .links a{display:inline-flex;min-height:44px;align-items:center;gap:.35em}
 </style>

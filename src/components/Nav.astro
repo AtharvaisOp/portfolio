@@ -53,6 +53,12 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   document.addEventListener('touchstart', () => {}, { passive: true }); // iOS Safari only shows :active press states with a touch listener
   initBar();
   initGlide();
+  // Links that leave the site open in a new tab so this one stays open; screen readers are told.
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((a) => {
+    if (a.host === location.host) return;
+    a.target = '_blank'; a.rel = 'noopener';
+    a.insertAdjacentHTML('beforeend', '<span class="sr-only"> (opens in a new tab)</span>');
+  });
   initBlur();
 </script>
 

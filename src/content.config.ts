@@ -25,6 +25,7 @@ const profile = defineCollection({
     status: z.object({ now: z.string(), also: z.string().optional(), studying: z.string().optional(), next: z.string().optional() }).strict(),
     photo: z.object({ alt: z.string().min(10) }).strict(),
     languages: z.array(z.string()),
+    contact: z.object({ now: z.string(), askAbout: z.array(z.object({ label: z.string(), href: z.string() }).strict()).max(4) }).strict(),
   }).strict(),
 });
 
