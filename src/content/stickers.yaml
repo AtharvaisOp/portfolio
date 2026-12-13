@@ -4,6 +4,7 @@
   icon: chess
   label: chess.com
   detail: rapid 673
+  href: https://www.chess.com/member/talk_to_hand
   placement: [home, about]
   order: 1
   status: published

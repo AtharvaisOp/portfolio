@@ -52,8 +52,7 @@ export function initTarget() {
 
     let gx = ptr.x, gy = ptr.y, gw = SIZE / 2, gh = SIZE / 2;
     if (rect && locked) {
-      const mx = rect.left + rect.width / 2, my = rect.top + rect.height / 2;
-      gx = mx + (ptr.x - mx) * 0.06; gy = my + (ptr.y - my) * 0.06;
+      gx = rect.left + rect.width / 2; gy = rect.top + rect.height / 2; // locked frame sits exactly on the target, no drift toward the mouse
       const odd = Math.abs(quarter) % 2 === 1, w = rect.width / 2 + PAD, h = rect.height / 2 + PAD;
       gw = odd ? h : w; gh = odd ? w : h;
     }
