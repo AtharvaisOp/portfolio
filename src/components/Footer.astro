@@ -2,7 +2,8 @@
 import { getEntry } from 'astro:content';
 import Icon from './Icon.astro';
 const me = (await getEntry('profile', 'atharva'))!.data;
-import { edition } from '../lib/edition';
+// "File a bug" opens a mail with the subject and a short form already filled in, like the Say hi address.
+const bugMail = `mailto:${me.email}?subject=${encodeURIComponent('Bug on your portfolio')}&body=${encodeURIComponent('Hi Atharva,\n\nPage:\nWhat happened:\nPhone or computer, and browser:\n')}`;
 ---
 <footer id="contact" class="footer">
   <div class="wrap">
@@ -21,7 +22,7 @@ import { edition } from '../lib/edition';
       <li><a href={me.links.linkedin}>LinkedIn <span class="arr arr--out">↗</span></a></li>
       <li><a href="/resume">Resume <span class="arr">→</span></a></li>
     </ul>
-    <p class="colophon label">{edition.long} · built with Astro and plain CSS · set in Barlow Condensed, Archivo, DM Sans, DM Mono and Instrument Serif · hosted on Cloudflare · <a href="https://github.com/AtharvaisOp/portfolio">source</a> · <a href="https://github.com/AtharvaisOp/portfolio/issues/new">File a bug <span class="arr">→</span></a></p>
+    <p class="bug label"><a href={bugMail}>File a bug <span class="arr">→</span></a></p>
     <p class="label small">© {new Date().getFullYear()} {me.name} · {me.location}</p>
   </div>
 </footer>
@@ -62,6 +63,6 @@ import { edition } from '../lib/edition';
   .links{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-6);margin:var(--s-6) 0 var(--s-8)}
   .links a{display:inline-flex;min-height:44px;align-items:center;gap:.35em}
   /* Colophon: how the site is made, with a way to report a bug. */
-  .colophon{max-width:72ch;margin-bottom:var(--s-4);line-height:1.6}
-  .colophon a{color:var(--c-ink-2);display:inline-flex;min-height:44px;align-items:center}
+  .bug{margin-bottom:var(--s-4)}
+  .bug a{color:var(--c-ink-2);display:inline-flex;min-height:44px;align-items:center}
 </style>

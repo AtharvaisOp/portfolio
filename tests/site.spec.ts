@@ -269,9 +269,10 @@ test('resume download sits on a receipt card with its print date', async ({ page
   await expect(r.locator('time')).toContainText(/\d{4}/);
 });
 
-test('footer colophon links the source and a new-issue form', async ({ page }) => {
+test('footer File a bug opens a pre-filled mail', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('footer .colophon a', { hasText: 'File a bug' })).toHaveAttribute('href', 'https://github.com/AtharvaisOp/portfolio/issues/new');
+  const link = page.locator('footer .bug a', { hasText: 'File a bug' });
+  await expect(link).toHaveAttribute('href', /^mailto:[^?]+\?subject=Bug%20on%20your%20portfolio&body=/);
 });
 
 test('404 offers numbered errata links back into the site', async ({ page }) => {
@@ -301,7 +302,6 @@ test('about stickers peel a corner on hover', async ({ page, isMobile }) => {
 test('the last three lines: availability, photo caption and edition', async ({ page, isMobile }) => {
   await page.goto('/');
   await expect(page.getByLabel('Status')).toContainText('Open to internships · from Apr 2027');
-  await expect(page.locator('footer .colophon')).toContainText('Edition I, winter 2026');
   if (isMobile) {
     await expect(page.locator('.hero .cap')).toBeHidden(); // stickers need the room on phones
   } else {
