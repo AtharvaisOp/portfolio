@@ -86,6 +86,18 @@ test('nav bar hides on scroll down and returns on scroll up', async ({ page }) =
   await expect(bar).not.toHaveAttribute('data-hidden', '');
 });
 
+test('header never covers the name when the page rests a little below the top', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.evaluate(() => scrollTo({ top: 40, behavior: 'instant' }));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(40);
+  await expect.poll(async () => {
+    const bar = (await page.locator('[data-bar]').boundingBox())!;
+    const name = (await page.locator('#hero-title .w1').boundingBox())!;
+    return bar.y + bar.height <= name.y + 1;
+  }).toBe(true);
+});
+
 test('contact is one selection away from Selected work', async ({ page }) => {
   await page.goto('/');
   const link = page.locator('#work').getByRole('link', { name: 'Say hi ↓' });
