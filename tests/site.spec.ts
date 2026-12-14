@@ -290,7 +290,8 @@ test('footer shows the local time in IST', async ({ page }) => {
   await expect(page.locator('footer [data-clock-time]')).toHaveText(/^\d{2}:\d{2}$/);
 });
 
-test('about stickers peel a corner on hover', async ({ page }) => {
+test('about stickers peel a corner on hover', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'touch devices have no hover, so no peel by design');
   await page.goto('/about');
   const sticker = page.locator('.stickers :is(.sticker--paper, .sticker--accent)').first();
   await sticker.hover();

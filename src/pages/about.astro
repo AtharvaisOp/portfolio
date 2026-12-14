@@ -30,7 +30,7 @@ const offDuty = visible(await getCollection('stickers')).filter((s) => s.data.pl
   <section class="wrap rows" aria-label="Details">
     <div class="row" id="experience">
       <h2 class="label">Experience</h2>
-      <ul>{jobs.map((j) => <li><div><strong>{j.data.role}</strong> · {j.data.orgUrl ? <a href={j.data.orgUrl}>{j.data.org}</a> : j.data.org}<p>{j.data.summary}</p></div><span class="when"><span class="leaf" aria-hidden="true"><b>{fmtMonth(j.data.start).split(' ')[0]}</b><span>{j.data.start.slice(0, 4)}</span></span><span class="label">{fmtRange(j.data.start, j.data.end)} · {fmtDuration(j.data.start, j.data.end)}</span></span></li>)}</ul>
+      <ul>{jobs.map((j) => <li><div><strong>{j.data.role}</strong> · {j.data.orgUrl ? <a href={j.data.orgUrl}>{j.data.org}</a> : j.data.org}<p>{j.data.summary}</p></div><span class="when"><span class="leaf" aria-hidden="true"><b>{fmtMonth(j.data.start).split(' ')[0]}</b><span>{j.data.start.slice(0, 4)}</span></span><span class="label">{fmtRange(j.data.start, j.data.end)}<span class="dur"><span class="sep"> · </span>{fmtDuration(j.data.start, j.data.end)}</span></span></span></li>)}</ul>
     </div>
     <div class="row">
       <h2 class="label">Education</h2>
@@ -80,5 +80,6 @@ const offDuty = visible(await getCollection('stickers')).filter((s) => s.data.pl
   .stickers :global(:is(.sticker--paper,.sticker--accent))::after{content:'';position:absolute;right:-6px;bottom:-6px;width:20px;height:20px;background:linear-gradient(315deg,var(--c-ground) 0 50%,var(--c-ink-2) 50%);filter:drop-shadow(-1px -1px 1px rgb(0 0 0 / .45));transform-origin:100% 100%;transform:scale(0);transition:transform var(--d-base) var(--e-out);pointer-events:none}
   @media (hover:hover){.stickers :global(:is(.sticker--paper,.sticker--accent):hover)::after{transform:scale(1)}}
   .sticker-lang{border:1px solid var(--c-line-strong);border-radius:var(--r-pill);padding:var(--s-2) var(--s-4);rotate:-1.5deg}
-  @media (max-width:479px){.row li{flex-direction:column;gap:var(--s-1)}.when{flex-direction:row;align-items:center}}
+  .dur{white-space:nowrap}
+  @media (max-width:479px){.row li{flex-direction:column;gap:var(--s-1)}.when{flex-direction:row;align-items:center}.when .dur{display:block}.when .sep{display:none}} /* duration on its own line so 320px phones never scroll sideways */
 </style>
