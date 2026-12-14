@@ -220,7 +220,8 @@ test('outside links open in a new tab, inside links stay put', async ({ page }) 
   await expect(gh).toHaveAttribute('target', '_blank');
   await expect(gh).toHaveAttribute('rel', 'noopener');
   await expect(page.locator('footer a[href="/resume"]')).not.toHaveAttribute('target', /./);
-  await expect(page.locator('footer a[href^="mailto:"]')).not.toHaveAttribute('target', /./);
+  await expect(page.locator('footer a.email')).not.toHaveAttribute('target', /./);
+  await expect(page.locator('footer .bug a')).not.toHaveAttribute('target', /./);
 });
 
 test('ChitraPramaan shows testnet status and the pipeline walkthrough', async ({ page }) => {
