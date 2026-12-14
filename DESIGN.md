@@ -133,7 +133,7 @@ Built in Phase 7–8; this defines what they look like.
 | **Calendar leaf** | Purpose: show when a role started at a glance on About. Anatomy: 56px paper card, `--r-paper`, 1px `--c-line-strong`, tilted 1.5°; month in mono on an accent band, year in display type. States: static. A11y: `aria-hidden`; the date range stays as text beside it. Experience rows only |
 | **Receipt card** | Purpose: the résumé download as a till slip. Anatomy: ink paper, ground text, DM Mono 13px, dashed rules around format / print date / contents, primary Download button, "Keep this stub" footer, torn zig-zag bottom edge (`clip-path`), tilted 1°. States: static. A11y: real link, the facts are plain text. Print date = build date, because the PDF is printed on every build. Résumé page only, hidden in print |
 | **Errata slip** (404) | Purpose: turn the 404 into a correction slip that points back into the site. Anatomy: surface paper, 1px `--c-line-strong`, `--r-paper`, tilted −0.8°; mono "p. 404 · For this page read one of these", then a numbered list of Home, Work, About, Resume with a one-line note each. States: static. A11y: real `<ol>` of links, 44px rows |
-| **Annotation** (from B) | Mono 13px, 2px accent left rule, `key: value`; used on project detail pages to label screenshots |
+| **Annotation** (from B) | Mono 13px, 2px accent left rule, `key: value`; used on project detail pages to label screenshots. Case-study shots carry a numbered accent label ("Fig. 01") before the caption and thin printer's crop marks on the image's top corners |
 
 ## 7. Motion
 

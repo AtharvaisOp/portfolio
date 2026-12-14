@@ -279,3 +279,8 @@ test('404 offers numbered errata links back into the site', async ({ page }) => 
   await expect(page.locator('.slip ol a')).toHaveCount(4);
   await expect(page.locator('.slip ol a').first()).toHaveAttribute('href', '/');
 });
+
+test('case-study shots are numbered as figures', async ({ page }) => {
+  await page.goto('/work/chitrapramaan');
+  await expect(page.locator('.shots figcaption .fig').first()).toHaveText('Fig. 01');
+});

@@ -54,7 +54,7 @@ const poster = d.demo && (await getImage({ src: d.demo.poster, width: 1328, form
         <Content />
         {d.shots && (
           <div class="shots">
-            {d.shots.map((s) => <figure><Image src={s.src} alt={s.alt} widths={[640, 1024]} sizes="(min-width: 1024px) 50vw, 100vw" /><figcaption class="label">{s.caption}</figcaption></figure>)}
+            {d.shots.map((s, i) => <figure><Image src={s.src} alt={s.alt} widths={[640, 1024]} sizes="(min-width: 1024px) 50vw, 100vw" /><figcaption class="label"><span class="fig">Fig. {String(i + 1).padStart(2, '0')}</span> {s.caption}</figcaption></figure>)}
           </div>
         )}
       </div>
@@ -98,7 +98,12 @@ const poster = d.demo && (await getImage({ src: d.demo.poster, width: 1328, form
   .demo figcaption,.shots figcaption{margin-top:var(--s-2);color:var(--c-ink-2)}
   .shots{display:grid;gap:var(--s-5);margin-top:var(--s-7)}
   @media (min-width:768px){.shots{grid-template-columns:1fr 1fr}}
-  .shots figure{margin:0}
+  .shots figure{margin:0;position:relative}
+  /* Printer's crop marks on the top corners and a numbered Fig. label (DESIGN.md §6, Annotation). */
+  .shots figure::before,.shots figure::after{content:'';position:absolute;top:-6px;width:12px;height:12px;border:solid var(--c-line-strong);pointer-events:none}
+  .shots figure::before{left:-6px;border-width:1px 0 0 1px}
+  .shots figure::after{right:-6px;border-width:1px 1px 0 0}
+  .fig{color:var(--c-accent);margin-right:var(--s-2)}
   @media (min-width:768px){.shots figure:last-child:nth-child(odd){grid-column:1/-1}}
   .shots :global(img){width:100%;height:auto;border:1px solid var(--c-line)}
   .body{display:grid;gap:var(--s-7)}
