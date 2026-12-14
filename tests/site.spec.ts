@@ -284,3 +284,8 @@ test('case-study shots are numbered as figures', async ({ page }) => {
   await page.goto('/work/chitrapramaan');
   await expect(page.locator('.shots figcaption .fig').first()).toHaveText('Fig. 01');
 });
+
+test('footer shows the local time in IST', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('footer [data-clock-time]')).toHaveText(/^\d{2}:\d{2}$/);
+});

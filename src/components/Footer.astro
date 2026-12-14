@@ -13,6 +13,7 @@ const me = (await getEntry('profile', 'atharva'))!.data;
       <span class="sr-only" aria-live="polite" data-copy-status></span>
     </div>
     <p class="now"><span class="label">Right now</span> {me.contact.now}</p>
+    <p class="clock label" data-clock hidden>{me.location} · <time data-clock-time></time> IST</p>
     <p class="ask mono"><span class="label">Ask me about</span> {me.contact.askAbout.map((t) => <a href={t.href}>{t.label}</a>)}</p>
     <ul class="links mono">
       <li><a href={me.links.github}>GitHub <span class="arr arr--out">↗</span></a></li>
@@ -24,6 +25,16 @@ const me = (await getEntry('profile', 'atharva'))!.data;
   </div>
 </footer>
 <script>
+  // Live local time in IST, so visitors know when a reply is likely. Shown only with JS; updates every 30 s, no live region.
+  const clock = document.querySelector<HTMLElement>('[data-clock]');
+  const time = clock?.querySelector('[data-clock-time]');
+  if (clock && time) {
+    const fmt = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+    const tick = () => (time.textContent = fmt.format(new Date()));
+    tick();
+    clock.hidden = false;
+    setInterval(tick, 30_000);
+  }
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
     b.addEventListener('click', async () => {
       await navigator.clipboard.writeText(b.dataset.copy!);
@@ -40,6 +51,8 @@ const me = (await getEntry('profile', 'atharva'))!.data;
   .email{font:500 clamp(1.25rem,3vw,2rem)/1.2 var(--f-body);word-break:break-all}
   .now{max-width:60ch;margin-top:var(--s-6);color:var(--c-ink-2)}
   .now .label,.ask .label{display:block;margin-bottom:var(--s-2)}
+  .clock{margin-top:var(--s-3)}
+  .clock time{color:var(--c-ink)}
   .ask{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-5)}
   .ask .label{flex-basis:100%;margin:0}
   .ask a{display:inline-flex;min-height:44px;align-items:center;padding:0 var(--s-4);border:1px solid var(--c-line-strong);border-radius:999px;text-decoration:none;transition:border-color var(--d-base) var(--e-out),color var(--d-base) var(--e-out),transform 160ms var(--e-out)}
