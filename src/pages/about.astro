@@ -3,7 +3,7 @@ import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Sticker from '../components/Sticker.astro';
 import LogoLoop from '../components/LogoLoop.astro';
-import { byOrder, byRecency, fmtMonth, fmtRange, visible } from '../lib/content';
+import { byOrder, byRecency, fmtDuration, fmtMonth, fmtRange, visible } from '../lib/content';
 
 const me = (await getEntry('profile', 'atharva'))!.data;
 const jobs = visible(await getCollection('experience')).sort(byRecency);
@@ -30,7 +30,7 @@ const offDuty = visible(await getCollection('stickers')).filter((s) => s.data.pl
   <section class="wrap rows" aria-label="Details">
     <div class="row" id="experience">
       <h2 class="label">Experience</h2>
-      <ul>{jobs.map((j) => <li><div><strong>{j.data.role}</strong> · {j.data.orgUrl ? <a href={j.data.orgUrl}>{j.data.org}</a> : j.data.org}<p>{j.data.summary}</p></div><span class="when"><span class="leaf" aria-hidden="true"><b>{fmtMonth(j.data.start).split(' ')[0]}</b><span>{j.data.start.slice(0, 4)}</span></span><span class="label">{fmtRange(j.data.start, j.data.end)}</span></span></li>)}</ul>
+      <ul>{jobs.map((j) => <li><div><strong>{j.data.role}</strong> · {j.data.orgUrl ? <a href={j.data.orgUrl}>{j.data.org}</a> : j.data.org}<p>{j.data.summary}</p></div><span class="when"><span class="leaf" aria-hidden="true"><b>{fmtMonth(j.data.start).split(' ')[0]}</b><span>{j.data.start.slice(0, 4)}</span></span><span class="label">{fmtRange(j.data.start, j.data.end)} · {fmtDuration(j.data.start, j.data.end)}</span></span></li>)}</ul>
     </div>
     <div class="row">
       <h2 class="label">Education</h2>

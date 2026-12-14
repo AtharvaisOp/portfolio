@@ -22,3 +22,13 @@ export const fmtMonth = (ym?: string) => {
   return m ? `${MONTHS[Number(m) - 1]} ${y}` : y;
 };
 export const fmtRange = (start?: string, end?: string) => (start ? `${fmtMonth(start)} – ${fmtMonth(end)}` : fmtMonth(end));
+
+// How long a role has lasted, counted in whole months with both ends included (Oct–Dec = 3 mo), LinkedIn-style.
+// Open roles count up to `now`, which is the build date, so the figure refreshes on every deploy.
+export const fmtDuration = (start: string, end?: string, now = new Date()) => {
+  const [sy, sm] = start.split('-').map(Number);
+  const [ey, em] = end ? end.split('-').map(Number) : [now.getFullYear(), now.getMonth() + 1];
+  const n = Math.max(1, (ey * 12 + em) - (sy * 12 + sm) + 1);
+  const y = Math.floor(n / 12), m = n % 12;
+  return [y && `${y} yr`, m && `${m} mo`].filter(Boolean).join(' ');
+};
