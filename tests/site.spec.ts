@@ -289,3 +289,10 @@ test('footer shows the local time in IST', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('footer [data-clock-time]')).toHaveText(/^\d{2}:\d{2}$/);
 });
+
+test('about stickers peel a corner on hover', async ({ page }) => {
+  await page.goto('/about');
+  const sticker = page.locator('.stickers :is(.sticker--paper, .sticker--accent)').first();
+  await sticker.hover();
+  await expect.poll(() => sticker.evaluate((el) => getComputedStyle(el, '::after').transform)).not.toBe('matrix(0, 0, 0, 0, 0, 0)');
+});
