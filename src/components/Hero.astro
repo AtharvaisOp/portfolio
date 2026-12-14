@@ -31,6 +31,7 @@ const [first, ...rest] = me.name.split(' ');
       loading="eager" fetchpriority="high"
     />
     </div>
+    <p class="cap serif">caught mid-laugh · Mumbai</p>
     <div class="desk">
       {stickers.map((s, i) => (
         <div class={`spot spot-${i}`} style={`left:${spots[i].l}%;top:${spots[i].t}%;--i:${i}`}><Sticker s={s.data} tilt={spots[i].tilt} drag /></div>
@@ -77,6 +78,8 @@ const [first, ...rest] = me.name.split(' ');
   /* Owner-requested outline: a thin ink edge plus a soft glow, following the cutout's alpha (img or canvas). */
   .photo{filter:drop-shadow(0 0 1.5px var(--c-ink)) drop-shadow(0 0 14px rgb(237 234 228 / .28))}
   .photo:global(.is-veiled) :global(img){opacity:0}
+  /* Photo caption (DESIGN.md §6): a small paper slip on the photo's lower right edge. Desktop and tablet only. */
+  .cap{position:absolute;z-index:3;bottom:9%;left:calc(50% + clamp(300px,40vw,520px) * .1 - 72px);margin:0;padding:var(--s-2) var(--s-3);background:var(--c-ink);color:var(--c-ground);border-radius:var(--r-paper);font-style:italic;font-size:1rem;line-height:1.2;white-space:nowrap;rotate:2deg;pointer-events:none;animation:rise var(--d-hero) var(--e-out) calc(var(--boot) + 320ms) both}
   .desk{position:absolute;inset:0;z-index:4;pointer-events:none}
   .desk > *{pointer-events:auto}
   /* Stickers land, then bob gently; on scroll they drift off in their own directions (scroll-driven, CSS only). */
@@ -93,7 +96,7 @@ const [first, ...rest] = me.name.split(' ');
   }
   @keyframes bob{to{transform:translateY(-9px) rotate(1.2deg)}}
   @keyframes drift{to{transform:translate(var(--dx),var(--dy)) rotate(var(--dr))}}
-  @media (max-width:767px){.photo{translate:-58% 0;width:min(260px,66vw)} /* smaller photo leaves a slot under GHUGE for the top sticker, off the face (owner, 2026-12-13) */.desk :global(.spot-2),.desk :global(.spot-3){display:none}.desk :global(.spot-1){left:auto!important;right:0;top:calc(var(--t-hero) * 1.68 + 2% + 8px)!important}.desk :global(.spot-0){top:90%!important}.w2{top:calc(var(--t-hero) * .84 + 2%);bottom:auto;left:0;right:auto}}
+  @media (max-width:767px){.cap{display:none}.photo{translate:-58% 0;width:min(260px,66vw)} /* smaller photo leaves a slot under GHUGE for the top sticker, off the face (owner, 2026-12-13) */.desk :global(.spot-2),.desk :global(.spot-3){display:none}.desk :global(.spot-1){left:auto!important;right:0;top:calc(var(--t-hero) * 1.68 + 2% + 8px)!important}.desk :global(.spot-0){top:90%!important}.w2{top:calc(var(--t-hero) * .84 + 2%);bottom:auto;left:0;right:auto}}
   .intro{position:relative;z-index:5;padding-top:var(--s-6)}
   .headline{color:var(--c-accent);margin-bottom:var(--s-3)}
   .ctas{display:flex;flex-wrap:wrap;gap:var(--s-3);margin:var(--s-5) 0 var(--s-4)}

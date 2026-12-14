@@ -297,3 +297,15 @@ test('about stickers peel a corner on hover', async ({ page, isMobile }) => {
   await sticker.hover();
   await expect.poll(() => sticker.evaluate((el) => getComputedStyle(el, '::after').transform)).not.toBe('matrix(0, 0, 0, 0, 0, 0)');
 });
+
+test('the last three lines: availability, photo caption and edition', async ({ page, isMobile }) => {
+  await page.goto('/');
+  await expect(page.getByLabel('Status')).toContainText('Open to internships · from Apr 2027');
+  await expect(page.locator('footer .colophon')).toContainText('Edition I, winter 2026');
+  if (isMobile) {
+    await expect(page.locator('.hero .cap')).toBeHidden(); // stickers need the room on phones
+  } else {
+    await expect(page.locator('.hero .cap')).toHaveText('caught mid-laugh · Mumbai');
+    await expect(page.locator('header .edition')).toHaveText("Ed. I · Winter '26");
+  }
+});
